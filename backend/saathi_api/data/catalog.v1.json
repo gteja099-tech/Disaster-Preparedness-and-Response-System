@@ -1,0 +1,308 @@
+{
+  "revision": "v1.0.0",
+  "sources": {
+    "NDMA-FLOOD-2024": {
+      "id": "NDMA-FLOOD-2024",
+      "title": "NDMA Flood Preparedness & Response Guidelines",
+      "publisher": "National Disaster Management Authority (NDMA), India",
+      "url": "https://ndma.gov.in/Natural-Hazards/Floods"
+    },
+    "NDMA-CYCLONE-2024": {
+      "id": "NDMA-CYCLONE-2024",
+      "title": "NDMA Cyclone Management Guidelines",
+      "publisher": "National Disaster Management Authority (NDMA), India",
+      "url": "https://ndma.gov.in/Natural-Hazards/Cyclone"
+    },
+    "NDMA-EQ-2024": {
+      "id": "NDMA-EQ-2024",
+      "title": "NDMA Earthquake Safety Guidelines",
+      "publisher": "National Disaster Management Authority (NDMA), India",
+      "url": "https://ndma.gov.in/Natural-Hazards/Earthquakes"
+    },
+    "NDMA-FIRE-2024": {
+      "id": "NDMA-FIRE-2024",
+      "title": "NDMA Fire Safety & Evacuation Guidelines",
+      "publisher": "National Disaster Management Authority (NDMA), India",
+      "url": "https://ndma.gov.in/Man-made-Hazards/Fire"
+    },
+    "NDMA-LANDSLIDE-2024": {
+      "id": "NDMA-LANDSLIDE-2024",
+      "title": "NDMA Landslide Risk Management Guidelines",
+      "publisher": "National Disaster Management Authority (NDMA), India",
+      "url": "https://ndma.gov.in/Natural-Hazards/Landslides"
+    },
+    "NDMA-STORM-2024": {
+      "id": "NDMA-STORM-2024",
+      "title": "NDMA Thunderstorm & Lightning Safety",
+      "publisher": "National Disaster Management Authority (NDMA), India",
+      "url": "https://ndma.gov.in/Natural-Hazards/Thunderstorm-Lightning"
+    },
+    "IMD-ALERT-2024": {
+      "id": "IMD-ALERT-2024",
+      "title": "India Meteorological Department Warning Protocol",
+      "publisher": "India Meteorological Department (IMD)",
+      "url": "https://mausam.imd.gov.in/"
+    },
+    "APSDMA-VSKP-2024": {
+      "id": "APSDMA-VSKP-2024",
+      "title": "Andhra Pradesh SDMA Coastal & Visakhapatnam Advisories",
+      "publisher": "Andhra Pradesh State Disaster Management Authority",
+      "url": "https://apsdma.ap.gov.in/"
+    },
+    "TSDMA-HYD-2024": {
+      "id": "TSDMA-HYD-2024",
+      "title": "Telangana Urban Flood & Disaster Response",
+      "publisher": "Telangana State Disaster Management",
+      "url": "https://www.telangana.gov.in/"
+    }
+  },
+  "locations": [
+    {
+      "locationId": "IN-AP-VSKP",
+      "name": "Visakhapatnam, Andhra Pradesh",
+      "state": "Andhra Pradesh",
+      "officialAlertsUrl": "https://apsdma.ap.gov.in/",
+      "supportedHazards": ["flood", "cyclone", "earthquake", "fire", "landslide", "severe_storm"],
+      "helplines": [
+        {"name": "Emergency Response Support System (ERSS)", "number": "112", "category": "general", "sourceId": "NDMA-FLOOD-2024"},
+        {"name": "NDMA Control Room", "number": "1078", "category": "disaster", "sourceId": "NDMA-FLOOD-2024"},
+        {"name": "State Disaster Emergency Operations", "number": "1070", "category": "disaster", "sourceId": "APSDMA-VSKP-2024"},
+        {"name": "Ambulance / Medical Emergency", "number": "108", "category": "medical", "sourceId": "APSDMA-VSKP-2024"},
+        {"name": "Fire & Rescue", "number": "101", "category": "fire", "sourceId": "NDMA-FIRE-2024"}
+      ]
+    },
+    {
+      "locationId": "IN-TS-HYD",
+      "name": "Hyderabad, Telangana",
+      "state": "Telangana",
+      "officialAlertsUrl": "https://mausam.imd.gov.in/",
+      "supportedHazards": ["flood", "cyclone", "earthquake", "fire", "landslide", "severe_storm"],
+      "helplines": [
+        {"name": "Emergency Response Support System (ERSS)", "number": "112", "category": "general", "sourceId": "NDMA-FLOOD-2024"},
+        {"name": "NDMA Control Room", "number": "1078", "category": "disaster", "sourceId": "NDMA-FLOOD-2024"},
+        {"name": "State Disaster Emergency Operations", "number": "1070", "category": "disaster", "sourceId": "TSDMA-HYD-2024"},
+        {"name": "Ambulance / Medical Emergency", "number": "108", "category": "medical", "sourceId": "TSDMA-HYD-2024"},
+        {"name": "Fire & Rescue", "number": "101", "category": "fire", "sourceId": "NDMA-FIRE-2024"}
+      ]
+    },
+    {
+      "locationId": "IN-GENERAL",
+      "name": "India (National General Guidance)",
+      "state": "National",
+      "officialAlertsUrl": "https://mausam.imd.gov.in/",
+      "supportedHazards": ["flood", "cyclone", "earthquake", "fire", "landslide", "severe_storm"],
+      "helplines": [
+        {"name": "Emergency Response Support System (ERSS)", "number": "112", "category": "general", "sourceId": "NDMA-FLOOD-2024"},
+        {"name": "NDMA Control Room", "number": "1078", "category": "disaster", "sourceId": "NDMA-FLOOD-2024"},
+        {"name": "State Disaster Emergency Operations", "number": "1070", "category": "disaster", "sourceId": "NDMA-FLOOD-2024"},
+        {"name": "Ambulance / Medical Emergency", "number": "108", "category": "medical", "sourceId": "NDMA-FLOOD-2024"},
+        {"name": "Fire & Rescue", "number": "101", "category": "fire", "sourceId": "NDMA-FIRE-2024"}
+      ]
+    }
+  ],
+  "suppliesCatalog": [
+    {"itemId": "water_potable", "label": "Potable drinking water (4L per person/day)", "unitPricePaise": 2500, "priority": 1, "hazards": ["flood", "cyclone", "earthquake", "fire", "landslide", "severe_storm"]},
+    {"itemId": "first_aid_kit", "label": "Standard First-Aid Kit & ORS packets", "unitPricePaise": 45000, "priority": 1, "hazards": ["flood", "cyclone", "earthquake", "fire", "landslide", "severe_storm"]},
+    {"itemId": "torch_batteries", "label": "LED Flashlight / Torch with extra batteries", "unitPricePaise": 30000, "priority": 1, "hazards": ["flood", "cyclone", "earthquake", "fire", "landslide", "severe_storm"]},
+    {"itemId": "dry_rations", "label": "Non-perishable dry rations (3-day supply)", "unitPricePaise": 60000, "priority": 2, "hazards": ["flood", "cyclone", "earthquake", "landslide", "severe_storm"]},
+    {"itemId": "power_bank", "label": "Fully charged power bank (10,000+ mAh)", "unitPricePaise": 90000, "priority": 2, "hazards": ["flood", "cyclone", "earthquake", "fire", "landslide", "severe_storm"]},
+    {"itemId": "waterproof_pouch", "label": "Waterproof pouch for IDs & documents", "unitPricePaise": 15000, "priority": 2, "hazards": ["flood", "cyclone", "severe_storm"]},
+    {"itemId": "whistle_signal", "label": "Emergency rescue whistle", "unitPricePaise": 8000, "priority": 2, "hazards": ["earthquake", "landslide", "flood", "cyclone"]},
+    {"itemId": "dust_masks", "label": "N95 / dust masks", "unitPricePaise": 12000, "priority": 3, "hazards": ["earthquake", "fire", "landslide"]},
+    {"itemId": "fire_blanket", "label": "Fire blanket / small ABC extinguisher", "unitPricePaise": 120000, "priority": 1, "hazards": ["fire"]},
+    {"itemId": "medications_7day", "label": "Essential prescription medications (7-day buffer)", "unitPricePaise": 50000, "priority": 1, "hazards": ["flood", "cyclone", "earthquake", "fire", "landslide", "severe_storm"]},
+    {"itemId": "infant_supplies", "label": "Child / infant formula, diapers & comfort item", "unitPricePaise": 55000, "priority": 1, "hazards": ["flood", "cyclone", "earthquake", "fire", "landslide", "severe_storm"]},
+    {"itemId": "mobility_aid_kit", "label": "Backup mobility / hearing / vision aid batteries & tags", "unitPricePaise": 40000, "priority": 1, "hazards": ["flood", "cyclone", "earthquake", "fire", "landslide", "severe_storm"]},
+    {"itemId": "pet_kit", "label": "Pet food, leash, carrier & vaccination copy", "unitPricePaise": 45000, "priority": 3, "hazards": ["flood", "cyclone", "earthquake", "fire", "landslide", "severe_storm"]}
+  ],
+  "guides": {
+    "flood": {
+      "sourceIds": ["NDMA-FLOOD-2024", "IMD-ALERT-2024"],
+      "translations": {
+        "en": {
+          "title": "Flood Preparedness & Response Guide",
+          "before": [
+            {"id": "fl-b1", "text": "Store drinking water, dry food, torches, and a first-aid kit in a waterproof bag.", "sourceIds": ["NDMA-FLOOD-2024"]},
+            {"id": "fl-b2", "text": "Keep important documents, medicines, and emergency cash in sealed waterproof pouches.", "sourceIds": ["NDMA-FLOOD-2024"]},
+            {"id": "fl-b3", "text": "Monitor official IMD and state SDMA weather advisories regularly.", "sourceIds": ["IMD-ALERT-2024"]}
+          ],
+          "during": [
+            {"id": "fl-d1", "text": "Move immediately to higher ground or designated relief shelters when water rises.", "sourceIds": ["NDMA-FLOOD-2024"]},
+            {"id": "fl-d2", "text": "Switch off main electrical supply and gas valves before evacuating if safe to do so.", "sourceIds": ["NDMA-FLOOD-2024"]},
+            {"id": "fl-d3", "text": "Do not walk, swim, or drive through moving floodwater.", "sourceIds": ["NDMA-FLOOD-2024"]}
+          ],
+          "after": [
+            {"id": "fl-a1", "text": "Return home only after local authorities declare the area safe.", "sourceIds": ["NDMA-FLOOD-2024"]},
+            {"id": "fl-a2", "text": "Boil or chlorinate drinking water until water supply safety is confirmed.", "sourceIds": ["NDMA-FLOOD-2024"]}
+          ],
+          "evacuation": [
+            {"id": "fl-e1", "text": "Follow designated evacuation routes and avoid submerged bridges or downed power lines.", "sourceIds": ["NDMA-FLOOD-2024"]}
+          ],
+          "firstAid": [
+            {"id": "fl-f1", "text": "Clean minor cuts with clean water and antiseptic; seek medical care for contaminated wounds or fever.", "sourceIds": ["NDMA-FLOOD-2024"]}
+          ]
+        },
+        "hi": {
+          "title": "बाढ़ तैयारी और सुरक्षा मार्गदर्शिका",
+          "before": [
+            {"id": "fl-b1", "text": "पीने का पानी, सूखा भोजन, टॉर्च और प्राथमिक चिकित्सा किट वाटरप्रूफ बैग में रखें।", "sourceIds": ["NDMA-FLOOD-2024"]},
+            {"id": "fl-b2", "text": "महत्वपूर्ण दस्तावेज और दवाइयाँ वाटरप्रूफ पाउच में सुरक्षित रखें।", "sourceIds": ["NDMA-FLOOD-2024"]}
+          ],
+          "during": [
+            {"id": "fl-d1", "text": "जल स्तर बढ़ने पर तुरंत ऊंचे स्थान या सुरक्षित राहत शिविर में जाएं।", "sourceIds": ["NDMA-FLOOD-2024"]},
+            {"id": "fl-d3", "text": "बहते बाढ़ के पानी में पैदल न चलें और न ही वाहन चलाएं।", "sourceIds": ["NDMA-FLOOD-2024"]}
+          ],
+          "after": [
+            {"id": "fl-a1", "text": "स्थानीय प्रशासन द्वारा सुरक्षित घोषित करने के बाद ही घर लौटें।", "sourceIds": ["NDMA-FLOOD-2024"]}
+          ],
+          "evacuation": [
+            {"id": "fl-e1", "text": "निर्धारित निकासी मार्गों का पालन करें और गिरे हुए बिजली के तारों से दूर रहें।", "sourceIds": ["NDMA-FLOOD-2024"]}
+          ],
+          "firstAid": [
+            {"id": "fl-f1", "text": "घावों को साफ पानी से धोएं और संक्रमण या बुखार होने पर चिकित्सा सहायता लें।", "sourceIds": ["NDMA-FLOOD-2024"]}
+          ]
+        },
+        "te": {
+          "title": "వరదల సన్నద్ధత మరియు భద్రతా మార్గదర్శి",
+          "before": [
+            {"id": "fl-b1", "text": "తాగునీరు, పొడి ఆహారం, టార్చ్ మరియు ప్రథమ చికిత్స కిట్‌ను వాటర్‌ప్రూఫ్ బ్యాగ్‌లో ఉంచండి.", "sourceIds": ["NDMA-FLOOD-2024"]},
+            {"id": "fl-b2", "text": "ముఖ్యమైన పత్రాలు మరియు మందులను వాటర్‌ప్రూఫ్ కవర్లలో భద్రపరచండి.", "sourceIds": ["NDMA-FLOOD-2024"]}
+          ],
+          "during": [
+            {"id": "fl-d1", "text": "నీటి మట్టం పెరిగితే వెంటనే ఎత్తైన ప్రదేశానికి లేదా సహాయక శిబిరానికి వెళ్లండి.", "sourceIds": ["NDMA-FLOOD-2024"]},
+            {"id": "fl-d3", "text": "ప్రవహించే వరద నీటిలో నడవకండి లేదా వాహనాలు నడపకండి.", "sourceIds": ["NDMA-FLOOD-2024"]}
+          ],
+          "after": [
+            {"id": "fl-a1", "text": "స్థానిక అధికారులు సురక్షితమని ప్రకటించిన తర్వాతే ఇంటికి తిరిగి వెళ్లండి.", "sourceIds": ["NDMA-FLOOD-2024"]}
+          ],
+          "evacuation": [
+            {"id": "fl-e1", "text": "అధికారిక తరలింపు మార్గాలను అనుసరించండి మరియు తెగిన విద్యుత్ తీగలకు దూరంగా ఉండండి.", "sourceIds": ["NDMA-FLOOD-2024"]}
+          ],
+          "firstAid": [
+            {"id": "fl-f1", "text": "గాయాలను శుభ్రమైన నీటితో కడిగి వైద్య సహాయం తీసుకోండి.", "sourceIds": ["NDMA-FLOOD-2024"]}
+          ]
+        }
+      }
+    },
+    "cyclone": {
+      "sourceIds": ["NDMA-CYCLONE-2024", "IMD-ALERT-2024"],
+      "translations": {
+        "en": {
+          "title": "Cyclone Preparedness & Response Guide",
+          "before": [
+            {"id": "cy-b1", "text": "Secure loose outdoor items, reinforce doors and windows, and trim weak tree branches.", "sourceIds": ["NDMA-CYCLONE-2024"]},
+            {"id": "cy-b2", "text": "Charge phones and power banks and prepare a 72-hour emergency kit.", "sourceIds": ["NDMA-CYCLONE-2024"]}
+          ],
+          "during": [
+            {"id": "cy-d1", "text": "Stay indoors away from glass windows; do not go outside during the calm eye of the cyclone.", "sourceIds": ["NDMA-CYCLONE-2024"]},
+            {"id": "cy-d2", "text": "Listen to official IMD/SDMA radio or mobile alerts for landfall updates.", "sourceIds": ["IMD-ALERT-2024"]}
+          ],
+          "after": [
+            {"id": "cy-a1", "text": "Avoid downed power lines, flooded streets, and damaged buildings.", "sourceIds": ["NDMA-CYCLONE-2024"]}
+          ],
+          "evacuation": [
+            {"id": "cy-e1", "text": "Evacuate early to designated cyclone shelters when coastal warnings are issued.", "sourceIds": ["NDMA-CYCLONE-2024"]}
+          ],
+          "firstAid": [
+            {"id": "cy-f1", "text": "Treat injuries promptly and seek emergency care via 108/112 if needed.", "sourceIds": ["NDMA-CYCLONE-2024"]}
+          ]
+        }
+      }
+    },
+    "earthquake": {
+      "sourceIds": ["NDMA-EQ-2024"],
+      "translations": {
+        "en": {
+          "title": "Earthquake Safety & Response Guide",
+          "before": [
+            {"id": "eq-b1", "text": "Anchor heavy furniture, water heaters, and shelves to walls.", "sourceIds": ["NDMA-EQ-2024"]},
+            {"id": "eq-b2", "text": "Identify safe spots in each room under sturdy tables or against interior walls.", "sourceIds": ["NDMA-EQ-2024"]}
+          ],
+          "during": [
+            {"id": "eq-d1", "text": "Drop, Cover, and Hold On under a sturdy table or desk until shaking stops.", "sourceIds": ["NDMA-EQ-2024"]},
+            {"id": "eq-d2", "text": "Stay away from glass, outer walls, and elevators.", "sourceIds": ["NDMA-EQ-2024"]}
+          ],
+          "after": [
+            {"id": "eq-a1", "text": "Expect aftershocks; evacuate carefully via stairs if the building is damaged.", "sourceIds": ["NDMA-EQ-2024"]}
+          ],
+          "evacuation": [
+            {"id": "eq-e1", "text": "Move to an open area away from buildings, trees, and overhead cables.", "sourceIds": ["NDMA-EQ-2024"]}
+          ],
+          "firstAid": [
+            {"id": "eq-f1", "text": "Check for injuries, apply direct pressure to bleeding, and do not move seriously injured persons unless in immediate danger.", "sourceIds": ["NDMA-EQ-2024"]}
+          ]
+        }
+      }
+    },
+    "fire": {
+      "sourceIds": ["NDMA-FIRE-2024"],
+      "translations": {
+        "en": {
+          "title": "Fire Safety & Evacuation Guide",
+          "before": [
+            {"id": "fr-b1", "text": "Keep exits clear, install smoke alarms if possible, and know two ways out of every room.", "sourceIds": ["NDMA-FIRE-2024"]}
+          ],
+          "during": [
+            {"id": "fr-d1", "text": "Stay low under smoke, cover nose/mouth with a damp cloth, and exit immediately.", "sourceIds": ["NDMA-FIRE-2024"]},
+            {"id": "fr-d2", "text": "Never use elevators during a fire; call 101 or 112 once safely outside.", "sourceIds": ["NDMA-FIRE-2024"]}
+          ],
+          "after": [
+            {"id": "fr-a1", "text": "Do not re-enter the building until fire officials declare it safe.", "sourceIds": ["NDMA-FIRE-2024"]}
+          ],
+          "evacuation": [
+            {"id": "fr-e1", "text": "Assemble at your family outdoor meeting point and account for all members.", "sourceIds": ["NDMA-FIRE-2024"]}
+          ],
+          "firstAid": [
+            {"id": "fr-f1", "text": "Cool minor burns with cool running water for 10-20 minutes; seek medical help for severe burns or smoke inhalation.", "sourceIds": ["NDMA-FIRE-2024"]}
+          ]
+        }
+      }
+    },
+    "landslide": {
+      "sourceIds": ["NDMA-LANDSLIDE-2024"],
+      "translations": {
+        "en": {
+          "title": "Landslide Preparedness & Response Guide",
+          "before": [
+            {"id": "ls-b1", "text": "Watch for ground cracks, leaning trees, or sudden muddy spring water during heavy rain.", "sourceIds": ["NDMA-LANDSLIDE-2024"]}
+          ],
+          "during": [
+            {"id": "ls-d1", "text": "Evacuate immediately away from the path of debris flow to stable high ground.", "sourceIds": ["NDMA-LANDSLIDE-2024"]}
+          ],
+          "after": [
+            {"id": "ls-a1", "text": "Stay away from the slide area as secondary slides and flooding may occur.", "sourceIds": ["NDMA-LANDSLIDE-2024"]}
+          ],
+          "evacuation": [
+            {"id": "ls-e1", "text": "Use pre-planned safe routes clear of steep slopes and drainage channels.", "sourceIds": ["NDMA-LANDSLIDE-2024"]}
+          ],
+          "firstAid": [
+            {"id": "ls-f1", "text": "Alert rescue teams (112) for trapped persons rather than entering unstable debris alone.", "sourceIds": ["NDMA-LANDSLIDE-2024"]}
+          ]
+        }
+      }
+    },
+    "severe_storm": {
+      "sourceIds": ["NDMA-STORM-2024", "IMD-ALERT-2024"],
+      "translations": {
+        "en": {
+          "title": "Severe Storm & Lightning Safety Guide",
+          "before": [
+            {"id": "st-b1", "text": "Unplug sensitive appliances and secure loose balcony or rooftop items.", "sourceIds": ["NDMA-STORM-2024"]}
+          ],
+          "during": [
+            {"id": "st-d1", "text": "Stay inside a sturdy enclosed building; avoid open fields, tall isolated trees, and metal structures.", "sourceIds": ["NDMA-STORM-2024"]}
+          ],
+          "after": [
+            {"id": "st-a1", "text": "Wait at least 30 minutes after the last thunderclap before resuming outdoor activities.", "sourceIds": ["NDMA-STORM-2024"]}
+          ],
+          "evacuation": [
+            {"id": "st-e1", "text": "If caught outdoors in a vehicle, stay inside with windows closed and avoid touching metal.", "sourceIds": ["NDMA-STORM-2024"]}
+          ],
+          "firstAid": [
+            {"id": "st-f1", "text": "Call 108/112 immediately for lightning strike victims and begin CPR if trained and unresponsive.", "sourceIds": ["NDMA-STORM-2024"]}
+          ]
+        }
+      }
+    }
+  }
+}
