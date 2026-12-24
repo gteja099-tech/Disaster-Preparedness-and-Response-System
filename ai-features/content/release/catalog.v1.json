@@ -1,0 +1,1775 @@
+{
+  "revision": "2026.12.24-v1",
+  "guides": [
+    {
+      "hazard": "flood",
+      "locationId": "IN-GENERAL",
+      "requestedLang": "en",
+      "contentLang": "en",
+      "revision": "2026.12.24-v1",
+      "title": "Flood Preparedness and Safety (India — National Guidance)",
+      "before": [
+        {
+          "id": "flood-in-before-1",
+          "text": "Prepare an emergency kit with dry food, safe drinking water, first-aid supplies, flashlights, extra batteries, and essential personal medicines.",
+          "sourceIds": ["SRC-NDMA-FLOOD", "SRC-IRCS-FA"]
+        },
+        {
+          "id": "flood-in-before-2",
+          "text": "Store important family documents and valuables in waterproof bags or containers.",
+          "sourceIds": ["SRC-NDMA-FLOOD"]
+        },
+        {
+          "id": "flood-in-before-3",
+          "text": "Learn safe routes to the nearest raised ground or officially designated flood shelter before monsoon rains begin.",
+          "sourceIds": ["SRC-NDMA-FLOOD", "SRC-NIDM-PREP"]
+        }
+      ],
+      "during": [
+        {
+          "id": "flood-in-during-1",
+          "text": "Do not walk, swim, or drive through moving floodwaters; just 2 feet of moving water can sweep away cars.",
+          "sourceIds": ["SRC-NDMA-FLOOD"]
+        },
+        {
+          "id": "flood-in-during-2",
+          "text": "Do not touch downed power lines or electrical equipment if you are wet or standing in water to prevent electrocution.",
+          "sourceIds": ["SRC-NDMA-FLOOD", "SRC-NIDM-PREP"]
+        },
+        {
+          "id": "flood-in-during-3",
+          "text": "Drink only boiled or chlorinated water and eat freshly cooked or covered food; do not consume food or tap water contaminated by floodwater.",
+          "sourceIds": ["SRC-NDMA-FLOOD"]
+        },
+        {
+          "id": "flood-in-during-4",
+          "text": "Do not allow children to play in or near floodwaters.",
+          "sourceIds": ["SRC-NDMA-FLOOD"]
+        },
+        {
+          "id": "flood-in-during-5",
+          "text": "Keep domestic animals and cattle untied so they can move to safer ground.",
+          "sourceIds": ["SRC-NDMA-FLOOD"]
+        }
+      ],
+      "after": [
+        {
+          "id": "flood-in-after-1",
+          "text": "Listen to official local authorities and return home only after the area is declared safe.",
+          "sourceIds": ["SRC-NDMA-FLOOD", "SRC-NIDM-PREP"]
+        },
+        {
+          "id": "flood-in-after-2",
+          "text": "Use mosquito nets and disinfectants as advised by health authorities to reduce post-flood disease risk.",
+          "sourceIds": ["SRC-NDMA-FLOOD"]
+        }
+      ],
+      "evacuation": [
+        {
+          "id": "flood-in-evac-1",
+          "text": "Evacuate promptly to raised ground or officially designated shelters when instructed by local disaster authorities.",
+          "sourceIds": ["SRC-NDMA-FLOOD", "SRC-MHA-ERSS"]
+        },
+        {
+          "id": "flood-in-evac-2",
+          "text": "For life-threatening emergencies, dial 112 (unified ERSS) or 1077 (District Disaster Control Room).",
+          "sourceIds": ["SRC-MHA-ERSS"]
+        }
+      ],
+      "firstAid": [
+        {
+          "id": "flood-in-fa-1",
+          "text": "Seek professional medical care for injuries, suspected waterborne illness, or exposure to floodwater; this assistant does not provide medical diagnosis or drug dosages.",
+          "sourceIds": ["SRC-IRCS-FA"]
+        }
+      ],
+      "supplies": [
+        {
+          "id": "sup-water",
+          "label": "Safe drinking water",
+          "note": "Sealed potable water plus supplies for boiling or chlorinating water when advised.",
+          "appliesTo": ["all"],
+          "sourceIds": ["SRC-NDMA-FLOOD", "SRC-IRCS-FA"]
+        },
+        {
+          "id": "sup-dry-food",
+          "label": "Ready-to-eat dry food",
+          "note": "Non-perishable covered rations suited for household dietary needs.",
+          "appliesTo": ["all", "child", "olderAdult"],
+          "sourceIds": ["SRC-NDMA-FLOOD"]
+        },
+        {
+          "id": "sup-docs-waterproof",
+          "label": "Waterproof document pouch",
+          "note": "Copies of identification, medical summaries, and essential household records in waterproof bags.",
+          "appliesTo": ["all"],
+          "sourceIds": ["SRC-NDMA-FLOOD"]
+        },
+        {
+          "id": "sup-torch-batteries",
+          "label": "Flashlight and extra batteries",
+          "note": "Battery-powered torch to avoid open flames during outages.",
+          "appliesTo": ["all"],
+          "sourceIds": ["SRC-NDMA-FLOOD"]
+        },
+        {
+          "id": "sup-first-aid",
+          "label": "Basic first-aid kit",
+          "note": "Clean dressings and basic supplies recommended in community first-aid training.",
+          "appliesTo": ["all"],
+          "sourceIds": ["SRC-IRCS-FA"]
+        },
+        {
+          "id": "sup-meds",
+          "label": "Essential personal medicines",
+          "note": "Existing physician-prescribed medicines kept dry with copies of prescriptions; follow doctor guidance only.",
+          "appliesTo": ["medication", "olderAdult"],
+          "sourceIds": ["SRC-NDMA-FLOOD", "SRC-IRCS-FA"]
+        },
+        {
+          "id": "sup-mobility-aid",
+          "label": "Mobility support essentials",
+          "note": "Keep walking aids, wheelchair accessories, or backup batteries ready for safe evacuation.",
+          "appliesTo": ["mobility", "olderAdult"],
+          "sourceIds": ["SRC-NIDM-PREP"]
+        },
+        {
+          "id": "sup-pet-care",
+          "label": "Pet water and ID tag",
+          "note": "Extra drinking water, leash/carrier, and dry food for domestic animals.",
+          "appliesTo": ["pet"],
+          "sourceIds": ["SRC-NDMA-FLOOD"]
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-NDMA-FLOOD",
+          "publisher": "National Disaster Management Authority (NDMA), Government of India",
+          "title": "Floods — Preparedness, Safety Do's and Don'ts",
+          "url": "https://www.ndma.gov.in",
+          "section": "Natural Hazards / Floods Do's and Don'ts",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-NIDM-PREP",
+          "publisher": "National Institute of Disaster Management (NIDM), Ministry of Home Affairs",
+          "title": "Disaster Preparedness Manuals and Framework Guidelines",
+          "url": "https://nidm.gov.in",
+          "section": "Documentation / Preparedness Handbooks and Guidelines",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-IRCS-FA",
+          "publisher": "Indian Red Cross Society (IRCS)",
+          "title": "Disaster Management, Emergency Kits, and Community First Aid Overview",
+          "url": "https://www.indianredcross.org",
+          "section": "Disaster Management & First Aid Services",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-MHA-ERSS",
+          "publisher": "Ministry of Home Affairs (MHA), Government of India",
+          "title": "Emergency Response Support System (ERSS) — 112",
+          "url": "https://112.gov.in",
+          "section": "Pan-India Unified Emergency Helpline Directory",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        }
+      ],
+      "notice": "National educational preparedness guidance. For live flood warnings, evacuation orders, and shelter locations, follow official district authorities and IMD bulletins."
+    },
+    {
+      "hazard": "cyclone",
+      "locationId": "IN-GENERAL",
+      "requestedLang": "en",
+      "contentLang": "en",
+      "revision": "2026.12.24-v1",
+      "title": "Cyclone Preparedness and Safety (India — National Guidance)",
+      "before": [
+        {
+          "id": "cyc-in-before-1",
+          "text": "Ignore rumors, stay calm, and keep mobile phones charged for emergency communication; prefer SMS when networks are congested.",
+          "sourceIds": ["SRC-NDMA-CYCLONE"]
+        },
+        {
+          "id": "cyc-in-before-2",
+          "text": "Secure loose roof sheets, board up glass windows, trim nearby tree branches, and remove loose sharp objects or tin sheets around your property.",
+          "sourceIds": ["SRC-NDMA-CYCLONE", "SRC-IMD-CYCLONE"]
+        },
+        {
+          "id": "cyc-in-before-3",
+          "text": "Store adequate ready-to-eat food and safe drinking water for at least one week, along with a battery-operated radio and flashlight.",
+          "sourceIds": ["SRC-NDMA-CYCLONE", "SRC-IMD-CYCLONE"]
+        },
+        {
+          "id": "cyc-in-before-4",
+          "text": "Monitor official IMD cyclone bulletins and local authority instructions continuously.",
+          "sourceIds": ["SRC-IMD-CYCLONE"]
+        }
+      ],
+      "during": [
+        {
+          "id": "cyc-in-during-1",
+          "text": "Switch off electrical mains, unplug appliances, and turn off gas connections before the storm intensifies.",
+          "sourceIds": ["SRC-NDMA-CYCLONE"]
+        },
+        {
+          "id": "cyc-in-during-2",
+          "text": "Stay inside a strong shelter or safe room away from glass windows and doors; if the structure begins to crumble, protect yourself under a sturdy table or with mattresses and heavy blankets.",
+          "sourceIds": ["SRC-NDMA-CYCLONE", "SRC-IMD-CYCLONE"]
+        },
+        {
+          "id": "cyc-in-during-3",
+          "text": "Do not panic or spread unverified rumors, and do not go outdoors during a temporary calm lull.",
+          "sourceIds": ["SRC-NDMA-CYCLONE"]
+        }
+      ],
+      "after": [
+        {
+          "id": "cyc-in-after-1",
+          "text": "Do not enter damaged buildings immediately after the cyclone passes, as structures may be unstable.",
+          "sourceIds": ["SRC-NDMA-CYCLONE"]
+        },
+        {
+          "id": "cyc-in-after-2",
+          "text": "Watch out for fallen power lines, sharp debris, and hidden floodwater; report downed utility lines immediately to authorities.",
+          "sourceIds": ["SRC-IMD-CYCLONE"]
+        },
+        {
+          "id": "cyc-in-after-3",
+          "text": "Stay tuned to official weather updates via battery-operated radio and drink only safe or chlorinated water.",
+          "sourceIds": ["SRC-NDMA-CYCLONE", "SRC-NIDM-PREP"]
+        }
+      ],
+      "evacuation": [
+        {
+          "id": "cyc-in-evac-1",
+          "text": "If instructed by local authorities to evacuate to a cyclone shelter, leave immediately using officially designated safe routes.",
+          "sourceIds": ["SRC-IMD-CYCLONE", "SRC-NDMA-CYCLONE"]
+        },
+        {
+          "id": "cyc-in-evac-2",
+          "text": "In an immediate emergency, call 112 (ERSS), 1070 (State Disaster Control Room), or 1077 (District Control Room).",
+          "sourceIds": ["SRC-MHA-ERSS"]
+        }
+      ],
+      "firstAid": [
+        {
+          "id": "cyc-in-fa-1",
+          "text": "Keep a basic first-aid kit handy and seek qualified medical assistance for injuries or acute illness.",
+          "sourceIds": ["SRC-IRCS-FA"]
+        }
+      ],
+      "supplies": [
+        {
+          "id": "sup-water-week",
+          "label": "Potable water (7-day reserve)",
+          "note": "Adequate safe drinking water stored in clean sealed containers for at least a week.",
+          "appliesTo": ["all"],
+          "sourceIds": ["SRC-NDMA-CYCLONE"]
+        },
+        {
+          "id": "sup-dry-food-week",
+          "label": "Ready-to-eat food (7-day reserve)",
+          "note": "Shelf-stable food suitable for infants, children, and older adults as needed.",
+          "appliesTo": ["all", "child", "olderAdult"],
+          "sourceIds": ["SRC-NDMA-CYCLONE"]
+        },
+        {
+          "id": "sup-radio",
+          "label": "Battery-operated radio",
+          "note": "Receive official IMD bulletins when mobile networks or power fail.",
+          "appliesTo": ["all"],
+          "sourceIds": ["SRC-IMD-CYCLONE", "SRC-NIDM-PREP"]
+        },
+        {
+          "id": "sup-power-bank",
+          "label": "Charged phone and backup battery",
+          "note": "Conserve battery and prefer SMS during emergency network congestion.",
+          "appliesTo": ["all"],
+          "sourceIds": ["SRC-NDMA-CYCLONE"]
+        },
+        {
+          "id": "sup-cyc-meds",
+          "label": "Essential personal medicines",
+          "note": "Keep doctor-prescribed medicines sealed and dry; do not alter dosage without medical advice.",
+          "appliesTo": ["medication", "olderAdult"],
+          "sourceIds": ["SRC-IRCS-FA"]
+        },
+        {
+          "id": "sup-cyc-torch",
+          "label": "Flashlight and extra batteries",
+          "note": "Reliable lighting after power mains are switched off.",
+          "appliesTo": ["all", "mobility"],
+          "sourceIds": ["SRC-IMD-CYCLONE"]
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-NDMA-CYCLONE",
+          "publisher": "National Disaster Management Authority (NDMA), Government of India",
+          "title": "Cyclones — Safety Do's and Don'ts",
+          "url": "https://www.ndma.gov.in",
+          "section": "Natural Hazards / Cyclones Do's and Don'ts",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-IMD-CYCLONE",
+          "publisher": "India Meteorological Department (IMD)",
+          "title": "Cyclone Safety Guidelines and Official Weather Bulletins",
+          "url": "https://www.imd.gov.in",
+          "section": "Cyclone Safety Guidelines",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-NIDM-PREP",
+          "publisher": "National Institute of Disaster Management (NIDM), Ministry of Home Affairs",
+          "title": "Disaster Preparedness Manuals and Framework Guidelines",
+          "url": "https://nidm.gov.in",
+          "section": "Documentation / Preparedness Handbooks and Guidelines",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-IRCS-FA",
+          "publisher": "Indian Red Cross Society (IRCS)",
+          "title": "Disaster Management, Emergency Kits, and Community First Aid Overview",
+          "url": "https://www.indianredcross.org",
+          "section": "Disaster Management & First Aid Services",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-MHA-ERSS",
+          "publisher": "Ministry of Home Affairs (MHA), Government of India",
+          "title": "Emergency Response Support System (ERSS) — 112",
+          "url": "https://112.gov.in",
+          "section": "Pan-India Unified Emergency Helpline Directory",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        }
+      ],
+      "notice": "National educational preparedness guidance. Current cyclone tracks, wind warnings, and shelter orders must come from IMD and official local authorities."
+    },
+    {
+      "hazard": "earthquake",
+      "locationId": "IN-GENERAL",
+      "requestedLang": "en",
+      "contentLang": "en",
+      "revision": "2026.12.24-v1",
+      "title": "Earthquake Preparedness and Safety (India — National Guidance)",
+      "before": [
+        {
+          "id": "eq-in-before-1",
+          "text": "Practice Drop, Cover, and Hold On drills with household members before an earthquake occurs.",
+          "sourceIds": ["SRC-NDMA-EQ"]
+        },
+        {
+          "id": "eq-in-before-2",
+          "text": "Secure heavy furniture, shelves, and overhead fixtures firmly to walls so they do not fall during shaking.",
+          "sourceIds": ["SRC-NDMA-EQ"]
+        },
+        {
+          "id": "eq-in-before-3",
+          "text": "Keep emergency kits, flashlights, sturdy shoes, and first-aid supplies in an easily accessible location.",
+          "sourceIds": ["SRC-NDMA-EQ", "SRC-IRCS-FA"]
+        }
+      ],
+      "during": [
+        {
+          "id": "eq-in-during-1",
+          "text": "If indoors, Drop to the ground, take Cover under a sturdy desk or table, and Hold On until the shaking stops; stay away from glass, windows, and exterior walls.",
+          "sourceIds": ["SRC-NDMA-EQ"]
+        },
+        {
+          "id": "eq-in-during-2",
+          "text": "Do not rush toward doors or try to exit multi-story buildings while shaking is ongoing, as falling debris and stampedes cause injuries.",
+          "sourceIds": ["SRC-NDMA-EQ"]
+        },
+        {
+          "id": "eq-in-during-3",
+          "text": "If outdoors, move away from buildings, trees, streetlights, and utility or power wires.",
+          "sourceIds": ["SRC-NDMA-EQ"]
+        },
+        {
+          "id": "eq-in-during-4",
+          "text": "If driving, pull over safely away from bridges, flyovers, and overpasses, and stay inside the vehicle until shaking stops.",
+          "sourceIds": ["SRC-NDMA-EQ"]
+        }
+      ],
+      "after": [
+        {
+          "id": "eq-in-after-1",
+          "text": "Do not use elevators after an earthquake; always use staircases if evacuation becomes necessary.",
+          "sourceIds": ["SRC-NDMA-EQ"]
+        },
+        {
+          "id": "eq-in-after-2",
+          "text": "Do not light matches, candles, or turn on heavy electrical switches if you suspect a gas leak.",
+          "sourceIds": ["SRC-NDMA-EQ"]
+        }
+      ],
+      "evacuation": [
+        {
+          "id": "eq-in-evac-1",
+          "text": "Evacuate damaged buildings carefully via staircases only after shaking stops, and move to an open area away from unstable walls.",
+          "sourceIds": ["SRC-NDMA-EQ", "SRC-NIDM-PREP"]
+        },
+        {
+          "id": "eq-in-evac-2",
+          "text": "For rescue, medical, or fire emergencies, dial 112 (unified ERSS) or 1078 (NDRF helpline).",
+          "sourceIds": ["SRC-MHA-ERSS"]
+        }
+      ],
+      "firstAid": [
+        {
+          "id": "eq-in-fa-1",
+          "text": "Use basic first-aid supplies only within your training and seek emergency medical help (108 / 112) for serious injuries.",
+          "sourceIds": ["SRC-IRCS-FA", "SRC-MHA-ERSS"]
+        }
+      ],
+      "supplies": [
+        {
+          "id": "sup-eq-kit",
+          "label": "Basic first-aid kit",
+          "note": "Accessible bandages and basic emergency dressings.",
+          "appliesTo": ["all"],
+          "sourceIds": ["SRC-NDMA-EQ", "SRC-IRCS-FA"]
+        },
+        {
+          "id": "sup-eq-torch",
+          "label": "Flashlight and extra batteries",
+          "note": "Safer alternative to matches or candles when checking after shaking.",
+          "appliesTo": ["all"],
+          "sourceIds": ["SRC-NDMA-EQ"]
+        },
+        {
+          "id": "sup-eq-shoes",
+          "label": "Sturdy closed shoes",
+          "note": "Keep near sleeping areas to protect feet from broken glass or debris.",
+          "appliesTo": ["all", "child", "olderAdult"],
+          "sourceIds": ["SRC-NIDM-PREP"]
+        },
+        {
+          "id": "sup-eq-whistle",
+          "label": "Emergency whistle",
+          "note": "Signals for help without shouting if trapped.",
+          "appliesTo": ["all", "mobility"],
+          "sourceIds": ["SRC-NIDM-PREP"]
+        },
+        {
+          "id": "sup-eq-meds",
+          "label": "Essential personal medicines",
+          "note": "Keep critical prescribed medicines in a grab bag; do not improvise doses.",
+          "appliesTo": ["medication", "olderAdult"],
+          "sourceIds": ["SRC-IRCS-FA"]
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-NDMA-EQ",
+          "publisher": "National Disaster Management Authority (NDMA), Government of India",
+          "title": "Earthquakes — Drop, Cover, and Hold On Guidelines",
+          "url": "https://www.ndma.gov.in",
+          "section": "Natural Hazards / Earthquakes Do's and Don'ts",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-NIDM-PREP",
+          "publisher": "National Institute of Disaster Management (NIDM), Ministry of Home Affairs",
+          "title": "Disaster Preparedness Manuals and Framework Guidelines",
+          "url": "https://nidm.gov.in",
+          "section": "Documentation / Preparedness Handbooks and Guidelines",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-IRCS-FA",
+          "publisher": "Indian Red Cross Society (IRCS)",
+          "title": "Disaster Management, Emergency Kits, and Community First Aid Overview",
+          "url": "https://www.indianredcross.org",
+          "section": "Disaster Management & First Aid Services",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-MHA-ERSS",
+          "publisher": "Ministry of Home Affairs (MHA), Government of India",
+          "title": "Emergency Response Support System (ERSS) — 112",
+          "url": "https://112.gov.in",
+          "section": "Pan-India Unified Emergency Helpline Directory",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        }
+      ],
+      "notice": "National educational preparedness guidance. Earthquake timing cannot be predicted; follow official advisories after any seismic event."
+    },
+    {
+      "hazard": "fire",
+      "locationId": "IN-GENERAL",
+      "requestedLang": "en",
+      "contentLang": "en",
+      "revision": "2026.12.24-v1",
+      "title": "Building Fire Safety and Evacuation (India — National Guidance)",
+      "before": [
+        {
+          "id": "fire-in-before-1",
+          "text": "Know at least two escape routes and the location of emergency fire exits in your building.",
+          "sourceIds": ["SRC-NDMA-FIRE"]
+        },
+        {
+          "id": "fire-in-before-2",
+          "text": "Keep balconies, corridors, staircases, and fire exit pathways completely clear of clutter, furniture, bicycles, or storage.",
+          "sourceIds": ["SRC-NDMA-FIRE"]
+        },
+        {
+          "id": "fire-in-before-3",
+          "text": "Do not lock, bolt, or wedge open fire-rated stairwell doors.",
+          "sourceIds": ["SRC-NDMA-FIRE"]
+        }
+      ],
+      "during": [
+        {
+          "id": "fire-in-during-1",
+          "text": "Evacuate calmly and immediately whenever a fire alarm or smoke detector sounds; do not panic, rush, or stop to collect belongings.",
+          "sourceIds": ["SRC-NDMA-FIRE"]
+        },
+        {
+          "id": "fire-in-during-2",
+          "text": "Before opening any closed door, feel it with the back of your hand; if it is hot, do not open it and use an alternate escape route.",
+          "sourceIds": ["SRC-NDMA-FIRE"]
+        },
+        {
+          "id": "fire-in-during-3",
+          "text": "If smoke is present, crawl low near the ground where air is cooler and cleaner.",
+          "sourceIds": ["SRC-NDMA-FIRE"]
+        },
+        {
+          "id": "fire-in-during-4",
+          "text": "Do not use lifts or elevators during a fire evacuation; always use enclosed fire exit staircases and close doors behind you.",
+          "sourceIds": ["SRC-NDMA-FIRE"]
+        },
+        {
+          "id": "fire-in-during-5",
+          "text": "If clothing catches fire, do not run: Stop, Drop to the ground covering your face and eyes, and Roll over (or wrap in a heavy blanket) to smother flames.",
+          "sourceIds": ["SRC-NDMA-FIRE"]
+        }
+      ],
+      "after": [
+        {
+          "id": "fire-in-after-1",
+          "text": "Do not re-enter a burned building for any reason until fire or emergency officials declare it safe.",
+          "sourceIds": ["SRC-NDMA-FIRE"]
+        },
+        {
+          "id": "fire-in-after-2",
+          "text": "Once safe outside, dial 101 (Fire) or 112 (unified ERSS) and provide the exact address and details.",
+          "sourceIds": ["SRC-NDMA-FIRE", "SRC-MHA-ERSS"]
+        }
+      ],
+      "evacuation": [
+        {
+          "id": "fire-in-evac-1",
+          "text": "Move steadily down fire exit stairs without pushing or overtaking, and ensure fire-rated stairwell doors latch shut behind you.",
+          "sourceIds": ["SRC-NDMA-FIRE"]
+        },
+        {
+          "id": "fire-in-evac-2",
+          "text": "Plan assistance for children, older adults, and people with mobility needs without using elevators.",
+          "sourceIds": ["SRC-NIDM-PREP", "SRC-NDMA-FIRE"]
+        }
+      ],
+      "firstAid": [
+        {
+          "id": "fire-in-fa-1",
+          "text": "Cool minor burns with clean running water and seek immediate medical attention (108 / 112) for serious burns or smoke inhalation.",
+          "sourceIds": ["SRC-NDMA-FIRE", "SRC-IRCS-FA", "SRC-MHA-ERSS"]
+        }
+      ],
+      "supplies": [
+        {
+          "id": "sup-fire-torch",
+          "label": "Flashlight and extra batteries",
+          "note": "Helps locate exit stairs if building power fails during smoke or fire.",
+          "appliesTo": ["all"],
+          "sourceIds": ["SRC-NDMA-FIRE"]
+        },
+        {
+          "id": "sup-fire-blanket",
+          "label": "Heavy blanket (non-synthetic)",
+          "note": "May help smother flames if clothing catches fire alongside Stop, Drop, and Roll.",
+          "appliesTo": ["all"],
+          "sourceIds": ["SRC-NDMA-FIRE"]
+        },
+        {
+          "id": "sup-fire-fa",
+          "label": "Basic first-aid kit",
+          "note": "Clean non-fluffy dressings while awaiting medical care; do not apply home remedies to severe burns.",
+          "appliesTo": ["all", "child"],
+          "sourceIds": ["SRC-IRCS-FA"]
+        },
+        {
+          "id": "sup-fire-whistle",
+          "label": "Evacuation whistle",
+          "note": "Alerts rescuers or family if smoke limits visibility.",
+          "appliesTo": ["all", "mobility", "olderAdult"],
+          "sourceIds": ["SRC-NIDM-PREP"]
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-NDMA-FIRE",
+          "publisher": "National Disaster Management Authority (NDMA) & MHA Fire Safety Guidelines",
+          "title": "Building Fire Safety — Do's, Don'ts, and Stop Drop and Roll",
+          "url": "https://www.ndma.gov.in",
+          "section": "Man-Made Hazards / Fire Safety Guidelines",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-NIDM-PREP",
+          "publisher": "National Institute of Disaster Management (NIDM), Ministry of Home Affairs",
+          "title": "Disaster Preparedness Manuals and Framework Guidelines",
+          "url": "https://nidm.gov.in",
+          "section": "Documentation / Preparedness Handbooks and Guidelines",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-IRCS-FA",
+          "publisher": "Indian Red Cross Society (IRCS)",
+          "title": "Disaster Management, Emergency Kits, and Community First Aid Overview",
+          "url": "https://www.indianredcross.org",
+          "section": "Disaster Management & First Aid Services",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-MHA-ERSS",
+          "publisher": "Ministry of Home Affairs (MHA), Government of India",
+          "title": "Emergency Response Support System (ERSS) — 112",
+          "url": "https://112.gov.in",
+          "section": "Pan-India Unified Emergency Helpline Directory",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        }
+      ],
+      "notice": "National educational fire safety guidance. For an active fire, evacuate immediately and call 101 or 112 once safe."
+    },
+    {
+      "hazard": "landslide",
+      "locationId": "IN-GENERAL",
+      "requestedLang": "en",
+      "contentLang": "en",
+      "revision": "2026.12.24-v1",
+      "title": "Landslide Preparedness and Safety (India — National Guidance)",
+      "before": [
+        {
+          "id": "land-in-before-1",
+          "text": "Check official weather forecasts and warnings before traveling to hilly or mountainous areas.",
+          "sourceIds": ["SRC-NDMA-LANDSLIDE"]
+        },
+        {
+          "id": "land-in-before-2",
+          "text": "Keep drainage channels around homes clean and free of debris to prevent water clogging on slopes.",
+          "sourceIds": ["SRC-NDMA-LANDSLIDE"]
+        },
+        {
+          "id": "land-in-before-3",
+          "text": "Do not build homes near steep slopes, drainage paths, or unstable cliffs, and do not excavate the base (toe) of a slope without authorized structural protection.",
+          "sourceIds": ["SRC-NDMA-LANDSLIDE"]
+        },
+        {
+          "id": "land-in-before-4",
+          "text": "Plant deep-rooted trees and vegetation on slopes to help bind soil.",
+          "sourceIds": ["SRC-NDMA-LANDSLIDE"]
+        }
+      ],
+      "during": [
+        {
+          "id": "land-in-during-1",
+          "text": "Stay alert and listen for unusual sounds such as cracking trees or rolling boulders that may signal moving debris.",
+          "sourceIds": ["SRC-NDMA-LANDSLIDE"]
+        },
+        {
+          "id": "land-in-during-2",
+          "text": "Move away from the path of a landslide or downstream river valleys as quickly as possible.",
+          "sourceIds": ["SRC-NDMA-LANDSLIDE"]
+        }
+      ],
+      "after": [
+        {
+          "id": "land-in-after-1",
+          "text": "Stay away from the landslide area because secondary slides can occur.",
+          "sourceIds": ["SRC-NDMA-LANDSLIDE", "SRC-NIDM-PREP"]
+        },
+        {
+          "id": "land-in-after-2",
+          "text": "Do not walk over loose mud, fallen debris, or downed electrical wires; report damaged utility lines to local authorities.",
+          "sourceIds": ["SRC-NDMA-LANDSLIDE"]
+        }
+      ],
+      "evacuation": [
+        {
+          "id": "land-in-evac-1",
+          "text": "Follow local authority evacuation instructions immediately and avoid steep road cuts or river valleys during heavy rainfall.",
+          "sourceIds": ["SRC-NDMA-LANDSLIDE", "SRC-MHA-ERSS"]
+        },
+        {
+          "id": "land-in-evac-2",
+          "text": "Call 112 (unified ERSS) or 1077 (District Disaster Control Room) if people are trapped or roadways are blocked.",
+          "sourceIds": ["SRC-MHA-ERSS"]
+        }
+      ],
+      "firstAid": [
+        {
+          "id": "land-in-fa-1",
+          "text": "Do not enter unstable slide debris to attempt unassisted rescue; call emergency services (112 / 1078) and obtain professional medical care for injuries.",
+          "sourceIds": ["SRC-IRCS-FA", "SRC-MHA-ERSS"]
+        }
+      ],
+      "supplies": [
+        {
+          "id": "sup-land-torch",
+          "label": "Flashlight and extra batteries",
+          "note": "Essential for low-visibility evacuations in hilly terrain during rain or outages.",
+          "appliesTo": ["all"],
+          "sourceIds": ["SRC-NIDM-PREP"]
+        },
+        {
+          "id": "sup-land-docs",
+          "label": "Waterproof document pouch",
+          "note": "Keep ID and medical records ready in case urgent evacuation is ordered.",
+          "appliesTo": ["all"],
+          "sourceIds": ["SRC-NIDM-PREP"]
+        },
+        {
+          "id": "sup-land-shoes",
+          "label": "Sturdy closed footwear",
+          "note": "Protects feet on uneven, wet, or rocky ground during evacuation.",
+          "appliesTo": ["all", "child", "olderAdult"],
+          "sourceIds": ["SRC-NIDM-PREP"]
+        },
+        {
+          "id": "sup-land-fa",
+          "label": "Basic first-aid kit",
+          "note": "Standard community first-aid supplies for minor scrapes while awaiting help.",
+          "appliesTo": ["all"],
+          "sourceIds": ["SRC-IRCS-FA"]
+        },
+        {
+          "id": "sup-land-meds",
+          "label": "Essential personal medicines",
+          "note": "Pack physician-prescribed medications if road access may be cut off.",
+          "appliesTo": ["medication", "olderAdult"],
+          "sourceIds": ["SRC-IRCS-FA"]
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-NDMA-LANDSLIDE",
+          "publisher": "National Disaster Management Authority (NDMA), Government of India",
+          "title": "Landslides — Preparedness and Response Do's and Don'ts",
+          "url": "https://www.ndma.gov.in",
+          "section": "Natural Hazards / Landslides Do's and Don'ts",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-NIDM-PREP",
+          "publisher": "National Institute of Disaster Management (NIDM), Ministry of Home Affairs",
+          "title": "Disaster Preparedness Manuals and Framework Guidelines",
+          "url": "https://nidm.gov.in",
+          "section": "Documentation / Preparedness Handbooks and Guidelines",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-IRCS-FA",
+          "publisher": "Indian Red Cross Society (IRCS)",
+          "title": "Disaster Management, Emergency Kits, and Community First Aid Overview",
+          "url": "https://www.indianredcross.org",
+          "section": "Disaster Management & First Aid Services",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-MHA-ERSS",
+          "publisher": "Ministry of Home Affairs (MHA), Government of India",
+          "title": "Emergency Response Support System (ERSS) — 112",
+          "url": "https://112.gov.in",
+          "section": "Pan-India Unified Emergency Helpline Directory",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        }
+      ],
+      "notice": "National educational preparedness guidance. Follow official IMD rainfall alerts and local district advisories for slope hazard closures."
+    },
+    {
+      "hazard": "severe_storm",
+      "locationId": "IN-GENERAL",
+      "requestedLang": "en",
+      "contentLang": "en",
+      "revision": "2026.12.24-v1",
+      "title": "Severe Storm, Thunderstorm and Lightning Safety (India — National Guidance)",
+      "before": [
+        {
+          "id": "storm-in-before-1",
+          "text": "Check official weather forecasts before outdoor activities and postpone travel if thunderstorms or lightning are predicted.",
+          "sourceIds": ["SRC-NDMA-STORM", "SRC-IMD-STORM"]
+        },
+        {
+          "id": "storm-in-before-2",
+          "text": "Follow the 30/30 rule: go indoors if you cannot count to 30 between seeing lightning and hearing thunder, and stay indoors for 30 minutes after the last clap of thunder.",
+          "sourceIds": ["SRC-NDMA-STORM", "SRC-IMD-STORM"]
+        },
+        {
+          "id": "storm-in-before-3",
+          "text": "Secure outdoor objects that could blow away and unplug sensitive or heavy electrical appliances before the storm arrives.",
+          "sourceIds": ["SRC-NDMA-STORM", "SRC-IMD-STORM"]
+        }
+      ],
+      "during": [
+        {
+          "id": "storm-in-during-1",
+          "text": "Indoors, stay away from windows, doors, porches, concrete floors, and concrete walls; do not use corded phones or touch plumbing, metal pipes, or running water.",
+          "sourceIds": ["SRC-NDMA-STORM", "SRC-IMD-STORM"]
+        },
+        {
+          "id": "storm-in-during-2",
+          "text": "Outdoors, seek shelter inside a fully enclosed substantial building or a hard-topped metal vehicle with windows rolled up; do not shelter under isolated or tall trees.",
+          "sourceIds": ["SRC-NDMA-STORM", "SRC-IMD-STORM"]
+        },
+        {
+          "id": "storm-in-during-3",
+          "text": "If trapped in the open with no shelter, find a low-lying area and crouch low on the balls of your feet with your head between your knees and ears covered; do not lie flat on the ground, and spread out if in a group.",
+          "sourceIds": ["SRC-NDMA-STORM", "SRC-IMD-STORM"]
+        },
+        {
+          "id": "storm-in-during-4",
+          "text": "Rubber-soled shoes and rubber tires do not provide protection against lightning.",
+          "sourceIds": ["SRC-NDMA-STORM", "SRC-IMD-STORM"]
+        },
+        {
+          "id": "storm-in-during-5",
+          "text": "If your hair stands on end or skin tingles, a strike may be imminent — drop immediately into the defensive crouch.",
+          "sourceIds": ["SRC-NDMA-STORM"]
+        }
+      ],
+      "after": [
+        {
+          "id": "storm-in-after-1",
+          "text": "Wait at least 30 minutes after the last thunder before resuming outdoor activity, and avoid fallen power lines, damaged structures, and sharp debris.",
+          "sourceIds": ["SRC-IMD-STORM"]
+        },
+        {
+          "id": "storm-in-after-2",
+          "text": "Move livestock into enclosed shelters equipped with lightning protection when feasible rather than letting animals gather under trees.",
+          "sourceIds": ["SRC-NDMA-STORM"]
+        }
+      ],
+      "evacuation": [
+        {
+          "id": "storm-in-evac-1",
+          "text": "Evacuate open fields, water bodies, hilltops, and metal structures immediately when lightning approaches; dial 112 for emergencies.",
+          "sourceIds": ["SRC-IMD-STORM", "SRC-MHA-ERSS"]
+        }
+      ],
+      "firstAid": [
+        {
+          "id": "storm-in-fa-1",
+          "text": "Call 108 or 112 immediately for anyone injured during a storm or lightning strike; seek professional medical evaluation.",
+          "sourceIds": ["SRC-IRCS-FA", "SRC-MHA-ERSS"]
+        }
+      ],
+      "supplies": [
+        {
+          "id": "sup-storm-torch",
+          "label": "Flashlight and extra batteries",
+          "note": "Lighting during storm-related power outages.",
+          "appliesTo": ["all"],
+          "sourceIds": ["SRC-IMD-CYCLONE"]
+        },
+        {
+          "id": "sup-storm-radio",
+          "label": "Battery-operated radio",
+          "note": "Monitor official IMD weather updates during power or network loss.",
+          "appliesTo": ["all"],
+          "sourceIds": ["SRC-IMD-CYCLONE"]
+        },
+        {
+          "id": "sup-storm-water",
+          "label": "Safe drinking water",
+          "note": "Keep potable water indoors so you do not leave shelter during a storm.",
+          "appliesTo": ["all", "child", "olderAdult"],
+          "sourceIds": ["SRC-NIDM-PREP"]
+        },
+        {
+          "id": "sup-storm-pet",
+          "label": "Pet carrier or indoor leash",
+          "note": "Bring domestic animals indoors away from open yards and trees.",
+          "appliesTo": ["pet"],
+          "sourceIds": ["SRC-NDMA-STORM"]
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-NDMA-STORM",
+          "publisher": "National Disaster Management Authority (NDMA), Government of India",
+          "title": "Thunderstorms and Lightning — Do's and Don'ts",
+          "url": "https://www.ndma.gov.in",
+          "section": "Natural Hazards / Thunderstorm and Lightning Safety",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-IMD-STORM",
+          "publisher": "India Meteorological Department (IMD)",
+          "title": "Thunderstorm and Lightning Safety Guidelines",
+          "url": "https://www.imd.gov.in",
+          "section": "Thunderstorm and Lightning / 30-30 Rule",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-IMD-CYCLONE",
+          "publisher": "India Meteorological Department (IMD)",
+          "title": "Cyclone Safety Guidelines and Official Weather Bulletins",
+          "url": "https://www.imd.gov.in",
+          "section": "Cyclone Safety Guidelines",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-NIDM-PREP",
+          "publisher": "National Institute of Disaster Management (NIDM), Ministry of Home Affairs",
+          "title": "Disaster Preparedness Manuals and Framework Guidelines",
+          "url": "https://nidm.gov.in",
+          "section": "Documentation / Preparedness Handbooks and Guidelines",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-IRCS-FA",
+          "publisher": "Indian Red Cross Society (IRCS)",
+          "title": "Disaster Management, Emergency Kits, and Community First Aid Overview",
+          "url": "https://www.indianredcross.org",
+          "section": "Disaster Management & First Aid Services",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-MHA-ERSS",
+          "publisher": "Ministry of Home Affairs (MHA), Government of India",
+          "title": "Emergency Response Support System (ERSS) — 112",
+          "url": "https://112.gov.in",
+          "section": "Pan-India Unified Emergency Helpline Directory",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        }
+      ],
+      "notice": "National educational preparedness guidance. For live lightning or severe storm alerts, rely on official IMD bulletins and district authorities."
+    },
+    {
+      "hazard": "cyclone",
+      "locationId": "IN-AP-VSKP",
+      "requestedLang": "en",
+      "contentLang": "en",
+      "revision": "2026.12.24-v1",
+      "title": "Cyclone Preparedness and Safety (Visakhapatnam, Andhra Pradesh)",
+      "before": [
+        {
+          "id": "cyc-vskp-before-1",
+          "text": "Monitor official IMD cyclone bulletins and Andhra Pradesh State Disaster Management Authority (APSDMA) advisories before taking action; ignore unverified social media rumors.",
+          "sourceIds": ["SRC-IMD-CYCLONE", "SRC-APSDMA-LOCAL", "SRC-NDMA-CYCLONE"]
+        },
+        {
+          "id": "cyc-vskp-before-2",
+          "text": "Secure loose roof sheets, board up glass windows, trim tree branches, and keep phones charged (prefer SMS).",
+          "sourceIds": ["SRC-NDMA-CYCLONE"]
+        },
+        {
+          "id": "cyc-vskp-before-3",
+          "text": "Store ready-to-eat food and safe drinking water for at least one week, plus a battery-operated radio and flashlight.",
+          "sourceIds": ["SRC-NDMA-CYCLONE", "SRC-IMD-CYCLONE"]
+        }
+      ],
+      "during": [
+        {
+          "id": "cyc-vskp-during-1",
+          "text": "Switch off electrical mains, unplug appliances, turn off gas connections, and shelter indoors away from windows.",
+          "sourceIds": ["SRC-NDMA-CYCLONE"]
+        },
+        {
+          "id": "cyc-vskp-during-2",
+          "text": "Do not go outdoors during a temporary calm lull; report urgent danger via 112 (ERSS) or district control room 1077.",
+          "sourceIds": ["SRC-NDMA-CYCLONE", "SRC-MHA-ERSS"]
+        }
+      ],
+      "after": [
+        {
+          "id": "cyc-vskp-after-1",
+          "text": "Do not enter damaged buildings or touch fallen power lines; report electricity hazards in Visakhapatnam to APEPDCL call center 155333 and civic issues to GVMC toll-free 1800-4250-0009.",
+          "sourceIds": ["SRC-GVMC-LOCAL", "SRC-IMD-CYCLONE"]
+        },
+        {
+          "id": "cyc-vskp-after-2",
+          "text": "Use only safe or chlorinated drinking water and follow Visakhapatnam District Administration and APSDMA recovery updates.",
+          "sourceIds": ["SRC-NDMA-CYCLONE", "SRC-VSKP-DIST", "SRC-APSDMA-LOCAL"]
+        }
+      ],
+      "evacuation": [
+        {
+          "id": "cyc-vskp-evac-1",
+          "text": "Follow Visakhapatnam District Administration and APSDMA instructions for official shelter locations and evacuation routes; static shelter addresses are intentionally omitted because they change by event.",
+          "sourceIds": ["SRC-APSDMA-LOCAL", "SRC-VSKP-DIST"]
+        }
+      ],
+      "firstAid": [
+        {
+          "id": "cyc-vskp-fa-1",
+          "text": "For injuries or medical emergencies call 108 (Ambulance) or 112 (ERSS); keep a basic first-aid kit ready.",
+          "sourceIds": ["SRC-IRCS-FA", "SRC-MHA-ERSS"]
+        }
+      ],
+      "supplies": [
+        {
+          "id": "sup-vskp-water-week",
+          "label": "Potable water (7-day reserve)",
+          "note": "Adequate sealed drinking water for at least a week.",
+          "appliesTo": ["all"],
+          "sourceIds": ["SRC-NDMA-CYCLONE"]
+        },
+        {
+          "id": "sup-vskp-food-week",
+          "label": "Ready-to-eat food (7-day reserve)",
+          "note": "Non-perishable household rations suited for children and older adults.",
+          "appliesTo": ["all", "child", "olderAdult"],
+          "sourceIds": ["SRC-NDMA-CYCLONE"]
+        },
+        {
+          "id": "sup-vskp-radio",
+          "label": "Battery-operated radio",
+          "note": "Monitor IMD and APSDMA official broadcasts during power/network outages.",
+          "appliesTo": ["all"],
+          "sourceIds": ["SRC-IMD-CYCLONE", "SRC-APSDMA-LOCAL"]
+        },
+        {
+          "id": "sup-vskp-meds",
+          "label": "Essential personal medicines",
+          "note": "Physician-prescribed medications kept dry with prescription copies.",
+          "appliesTo": ["medication", "olderAdult"],
+          "sourceIds": ["SRC-IRCS-FA"]
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-NDMA-CYCLONE",
+          "publisher": "National Disaster Management Authority (NDMA), Government of India",
+          "title": "Cyclones — Safety Do's and Don'ts",
+          "url": "https://www.ndma.gov.in",
+          "section": "Natural Hazards / Cyclones Do's and Don'ts",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-IMD-CYCLONE",
+          "publisher": "India Meteorological Department (IMD)",
+          "title": "Cyclone Safety Guidelines and Official Weather Bulletins",
+          "url": "https://www.imd.gov.in",
+          "section": "Cyclone Safety Guidelines",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-APSDMA-LOCAL",
+          "publisher": "Andhra Pradesh State Disaster Management Authority (APSDMA)",
+          "title": "APSDMA Official Disaster Monitoring and Response Portal",
+          "url": "https://apsdma.ap.gov.in",
+          "section": "State Disaster Monitoring & Official Advisories",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-VSKP-DIST",
+          "publisher": "Visakhapatnam District Administration, Government of Andhra Pradesh",
+          "title": "Visakhapatnam District Administration Emergency Helplines",
+          "url": "https://visakhapatnam.ap.gov.in",
+          "section": "District Helplines & Citizen Services",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-GVMC-LOCAL",
+          "publisher": "Greater Visakhapatnam Municipal Corporation (GVMC)",
+          "title": "GVMC Civic Grievance and Emergency Services Directory",
+          "url": "https://www.gvmc.gov.in",
+          "section": "Toll-Free Call Center & Emergency Contacts",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-IRCS-FA",
+          "publisher": "Indian Red Cross Society (IRCS)",
+          "title": "Disaster Management, Emergency Kits, and Community First Aid Overview",
+          "url": "https://www.indianredcross.org",
+          "section": "Disaster Management & First Aid Services",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-MHA-ERSS",
+          "publisher": "Ministry of Home Affairs (MHA), Government of India",
+          "title": "Emergency Response Support System (ERSS) — 112",
+          "url": "https://112.gov.in",
+          "section": "Pan-India Unified Emergency Helpline Directory",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        }
+      ],
+      "notice": "Safety actions follow national NDMA/IMD guidance paired with verified Visakhapatnam/APSDMA official contacts. Confirm active shelter lists and warnings directly with APSDMA and the District Administration."
+    },
+    {
+      "hazard": "flood",
+      "locationId": "IN-AP-VSKP",
+      "requestedLang": "en",
+      "contentLang": "en",
+      "revision": "2026.12.24-v1",
+      "title": "Flood Preparedness and Safety (Visakhapatnam, Andhra Pradesh)",
+      "before": [
+        {
+          "id": "flood-vskp-before-1",
+          "text": "Store important documents in waterproof bags and prepare an emergency kit with dry food, safe drinking water, flashlight, batteries, and essential medicines.",
+          "sourceIds": ["SRC-NDMA-FLOOD", "SRC-IRCS-FA"]
+        },
+        {
+          "id": "flood-vskp-before-2",
+          "text": "Monitor official APSDMA and Visakhapatnam District Administration advisories during heavy rain alerts.",
+          "sourceIds": ["SRC-APSDMA-LOCAL", "SRC-VSKP-DIST"]
+        }
+      ],
+      "during": [
+        {
+          "id": "flood-vskp-during-1",
+          "text": "Do not walk, swim, or drive through moving floodwaters; just 2 feet of moving water can sweep away cars.",
+          "sourceIds": ["SRC-NDMA-FLOOD"]
+        },
+        {
+          "id": "flood-vskp-during-2",
+          "text": "Do not touch downed power lines or wet electrical equipment; report electrical hazards in Visakhapatnam to APEPDCL 155333 and civic emergencies to GVMC 1800-4250-0009.",
+          "sourceIds": ["SRC-NDMA-FLOOD", "SRC-GVMC-LOCAL"]
+        },
+        {
+          "id": "flood-vskp-during-3",
+          "text": "Drink only boiled or chlorinated water and keep children away from floodwaters.",
+          "sourceIds": ["SRC-NDMA-FLOOD"]
+        }
+      ],
+      "after": [
+        {
+          "id": "flood-vskp-after-1",
+          "text": "Return home only when declared safe by local authorities, and use disinfectants and mosquito nets as advised.",
+          "sourceIds": ["SRC-NDMA-FLOOD", "SRC-VSKP-DIST"]
+        }
+      ],
+      "evacuation": [
+        {
+          "id": "flood-vskp-evac-1",
+          "text": "Evacuate to raised ground or officially designated shelters when directed; call 112 (ERSS) or 1077 (District Control Room) for urgent assistance.",
+          "sourceIds": ["SRC-MHA-ERSS", "SRC-NDMA-FLOOD"]
+        }
+      ],
+      "firstAid": [
+        {
+          "id": "flood-vskp-fa-1",
+          "text": "Seek medical care (108 / 112) for injuries or suspected waterborne illness after flood exposure.",
+          "sourceIds": ["SRC-IRCS-FA", "SRC-MHA-ERSS"]
+        }
+      ],
+      "supplies": [
+        {
+          "id": "sup-vskp-fl-water",
+          "label": "Safe drinking water",
+          "note": "Sealed potable water plus means to boil or chlorinate water.",
+          "appliesTo": ["all"],
+          "sourceIds": ["SRC-NDMA-FLOOD"]
+        },
+        {
+          "id": "sup-vskp-fl-docs",
+          "label": "Waterproof document pouch",
+          "note": "Protect ID cards, prescriptions, and essential household papers.",
+          "appliesTo": ["all"],
+          "sourceIds": ["SRC-NDMA-FLOOD"]
+        },
+        {
+          "id": "sup-vskp-fl-torch",
+          "label": "Flashlight and extra batteries",
+          "note": "Safe lighting during waterlogging and power outages.",
+          "appliesTo": ["all", "mobility"],
+          "sourceIds": ["SRC-NDMA-FLOOD"]
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-NDMA-FLOOD",
+          "publisher": "National Disaster Management Authority (NDMA), Government of India",
+          "title": "Floods — Preparedness, Safety Do's and Don'ts",
+          "url": "https://www.ndma.gov.in",
+          "section": "Natural Hazards / Floods Do's and Don'ts",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-APSDMA-LOCAL",
+          "publisher": "Andhra Pradesh State Disaster Management Authority (APSDMA)",
+          "title": "APSDMA Official Disaster Monitoring and Response Portal",
+          "url": "https://apsdma.ap.gov.in",
+          "section": "State Disaster Monitoring & Official Advisories",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-VSKP-DIST",
+          "publisher": "Visakhapatnam District Administration, Government of Andhra Pradesh",
+          "title": "Visakhapatnam District Administration Emergency Helplines",
+          "url": "https://visakhapatnam.ap.gov.in",
+          "section": "District Helplines & Citizen Services",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-GVMC-LOCAL",
+          "publisher": "Greater Visakhapatnam Municipal Corporation (GVMC)",
+          "title": "GVMC Civic Grievance and Emergency Services Directory",
+          "url": "https://www.gvmc.gov.in",
+          "section": "Toll-Free Call Center & Emergency Contacts",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-IRCS-FA",
+          "publisher": "Indian Red Cross Society (IRCS)",
+          "title": "Disaster Management, Emergency Kits, and Community First Aid Overview",
+          "url": "https://www.indianredcross.org",
+          "section": "Disaster Management & First Aid Services",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-MHA-ERSS",
+          "publisher": "Ministry of Home Affairs (MHA), Government of India",
+          "title": "Emergency Response Support System (ERSS) — 112",
+          "url": "https://112.gov.in",
+          "section": "Pan-India Unified Emergency Helpline Directory",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        }
+      ],
+      "notice": "Safety actions follow national NDMA guidance paired with verified Visakhapatnam/GVMC/APSDMA official portals and helplines."
+    },
+    {
+      "hazard": "flood",
+      "locationId": "IN-TS-HYD",
+      "requestedLang": "en",
+      "contentLang": "en",
+      "revision": "2026.12.24-v1",
+      "title": "Flood Preparedness and Safety (Hyderabad, Telangana)",
+      "before": [
+        {
+          "id": "flood-hyd-before-1",
+          "text": "Prepare a household emergency kit with dry food, safe drinking water, flashlight, extra batteries, first-aid supplies, and waterproof bags for important documents.",
+          "sourceIds": ["SRC-NDMA-FLOOD", "SRC-IRCS-FA"]
+        },
+        {
+          "id": "flood-hyd-before-2",
+          "text": "Check official GHMC and Telangana State Disaster Response and Fire Services updates during heavy rainfall warnings.",
+          "sourceIds": ["SRC-GHMC-LOCAL", "SRC-TS-FIRE"]
+        }
+      ],
+      "during": [
+        {
+          "id": "flood-hyd-during-1",
+          "text": "Do not walk, swim, or drive through moving urban floodwaters; just 2 feet of moving water can sweep away cars.",
+          "sourceIds": ["SRC-NDMA-FLOOD"]
+        },
+        {
+          "id": "flood-hyd-during-2",
+          "text": "Do not touch downed power lines or wet electrical equipment, and do not allow children to play near flooded roads or open drains.",
+          "sourceIds": ["SRC-NDMA-FLOOD"]
+        },
+        {
+          "id": "flood-hyd-during-3",
+          "text": "Drink only boiled or chlorinated water and avoid food exposed to floodwater.",
+          "sourceIds": ["SRC-NDMA-FLOOD"]
+        }
+      ],
+      "after": [
+        {
+          "id": "flood-hyd-after-1",
+          "text": "Follow local authority clearance before returning to waterlogged premises, and use disinfectants and mosquito protection as advised.",
+          "sourceIds": ["SRC-NDMA-FLOOD", "SRC-GHMC-LOCAL"]
+        }
+      ],
+      "evacuation": [
+        {
+          "id": "flood-hyd-evac-1",
+          "text": "For life-threatening flooding or rescue requests in Hyderabad, call 112 (unified ERSS) or 101 (Fire & Disaster Response).",
+          "sourceIds": ["SRC-MHA-ERSS", "SRC-TS-FIRE"]
+        }
+      ],
+      "firstAid": [
+        {
+          "id": "flood-hyd-fa-1",
+          "text": "Seek medical assistance (108 / 112) for injuries or floodwater-related illness.",
+          "sourceIds": ["SRC-IRCS-FA", "SRC-MHA-ERSS"]
+        }
+      ],
+      "supplies": [
+        {
+          "id": "sup-hyd-fl-water",
+          "label": "Safe drinking water",
+          "note": "Sealed potable water reserve and purification supplies.",
+          "appliesTo": ["all"],
+          "sourceIds": ["SRC-NDMA-FLOOD"]
+        },
+        {
+          "id": "sup-hyd-fl-docs",
+          "label": "Waterproof document pouch",
+          "note": "Keep ID and medical records protected from rainwater.",
+          "appliesTo": ["all"],
+          "sourceIds": ["SRC-NDMA-FLOOD"]
+        },
+        {
+          "id": "sup-hyd-fl-torch",
+          "label": "Flashlight and extra batteries",
+          "note": "Lighting during monsoon power cuts.",
+          "appliesTo": ["all", "olderAdult"],
+          "sourceIds": ["SRC-NDMA-FLOOD"]
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-NDMA-FLOOD",
+          "publisher": "National Disaster Management Authority (NDMA), Government of India",
+          "title": "Floods — Preparedness, Safety Do's and Don'ts",
+          "url": "https://www.ndma.gov.in",
+          "section": "Natural Hazards / Floods Do's and Don'ts",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-GHMC-LOCAL",
+          "publisher": "Greater Hyderabad Municipal Corporation (GHMC)",
+          "title": "GHMC Official Civic Services Portal",
+          "url": "https://www.ghmc.gov.in",
+          "section": "Civic Administration & Local Advisories",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-TS-FIRE",
+          "publisher": "Telangana State Disaster Response and Fire Services Department",
+          "title": "Telangana State Disaster Response and Fire Services Portal",
+          "url": "https://fire.telangana.gov.in",
+          "section": "Emergency Response & Fire Safety Services",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-IRCS-FA",
+          "publisher": "Indian Red Cross Society (IRCS)",
+          "title": "Disaster Management, Emergency Kits, and Community First Aid Overview",
+          "url": "https://www.indianredcross.org",
+          "section": "Disaster Management & First Aid Services",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-MHA-ERSS",
+          "publisher": "Ministry of Home Affairs (MHA), Government of India",
+          "title": "Emergency Response Support System (ERSS) — 112",
+          "url": "https://112.gov.in",
+          "section": "Pan-India Unified Emergency Helpline Directory",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        }
+      ],
+      "notice": "Safety actions follow national NDMA guidance paired with verified GHMC and Telangana Disaster Response & Fire Services portals."
+    },
+    {
+      "hazard": "fire",
+      "locationId": "IN-TS-HYD",
+      "requestedLang": "en",
+      "contentLang": "en",
+      "revision": "2026.12.24-v1",
+      "title": "Building Fire Safety and Evacuation (Hyderabad, Telangana)",
+      "before": [
+        {
+          "id": "fire-hyd-before-1",
+          "text": "Know at least two escape routes and keep corridors, balconies, and fire exit staircases completely clear of storage or obstruction.",
+          "sourceIds": ["SRC-NDMA-FIRE", "SRC-TS-FIRE"]
+        },
+        {
+          "id": "fire-hyd-before-2",
+          "text": "Do not lock, bolt, or wedge open fire-rated stairwell doors.",
+          "sourceIds": ["SRC-NDMA-FIRE"]
+        }
+      ],
+      "during": [
+        {
+          "id": "fire-hyd-during-1",
+          "text": "Evacuate immediately via fire exit staircases — never use lifts or elevators — and feel closed doors with the back of your hand before opening.",
+          "sourceIds": ["SRC-NDMA-FIRE"]
+        },
+        {
+          "id": "fire-hyd-during-2",
+          "text": "Crawl low under smoke and close doors behind you to slow smoke spread.",
+          "sourceIds": ["SRC-NDMA-FIRE"]
+        },
+        {
+          "id": "fire-hyd-during-3",
+          "text": "If clothing catches fire, do not run: Stop, Drop, cover your face, and Roll to smother the flames.",
+          "sourceIds": ["SRC-NDMA-FIRE"]
+        }
+      ],
+      "after": [
+        {
+          "id": "fire-hyd-after-1",
+          "text": "Do not re-enter the building until cleared by Telangana State Disaster Response and Fire Services; report active fires via 101 or 112.",
+          "sourceIds": ["SRC-NDMA-FIRE", "SRC-TS-FIRE", "SRC-MHA-ERSS"]
+        }
+      ],
+      "evacuation": [
+        {
+          "id": "fire-hyd-evac-1",
+          "text": "Exit steadily using enclosed stairwells without stopping for belongings.",
+          "sourceIds": ["SRC-NDMA-FIRE"]
+        }
+      ],
+      "firstAid": [
+        {
+          "id": "fire-hyd-fa-1",
+          "text": "Cool burns with clean running water and call 108 or 112 immediately for serious burns or smoke inhalation.",
+          "sourceIds": ["SRC-IRCS-FA", "SRC-MHA-ERSS"]
+        }
+      ],
+      "supplies": [
+        {
+          "id": "sup-hyd-fire-torch",
+          "label": "Flashlight and extra batteries",
+          "note": "Locate stairwells if lighting fails.",
+          "appliesTo": ["all"],
+          "sourceIds": ["SRC-NDMA-FIRE"]
+        },
+        {
+          "id": "sup-hyd-fire-fa",
+          "label": "Basic first-aid kit",
+          "note": "Clean dressings while awaiting medical care.",
+          "appliesTo": ["all", "child"],
+          "sourceIds": ["SRC-IRCS-FA"]
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-NDMA-FIRE",
+          "publisher": "National Disaster Management Authority (NDMA) & MHA Fire Safety Guidelines",
+          "title": "Building Fire Safety — Do's, Don'ts, and Stop Drop and Roll",
+          "url": "https://www.ndma.gov.in",
+          "section": "Man-Made Hazards / Fire Safety Guidelines",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-TS-FIRE",
+          "publisher": "Telangana State Disaster Response and Fire Services Department",
+          "title": "Telangana State Disaster Response and Fire Services Portal",
+          "url": "https://fire.telangana.gov.in",
+          "section": "Emergency Response & Fire Safety Services",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-IRCS-FA",
+          "publisher": "Indian Red Cross Society (IRCS)",
+          "title": "Disaster Management, Emergency Kits, and Community First Aid Overview",
+          "url": "https://www.indianredcross.org",
+          "section": "Disaster Management & First Aid Services",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-MHA-ERSS",
+          "publisher": "Ministry of Home Affairs (MHA), Government of India",
+          "title": "Emergency Response Support System (ERSS) — 112",
+          "url": "https://112.gov.in",
+          "section": "Pan-India Unified Emergency Helpline Directory",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        }
+      ],
+      "notice": "Safety actions follow national NDMA fire safety guidance paired with verified Telangana State Disaster Response and Fire Services portal information."
+    }
+  ],
+  "directories": [
+    {
+      "locationId": "IN-GENERAL",
+      "displayName": "India — National Emergency Directory",
+      "fallbackToNational": false,
+      "contacts": [
+        {
+          "id": "dir-in-112",
+          "label": "National Emergency Number (ERSS — Police, Fire, Ambulance)",
+          "number": "112",
+          "url": "https://112.gov.in",
+          "scope": "national",
+          "sourceIds": ["SRC-MHA-ERSS"]
+        },
+        {
+          "id": "dir-in-101",
+          "label": "Fire Services",
+          "number": "101",
+          "url": "https://112.gov.in",
+          "scope": "national",
+          "sourceIds": ["SRC-MHA-ERSS"]
+        },
+        {
+          "id": "dir-in-108",
+          "label": "Emergency Ambulance (EMRI)",
+          "number": "108",
+          "url": "https://112.gov.in",
+          "scope": "national",
+          "sourceIds": ["SRC-MHA-ERSS"]
+        },
+        {
+          "id": "dir-in-100",
+          "label": "Police",
+          "number": "100",
+          "url": "https://112.gov.in",
+          "scope": "national",
+          "sourceIds": ["SRC-MHA-ERSS"]
+        },
+        {
+          "id": "dir-in-1070",
+          "label": "State Disaster Emergency Control Room",
+          "number": "1070",
+          "url": "https://112.gov.in",
+          "scope": "state",
+          "sourceIds": ["SRC-MHA-ERSS"]
+        },
+        {
+          "id": "dir-in-1077",
+          "label": "District Disaster Management Control Room",
+          "number": "1077",
+          "url": "https://112.gov.in",
+          "scope": "district",
+          "sourceIds": ["SRC-MHA-ERSS"]
+        },
+        {
+          "id": "dir-in-1078",
+          "label": "NDRF Helpline",
+          "number": "1078",
+          "url": "https://112.gov.in",
+          "scope": "national",
+          "sourceIds": ["SRC-MHA-ERSS"]
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-MHA-ERSS",
+          "publisher": "Ministry of Home Affairs (MHA), Government of India",
+          "title": "Emergency Response Support System (ERSS) — 112",
+          "url": "https://112.gov.in",
+          "section": "Pan-India Unified Emergency Helpline Directory",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        }
+      ],
+      "notice": "Verified official Indian national emergency numbers checked on 2026-12-24."
+    },
+    {
+      "locationId": "IN-AP-VSKP",
+      "displayName": "Visakhapatnam, Andhra Pradesh",
+      "fallbackToNational": true,
+      "contacts": [
+        {
+          "id": "dir-vskp-112",
+          "label": "National Emergency Number (ERSS)",
+          "number": "112",
+          "url": "https://112.gov.in",
+          "scope": "national",
+          "sourceIds": ["SRC-MHA-ERSS"]
+        },
+        {
+          "id": "dir-vskp-1077",
+          "label": "District Disaster Management Control Room",
+          "number": "1077",
+          "url": "https://visakhapatnam.ap.gov.in",
+          "scope": "district",
+          "sourceIds": ["SRC-MHA-ERSS", "SRC-VSKP-DIST"]
+        },
+        {
+          "id": "dir-vskp-apsdma",
+          "label": "Andhra Pradesh State Disaster Management Authority (APSDMA)",
+          "number": "1070",
+          "url": "https://apsdma.ap.gov.in",
+          "scope": "state",
+          "sourceIds": ["SRC-APSDMA-LOCAL", "SRC-MHA-ERSS"]
+        },
+        {
+          "id": "dir-vskp-1902",
+          "label": "AP Citizen Call Center (Spandana)",
+          "number": "1902",
+          "url": "https://visakhapatnam.ap.gov.in",
+          "scope": "state",
+          "sourceIds": ["SRC-VSKP-DIST"]
+        },
+        {
+          "id": "dir-vskp-gvmc",
+          "label": "GVMC Toll-Free Call Center",
+          "number": "1800-4250-0009",
+          "url": "https://www.gvmc.gov.in",
+          "scope": "municipal",
+          "sourceIds": ["SRC-GVMC-LOCAL"]
+        },
+        {
+          "id": "dir-vskp-apepdcl",
+          "label": "APEPDCL Electricity Call Center",
+          "number": "155333",
+          "url": "https://www.gvmc.gov.in",
+          "scope": "utility",
+          "sourceIds": ["SRC-GVMC-LOCAL"]
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-MHA-ERSS",
+          "publisher": "Ministry of Home Affairs (MHA), Government of India",
+          "title": "Emergency Response Support System (ERSS) — 112",
+          "url": "https://112.gov.in",
+          "section": "Pan-India Unified Emergency Helpline Directory",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-APSDMA-LOCAL",
+          "publisher": "Andhra Pradesh State Disaster Management Authority (APSDMA)",
+          "title": "APSDMA Official Disaster Monitoring and Response Portal",
+          "url": "https://apsdma.ap.gov.in",
+          "section": "State Disaster Monitoring & Official Advisories",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-VSKP-DIST",
+          "publisher": "Visakhapatnam District Administration, Government of Andhra Pradesh",
+          "title": "Visakhapatnam District Administration Emergency Helplines",
+          "url": "https://visakhapatnam.ap.gov.in",
+          "section": "District Helplines & Citizen Services",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-GVMC-LOCAL",
+          "publisher": "Greater Visakhapatnam Municipal Corporation (GVMC)",
+          "title": "GVMC Civic Grievance and Emergency Services Directory",
+          "url": "https://www.gvmc.gov.in",
+          "section": "Toll-Free Call Center & Emergency Contacts",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        }
+      ],
+      "notice": "Combined Visakhapatnam/APSDMA official contacts and national ERSS fallback numbers verified on 2026-12-24."
+    },
+    {
+      "locationId": "IN-TS-HYD",
+      "displayName": "Hyderabad, Telangana",
+      "fallbackToNational": true,
+      "contacts": [
+        {
+          "id": "dir-hyd-112",
+          "label": "National Emergency Number (ERSS)",
+          "number": "112",
+          "url": "https://112.gov.in",
+          "scope": "national",
+          "sourceIds": ["SRC-MHA-ERSS"]
+        },
+        {
+          "id": "dir-hyd-101",
+          "label": "Telangana State Disaster Response and Fire Services",
+          "number": "101",
+          "url": "https://fire.telangana.gov.in",
+          "scope": "state",
+          "sourceIds": ["SRC-TS-FIRE", "SRC-MHA-ERSS"]
+        },
+        {
+          "id": "dir-hyd-108",
+          "label": "Emergency Ambulance (EMRI)",
+          "number": "108",
+          "url": "https://112.gov.in",
+          "scope": "national",
+          "sourceIds": ["SRC-MHA-ERSS"]
+        },
+        {
+          "id": "dir-hyd-1070",
+          "label": "State Disaster Emergency Control Room",
+          "number": "1070",
+          "url": "https://112.gov.in",
+          "scope": "state",
+          "sourceIds": ["SRC-MHA-ERSS"]
+        },
+        {
+          "id": "dir-hyd-1077",
+          "label": "District Disaster Management Control Room",
+          "number": "1077",
+          "url": "https://112.gov.in",
+          "scope": "district",
+          "sourceIds": ["SRC-MHA-ERSS"]
+        },
+        {
+          "id": "dir-hyd-ghmc",
+          "label": "Greater Hyderabad Municipal Corporation (GHMC) Official Portal",
+          "number": null,
+          "url": "https://www.ghmc.gov.in",
+          "scope": "municipal",
+          "sourceIds": ["SRC-GHMC-LOCAL"]
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-MHA-ERSS",
+          "publisher": "Ministry of Home Affairs (MHA), Government of India",
+          "title": "Emergency Response Support System (ERSS) — 112",
+          "url": "https://112.gov.in",
+          "section": "Pan-India Unified Emergency Helpline Directory",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-TS-FIRE",
+          "publisher": "Telangana State Disaster Response and Fire Services Department",
+          "title": "Telangana State Disaster Response and Fire Services Portal",
+          "url": "https://fire.telangana.gov.in",
+          "section": "Emergency Response & Fire Safety Services",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        },
+        {
+          "id": "SRC-GHMC-LOCAL",
+          "publisher": "Greater Hyderabad Municipal Corporation (GHMC)",
+          "title": "GHMC Official Civic Services Portal",
+          "url": "https://www.ghmc.gov.in",
+          "section": "Civic Administration & Local Advisories",
+          "checkedOn": "2026-12-24",
+          "language": "en"
+        }
+      ],
+      "notice": "Verified Hyderabad/Telangana portals paired with national ERSS numbers checked on 2026-12-24."
+    }
+  ]
+}

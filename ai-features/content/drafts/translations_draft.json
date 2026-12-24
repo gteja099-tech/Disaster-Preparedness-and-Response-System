@@ -1,0 +1,34 @@
+{
+  "reviewState": "draft_unreviewed",
+  "notice": "Unreviewed draft Hindi and Telugu translations. DO NOT promote to content/release/catalog.v1.json or serve as verified official content until reviewed by qualified bilingual domain reviewers.",
+  "entries": [
+    {
+      "id": "DRAFT-HI-FLOOD-D1",
+      "refFactId": "flood-in-during-1",
+      "language": "hi",
+      "reviewState": "draft_unreviewed",
+      "text": "बहते हुए बाढ़ के पानी में न चलें, न तैरें और न ही गाड़ी चलाएं; केवल 2 फीट बहता पानी भी कार को बहा ले जा सकता है।"
+    },
+    {
+      "id": "DRAFT-TE-FLOOD-D1",
+      "refFactId": "flood-in-during-1",
+      "language": "te",
+      "reviewState": "draft_unreviewed",
+      "text": "ప్రవహిస్తున్న వరద నీటిలో నడవవద్దు, ఈత కొట్టవద్దు, వాహనం నడపవద్దు; కేవలం 2 అడుగుల ప్రవహించే నీరు కూడా కారును కొట్టుకుపోగలదు."
+    },
+    {
+      "id": "DRAFT-HI-EQ-D1",
+      "refFactId": "eq-in-during-1",
+      "language": "hi",
+      "reviewState": "draft_unreviewed",
+      "text": "भूकंप आने पर घर के अंदर हों तो झुकें (Drop), मजबूत मेज के नीचे छिपें (Cover), और झटके रुकने तक पकड़े रहें (Hold On)।"
+    },
+    {
+      "id": "DRAFT-TE-EQ-D1",
+      "refFactId": "eq-in-during-1",
+      "language": "te",
+      "reviewState": "draft_unreviewed",
+      "text": "భూకంపం సమయంలో ఇంట్లో ఉన్నప్పుడు కిందకు వంగండి (Drop), బలమైన బల్ల కింద రక్షణ పొందండి (Cover), ప్రకంపనలు ఆగే వరకు పట్టుకుని ఉండండి (Hold On)."
+    }
+  ]
+}

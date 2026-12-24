@@ -1,0 +1,3407 @@
+[
+  {
+    "chunkId": "chk:flood-in-before-1",
+    "itemKind": "fact",
+    "itemId": "flood-in-before-1",
+    "hazard": "flood",
+    "locationId": "IN-GENERAL",
+    "stage": "before",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (India — National Guidance)",
+    "text": "Prepare an emergency kit with dry food, safe drinking water, first-aid supplies, flashlights, extra batteries, and essential personal medicines.",
+    "embedText": "flood before (IN-GENERAL): Prepare an emergency kit with dry food, safe drinking water, first-aid supplies, flashlights, extra batteries, and essential personal medicines.",
+    "sourceIds": [
+      "SRC-NDMA-FLOOD",
+      "SRC-IRCS-FA"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:flood-in-before-2",
+    "itemKind": "fact",
+    "itemId": "flood-in-before-2",
+    "hazard": "flood",
+    "locationId": "IN-GENERAL",
+    "stage": "before",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (India — National Guidance)",
+    "text": "Store important family documents and valuables in waterproof bags or containers.",
+    "embedText": "flood before (IN-GENERAL): Store important family documents and valuables in waterproof bags or containers.",
+    "sourceIds": [
+      "SRC-NDMA-FLOOD"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:flood-in-before-3",
+    "itemKind": "fact",
+    "itemId": "flood-in-before-3",
+    "hazard": "flood",
+    "locationId": "IN-GENERAL",
+    "stage": "before",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (India — National Guidance)",
+    "text": "Learn safe routes to the nearest raised ground or officially designated flood shelter before monsoon rains begin.",
+    "embedText": "flood before (IN-GENERAL): Learn safe routes to the nearest raised ground or officially designated flood shelter before monsoon rains begin.",
+    "sourceIds": [
+      "SRC-NDMA-FLOOD",
+      "SRC-NIDM-PREP"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:flood-in-during-1",
+    "itemKind": "fact",
+    "itemId": "flood-in-during-1",
+    "hazard": "flood",
+    "locationId": "IN-GENERAL",
+    "stage": "during",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (India — National Guidance)",
+    "text": "Do not walk, swim, or drive through moving floodwaters; just 2 feet of moving water can sweep away cars.",
+    "embedText": "flood during (IN-GENERAL): Do not walk, swim, or drive through moving floodwaters; just 2 feet of moving water can sweep away cars.",
+    "sourceIds": [
+      "SRC-NDMA-FLOOD"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:flood-in-during-2",
+    "itemKind": "fact",
+    "itemId": "flood-in-during-2",
+    "hazard": "flood",
+    "locationId": "IN-GENERAL",
+    "stage": "during",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (India — National Guidance)",
+    "text": "Do not touch downed power lines or electrical equipment if you are wet or standing in water to prevent electrocution.",
+    "embedText": "flood during (IN-GENERAL): Do not touch downed power lines or electrical equipment if you are wet or standing in water to prevent electrocution.",
+    "sourceIds": [
+      "SRC-NDMA-FLOOD",
+      "SRC-NIDM-PREP"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:flood-in-during-3",
+    "itemKind": "fact",
+    "itemId": "flood-in-during-3",
+    "hazard": "flood",
+    "locationId": "IN-GENERAL",
+    "stage": "during",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (India — National Guidance)",
+    "text": "Drink only boiled or chlorinated water and eat freshly cooked or covered food; do not consume food or tap water contaminated by floodwater.",
+    "embedText": "flood during (IN-GENERAL): Drink only boiled or chlorinated water and eat freshly cooked or covered food; do not consume food or tap water contaminated by floodwater.",
+    "sourceIds": [
+      "SRC-NDMA-FLOOD"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:flood-in-during-4",
+    "itemKind": "fact",
+    "itemId": "flood-in-during-4",
+    "hazard": "flood",
+    "locationId": "IN-GENERAL",
+    "stage": "during",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (India — National Guidance)",
+    "text": "Do not allow children to play in or near floodwaters.",
+    "embedText": "flood during (IN-GENERAL): Do not allow children to play in or near floodwaters.",
+    "sourceIds": [
+      "SRC-NDMA-FLOOD"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:flood-in-during-5",
+    "itemKind": "fact",
+    "itemId": "flood-in-during-5",
+    "hazard": "flood",
+    "locationId": "IN-GENERAL",
+    "stage": "during",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (India — National Guidance)",
+    "text": "Keep domestic animals and cattle untied so they can move to safer ground.",
+    "embedText": "flood during (IN-GENERAL): Keep domestic animals and cattle untied so they can move to safer ground.",
+    "sourceIds": [
+      "SRC-NDMA-FLOOD"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:flood-in-after-1",
+    "itemKind": "fact",
+    "itemId": "flood-in-after-1",
+    "hazard": "flood",
+    "locationId": "IN-GENERAL",
+    "stage": "after",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (India — National Guidance)",
+    "text": "Listen to official local authorities and return home only after the area is declared safe.",
+    "embedText": "flood after (IN-GENERAL): Listen to official local authorities and return home only after the area is declared safe.",
+    "sourceIds": [
+      "SRC-NDMA-FLOOD",
+      "SRC-NIDM-PREP"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:flood-in-after-2",
+    "itemKind": "fact",
+    "itemId": "flood-in-after-2",
+    "hazard": "flood",
+    "locationId": "IN-GENERAL",
+    "stage": "after",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (India — National Guidance)",
+    "text": "Use mosquito nets and disinfectants as advised by health authorities to reduce post-flood disease risk.",
+    "embedText": "flood after (IN-GENERAL): Use mosquito nets and disinfectants as advised by health authorities to reduce post-flood disease risk.",
+    "sourceIds": [
+      "SRC-NDMA-FLOOD"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:flood-in-evac-1",
+    "itemKind": "fact",
+    "itemId": "flood-in-evac-1",
+    "hazard": "flood",
+    "locationId": "IN-GENERAL",
+    "stage": "evacuation",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (India — National Guidance)",
+    "text": "Evacuate promptly to raised ground or officially designated shelters when instructed by local disaster authorities.",
+    "embedText": "flood evacuation (IN-GENERAL): Evacuate promptly to raised ground or officially designated shelters when instructed by local disaster authorities.",
+    "sourceIds": [
+      "SRC-NDMA-FLOOD",
+      "SRC-MHA-ERSS"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:flood-in-evac-2",
+    "itemKind": "fact",
+    "itemId": "flood-in-evac-2",
+    "hazard": "flood",
+    "locationId": "IN-GENERAL",
+    "stage": "evacuation",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (India — National Guidance)",
+    "text": "For life-threatening emergencies, dial 112 (unified ERSS) or 1077 (District Disaster Control Room).",
+    "embedText": "flood evacuation (IN-GENERAL): For life-threatening emergencies, dial 112 (unified ERSS) or 1077 (District Disaster Control Room).",
+    "sourceIds": [
+      "SRC-MHA-ERSS"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:flood-in-fa-1",
+    "itemKind": "fact",
+    "itemId": "flood-in-fa-1",
+    "hazard": "flood",
+    "locationId": "IN-GENERAL",
+    "stage": "firstAid",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (India — National Guidance)",
+    "text": "Seek professional medical care for injuries, suspected waterborne illness, or exposure to floodwater; this assistant does not provide medical diagnosis or drug dosages.",
+    "embedText": "flood firstAid (IN-GENERAL): Seek professional medical care for injuries, suspected waterborne illness, or exposure to floodwater; this assistant does not provide medical diagnosis or drug dosages.",
+    "sourceIds": [
+      "SRC-IRCS-FA"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:IN-GENERAL:flood:sup-water",
+    "itemKind": "supply",
+    "itemId": "sup-water",
+    "hazard": "flood",
+    "locationId": "IN-GENERAL",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (India — National Guidance)",
+    "text": "Safe drinking water: Sealed potable water plus supplies for boiling or chlorinating water when advised.",
+    "embedText": "flood supplies (IN-GENERAL): Safe drinking water: Sealed potable water plus supplies for boiling or chlorinating water when advised.",
+    "sourceIds": [
+      "SRC-NDMA-FLOOD",
+      "SRC-IRCS-FA"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": [
+      "all"
+    ]
+  },
+  {
+    "chunkId": "chk:IN-GENERAL:flood:sup-dry-food",
+    "itemKind": "supply",
+    "itemId": "sup-dry-food",
+    "hazard": "flood",
+    "locationId": "IN-GENERAL",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (India — National Guidance)",
+    "text": "Ready-to-eat dry food: Non-perishable covered rations suited for household dietary needs. (Applies to: all, child, olderAdult)",
+    "embedText": "flood supplies (IN-GENERAL): Ready-to-eat dry food: Non-perishable covered rations suited for household dietary needs. (Applies to: all, child, olderAdult)",
+    "sourceIds": [
+      "SRC-NDMA-FLOOD"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": [
+      "all",
+      "child",
+      "olderAdult"
+    ]
+  },
+  {
+    "chunkId": "chk:IN-GENERAL:flood:sup-docs-waterproof",
+    "itemKind": "supply",
+    "itemId": "sup-docs-waterproof",
+    "hazard": "flood",
+    "locationId": "IN-GENERAL",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (India — National Guidance)",
+    "text": "Waterproof document pouch: Copies of identification, medical summaries, and essential household records in waterproof bags.",
+    "embedText": "flood supplies (IN-GENERAL): Waterproof document pouch: Copies of identification, medical summaries, and essential household records in waterproof bags.",
+    "sourceIds": [
+      "SRC-NDMA-FLOOD"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": [
+      "all"
+    ]
+  },
+  {
+    "chunkId": "chk:IN-GENERAL:flood:sup-torch-batteries",
+    "itemKind": "supply",
+    "itemId": "sup-torch-batteries",
+    "hazard": "flood",
+    "locationId": "IN-GENERAL",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (India — National Guidance)",
+    "text": "Flashlight and extra batteries: Battery-powered torch to avoid open flames during outages.",
+    "embedText": "flood supplies (IN-GENERAL): Flashlight and extra batteries: Battery-powered torch to avoid open flames during outages.",
+    "sourceIds": [
+      "SRC-NDMA-FLOOD"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": [
+      "all"
+    ]
+  },
+  {
+    "chunkId": "chk:IN-GENERAL:flood:sup-first-aid",
+    "itemKind": "supply",
+    "itemId": "sup-first-aid",
+    "hazard": "flood",
+    "locationId": "IN-GENERAL",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (India — National Guidance)",
+    "text": "Basic first-aid kit: Clean dressings and basic supplies recommended in community first-aid training.",
+    "embedText": "flood supplies (IN-GENERAL): Basic first-aid kit: Clean dressings and basic supplies recommended in community first-aid training.",
+    "sourceIds": [
+      "SRC-IRCS-FA"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": [
+      "all"
+    ]
+  },
+  {
+    "chunkId": "chk:IN-GENERAL:flood:sup-meds",
+    "itemKind": "supply",
+    "itemId": "sup-meds",
+    "hazard": "flood",
+    "locationId": "IN-GENERAL",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (India — National Guidance)",
+    "text": "Essential personal medicines: Existing physician-prescribed medicines kept dry with copies of prescriptions; follow doctor guidance only. (Applies to: medication, olderAdult)",
+    "embedText": "flood supplies (IN-GENERAL): Essential personal medicines: Existing physician-prescribed medicines kept dry with copies of prescriptions; follow doctor guidance only. (Applies to: medication, olderAdult)",
+    "sourceIds": [
+      "SRC-NDMA-FLOOD",
+      "SRC-IRCS-FA"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": [
+      "medication",
+      "olderAdult"
+    ]
+  },
+  {
+    "chunkId": "chk:IN-GENERAL:flood:sup-mobility-aid",
+    "itemKind": "supply",
+    "itemId": "sup-mobility-aid",
+    "hazard": "flood",
+    "locationId": "IN-GENERAL",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (India — National Guidance)",
+    "text": "Mobility support essentials: Keep walking aids, wheelchair accessories, or backup batteries ready for safe evacuation. (Applies to: mobility, olderAdult)",
+    "embedText": "flood supplies (IN-GENERAL): Mobility support essentials: Keep walking aids, wheelchair accessories, or backup batteries ready for safe evacuation. (Applies to: mobility, olderAdult)",
+    "sourceIds": [
+      "SRC-NIDM-PREP"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": [
+      "mobility",
+      "olderAdult"
+    ]
+  },
+  {
+    "chunkId": "chk:IN-GENERAL:flood:sup-pet-care",
+    "itemKind": "supply",
+    "itemId": "sup-pet-care",
+    "hazard": "flood",
+    "locationId": "IN-GENERAL",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (India — National Guidance)",
+    "text": "Pet water and ID tag: Extra drinking water, leash/carrier, and dry food for domestic animals. (Applies to: pet)",
+    "embedText": "flood supplies (IN-GENERAL): Pet water and ID tag: Extra drinking water, leash/carrier, and dry food for domestic animals. (Applies to: pet)",
+    "sourceIds": [
+      "SRC-NDMA-FLOOD"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": [
+      "pet"
+    ]
+  },
+  {
+    "chunkId": "chk:cyc-in-before-1",
+    "itemKind": "fact",
+    "itemId": "cyc-in-before-1",
+    "hazard": "cyclone",
+    "locationId": "IN-GENERAL",
+    "stage": "before",
+    "contentLang": "en",
+    "title": "Cyclone Preparedness and Safety (India — National Guidance)",
+    "text": "Ignore rumors, stay calm, and keep mobile phones charged for emergency communication; prefer SMS when networks are congested.",
+    "embedText": "cyclone before (IN-GENERAL): Ignore rumors, stay calm, and keep mobile phones charged for emergency communication; prefer SMS when networks are congested.",
+    "sourceIds": [
+      "SRC-NDMA-CYCLONE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:cyc-in-before-2",
+    "itemKind": "fact",
+    "itemId": "cyc-in-before-2",
+    "hazard": "cyclone",
+    "locationId": "IN-GENERAL",
+    "stage": "before",
+    "contentLang": "en",
+    "title": "Cyclone Preparedness and Safety (India — National Guidance)",
+    "text": "Secure loose roof sheets, board up glass windows, trim nearby tree branches, and remove loose sharp objects or tin sheets around your property.",
+    "embedText": "cyclone before (IN-GENERAL): Secure loose roof sheets, board up glass windows, trim nearby tree branches, and remove loose sharp objects or tin sheets around your property.",
+    "sourceIds": [
+      "SRC-NDMA-CYCLONE",
+      "SRC-IMD-CYCLONE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:cyc-in-before-3",
+    "itemKind": "fact",
+    "itemId": "cyc-in-before-3",
+    "hazard": "cyclone",
+    "locationId": "IN-GENERAL",
+    "stage": "before",
+    "contentLang": "en",
+    "title": "Cyclone Preparedness and Safety (India — National Guidance)",
+    "text": "Store adequate ready-to-eat food and safe drinking water for at least one week, along with a battery-operated radio and flashlight.",
+    "embedText": "cyclone before (IN-GENERAL): Store adequate ready-to-eat food and safe drinking water for at least one week, along with a battery-operated radio and flashlight.",
+    "sourceIds": [
+      "SRC-NDMA-CYCLONE",
+      "SRC-IMD-CYCLONE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:cyc-in-before-4",
+    "itemKind": "fact",
+    "itemId": "cyc-in-before-4",
+    "hazard": "cyclone",
+    "locationId": "IN-GENERAL",
+    "stage": "before",
+    "contentLang": "en",
+    "title": "Cyclone Preparedness and Safety (India — National Guidance)",
+    "text": "Monitor official IMD cyclone bulletins and local authority instructions continuously.",
+    "embedText": "cyclone before (IN-GENERAL): Monitor official IMD cyclone bulletins and local authority instructions continuously.",
+    "sourceIds": [
+      "SRC-IMD-CYCLONE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:cyc-in-during-1",
+    "itemKind": "fact",
+    "itemId": "cyc-in-during-1",
+    "hazard": "cyclone",
+    "locationId": "IN-GENERAL",
+    "stage": "during",
+    "contentLang": "en",
+    "title": "Cyclone Preparedness and Safety (India — National Guidance)",
+    "text": "Switch off electrical mains, unplug appliances, and turn off gas connections before the storm intensifies.",
+    "embedText": "cyclone during (IN-GENERAL): Switch off electrical mains, unplug appliances, and turn off gas connections before the storm intensifies.",
+    "sourceIds": [
+      "SRC-NDMA-CYCLONE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:cyc-in-during-2",
+    "itemKind": "fact",
+    "itemId": "cyc-in-during-2",
+    "hazard": "cyclone",
+    "locationId": "IN-GENERAL",
+    "stage": "during",
+    "contentLang": "en",
+    "title": "Cyclone Preparedness and Safety (India — National Guidance)",
+    "text": "Stay inside a strong shelter or safe room away from glass windows and doors; if the structure begins to crumble, protect yourself under a sturdy table or with mattresses and heavy blankets.",
+    "embedText": "cyclone during (IN-GENERAL): Stay inside a strong shelter or safe room away from glass windows and doors; if the structure begins to crumble, protect yourself under a sturdy table or with mattresses and heavy blankets.",
+    "sourceIds": [
+      "SRC-NDMA-CYCLONE",
+      "SRC-IMD-CYCLONE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:cyc-in-during-3",
+    "itemKind": "fact",
+    "itemId": "cyc-in-during-3",
+    "hazard": "cyclone",
+    "locationId": "IN-GENERAL",
+    "stage": "during",
+    "contentLang": "en",
+    "title": "Cyclone Preparedness and Safety (India — National Guidance)",
+    "text": "Do not panic or spread unverified rumors, and do not go outdoors during a temporary calm lull.",
+    "embedText": "cyclone during (IN-GENERAL): Do not panic or spread unverified rumors, and do not go outdoors during a temporary calm lull.",
+    "sourceIds": [
+      "SRC-NDMA-CYCLONE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:cyc-in-after-1",
+    "itemKind": "fact",
+    "itemId": "cyc-in-after-1",
+    "hazard": "cyclone",
+    "locationId": "IN-GENERAL",
+    "stage": "after",
+    "contentLang": "en",
+    "title": "Cyclone Preparedness and Safety (India — National Guidance)",
+    "text": "Do not enter damaged buildings immediately after the cyclone passes, as structures may be unstable.",
+    "embedText": "cyclone after (IN-GENERAL): Do not enter damaged buildings immediately after the cyclone passes, as structures may be unstable.",
+    "sourceIds": [
+      "SRC-NDMA-CYCLONE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:cyc-in-after-2",
+    "itemKind": "fact",
+    "itemId": "cyc-in-after-2",
+    "hazard": "cyclone",
+    "locationId": "IN-GENERAL",
+    "stage": "after",
+    "contentLang": "en",
+    "title": "Cyclone Preparedness and Safety (India — National Guidance)",
+    "text": "Watch out for fallen power lines, sharp debris, and hidden floodwater; report downed utility lines immediately to authorities.",
+    "embedText": "cyclone after (IN-GENERAL): Watch out for fallen power lines, sharp debris, and hidden floodwater; report downed utility lines immediately to authorities.",
+    "sourceIds": [
+      "SRC-IMD-CYCLONE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:cyc-in-after-3",
+    "itemKind": "fact",
+    "itemId": "cyc-in-after-3",
+    "hazard": "cyclone",
+    "locationId": "IN-GENERAL",
+    "stage": "after",
+    "contentLang": "en",
+    "title": "Cyclone Preparedness and Safety (India — National Guidance)",
+    "text": "Stay tuned to official weather updates via battery-operated radio and drink only safe or chlorinated water.",
+    "embedText": "cyclone after (IN-GENERAL): Stay tuned to official weather updates via battery-operated radio and drink only safe or chlorinated water.",
+    "sourceIds": [
+      "SRC-NDMA-CYCLONE",
+      "SRC-NIDM-PREP"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:cyc-in-evac-1",
+    "itemKind": "fact",
+    "itemId": "cyc-in-evac-1",
+    "hazard": "cyclone",
+    "locationId": "IN-GENERAL",
+    "stage": "evacuation",
+    "contentLang": "en",
+    "title": "Cyclone Preparedness and Safety (India — National Guidance)",
+    "text": "If instructed by local authorities to evacuate to a cyclone shelter, leave immediately using officially designated safe routes.",
+    "embedText": "cyclone evacuation (IN-GENERAL): If instructed by local authorities to evacuate to a cyclone shelter, leave immediately using officially designated safe routes.",
+    "sourceIds": [
+      "SRC-IMD-CYCLONE",
+      "SRC-NDMA-CYCLONE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:cyc-in-evac-2",
+    "itemKind": "fact",
+    "itemId": "cyc-in-evac-2",
+    "hazard": "cyclone",
+    "locationId": "IN-GENERAL",
+    "stage": "evacuation",
+    "contentLang": "en",
+    "title": "Cyclone Preparedness and Safety (India — National Guidance)",
+    "text": "In an immediate emergency, call 112 (ERSS), 1070 (State Disaster Control Room), or 1077 (District Control Room).",
+    "embedText": "cyclone evacuation (IN-GENERAL): In an immediate emergency, call 112 (ERSS), 1070 (State Disaster Control Room), or 1077 (District Control Room).",
+    "sourceIds": [
+      "SRC-MHA-ERSS"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:cyc-in-fa-1",
+    "itemKind": "fact",
+    "itemId": "cyc-in-fa-1",
+    "hazard": "cyclone",
+    "locationId": "IN-GENERAL",
+    "stage": "firstAid",
+    "contentLang": "en",
+    "title": "Cyclone Preparedness and Safety (India — National Guidance)",
+    "text": "Keep a basic first-aid kit handy and seek qualified medical assistance for injuries or acute illness.",
+    "embedText": "cyclone firstAid (IN-GENERAL): Keep a basic first-aid kit handy and seek qualified medical assistance for injuries or acute illness.",
+    "sourceIds": [
+      "SRC-IRCS-FA"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:IN-GENERAL:cyclone:sup-water-week",
+    "itemKind": "supply",
+    "itemId": "sup-water-week",
+    "hazard": "cyclone",
+    "locationId": "IN-GENERAL",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Cyclone Preparedness and Safety (India — National Guidance)",
+    "text": "Potable water (7-day reserve): Adequate safe drinking water stored in clean sealed containers for at least a week.",
+    "embedText": "cyclone supplies (IN-GENERAL): Potable water (7-day reserve): Adequate safe drinking water stored in clean sealed containers for at least a week.",
+    "sourceIds": [
+      "SRC-NDMA-CYCLONE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": [
+      "all"
+    ]
+  },
+  {
+    "chunkId": "chk:IN-GENERAL:cyclone:sup-dry-food-week",
+    "itemKind": "supply",
+    "itemId": "sup-dry-food-week",
+    "hazard": "cyclone",
+    "locationId": "IN-GENERAL",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Cyclone Preparedness and Safety (India — National Guidance)",
+    "text": "Ready-to-eat food (7-day reserve): Shelf-stable food suitable for infants, children, and older adults as needed. (Applies to: all, child, olderAdult)",
+    "embedText": "cyclone supplies (IN-GENERAL): Ready-to-eat food (7-day reserve): Shelf-stable food suitable for infants, children, and older adults as needed. (Applies to: all, child, olderAdult)",
+    "sourceIds": [
+      "SRC-NDMA-CYCLONE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": [
+      "all",
+      "child",
+      "olderAdult"
+    ]
+  },
+  {
+    "chunkId": "chk:IN-GENERAL:cyclone:sup-radio",
+    "itemKind": "supply",
+    "itemId": "sup-radio",
+    "hazard": "cyclone",
+    "locationId": "IN-GENERAL",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Cyclone Preparedness and Safety (India — National Guidance)",
+    "text": "Battery-operated radio: Receive official IMD bulletins when mobile networks or power fail.",
+    "embedText": "cyclone supplies (IN-GENERAL): Battery-operated radio: Receive official IMD bulletins when mobile networks or power fail.",
+    "sourceIds": [
+      "SRC-IMD-CYCLONE",
+      "SRC-NIDM-PREP"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": [
+      "all"
+    ]
+  },
+  {
+    "chunkId": "chk:IN-GENERAL:cyclone:sup-power-bank",
+    "itemKind": "supply",
+    "itemId": "sup-power-bank",
+    "hazard": "cyclone",
+    "locationId": "IN-GENERAL",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Cyclone Preparedness and Safety (India — National Guidance)",
+    "text": "Charged phone and backup battery: Conserve battery and prefer SMS during emergency network congestion.",
+    "embedText": "cyclone supplies (IN-GENERAL): Charged phone and backup battery: Conserve battery and prefer SMS during emergency network congestion.",
+    "sourceIds": [
+      "SRC-NDMA-CYCLONE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": [
+      "all"
+    ]
+  },
+  {
+    "chunkId": "chk:IN-GENERAL:cyclone:sup-cyc-meds",
+    "itemKind": "supply",
+    "itemId": "sup-cyc-meds",
+    "hazard": "cyclone",
+    "locationId": "IN-GENERAL",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Cyclone Preparedness and Safety (India — National Guidance)",
+    "text": "Essential personal medicines: Keep doctor-prescribed medicines sealed and dry; do not alter dosage without medical advice. (Applies to: medication, olderAdult)",
+    "embedText": "cyclone supplies (IN-GENERAL): Essential personal medicines: Keep doctor-prescribed medicines sealed and dry; do not alter dosage without medical advice. (Applies to: medication, olderAdult)",
+    "sourceIds": [
+      "SRC-IRCS-FA"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": [
+      "medication",
+      "olderAdult"
+    ]
+  },
+  {
+    "chunkId": "chk:IN-GENERAL:cyclone:sup-cyc-torch",
+    "itemKind": "supply",
+    "itemId": "sup-cyc-torch",
+    "hazard": "cyclone",
+    "locationId": "IN-GENERAL",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Cyclone Preparedness and Safety (India — National Guidance)",
+    "text": "Flashlight and extra batteries: Reliable lighting after power mains are switched off. (Applies to: all, mobility)",
+    "embedText": "cyclone supplies (IN-GENERAL): Flashlight and extra batteries: Reliable lighting after power mains are switched off. (Applies to: all, mobility)",
+    "sourceIds": [
+      "SRC-IMD-CYCLONE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": [
+      "all",
+      "mobility"
+    ]
+  },
+  {
+    "chunkId": "chk:eq-in-before-1",
+    "itemKind": "fact",
+    "itemId": "eq-in-before-1",
+    "hazard": "earthquake",
+    "locationId": "IN-GENERAL",
+    "stage": "before",
+    "contentLang": "en",
+    "title": "Earthquake Preparedness and Safety (India — National Guidance)",
+    "text": "Practice Drop, Cover, and Hold On drills with household members before an earthquake occurs.",
+    "embedText": "earthquake before (IN-GENERAL): Practice Drop, Cover, and Hold On drills with household members before an earthquake occurs.",
+    "sourceIds": [
+      "SRC-NDMA-EQ"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:eq-in-before-2",
+    "itemKind": "fact",
+    "itemId": "eq-in-before-2",
+    "hazard": "earthquake",
+    "locationId": "IN-GENERAL",
+    "stage": "before",
+    "contentLang": "en",
+    "title": "Earthquake Preparedness and Safety (India — National Guidance)",
+    "text": "Secure heavy furniture, shelves, and overhead fixtures firmly to walls so they do not fall during shaking.",
+    "embedText": "earthquake before (IN-GENERAL): Secure heavy furniture, shelves, and overhead fixtures firmly to walls so they do not fall during shaking.",
+    "sourceIds": [
+      "SRC-NDMA-EQ"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:eq-in-before-3",
+    "itemKind": "fact",
+    "itemId": "eq-in-before-3",
+    "hazard": "earthquake",
+    "locationId": "IN-GENERAL",
+    "stage": "before",
+    "contentLang": "en",
+    "title": "Earthquake Preparedness and Safety (India — National Guidance)",
+    "text": "Keep emergency kits, flashlights, sturdy shoes, and first-aid supplies in an easily accessible location.",
+    "embedText": "earthquake before (IN-GENERAL): Keep emergency kits, flashlights, sturdy shoes, and first-aid supplies in an easily accessible location.",
+    "sourceIds": [
+      "SRC-NDMA-EQ",
+      "SRC-IRCS-FA"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:eq-in-during-1",
+    "itemKind": "fact",
+    "itemId": "eq-in-during-1",
+    "hazard": "earthquake",
+    "locationId": "IN-GENERAL",
+    "stage": "during",
+    "contentLang": "en",
+    "title": "Earthquake Preparedness and Safety (India — National Guidance)",
+    "text": "If indoors, Drop to the ground, take Cover under a sturdy desk or table, and Hold On until the shaking stops; stay away from glass, windows, and exterior walls.",
+    "embedText": "earthquake during (IN-GENERAL): If indoors, Drop to the ground, take Cover under a sturdy desk or table, and Hold On until the shaking stops; stay away from glass, windows, and exterior walls.",
+    "sourceIds": [
+      "SRC-NDMA-EQ"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:eq-in-during-2",
+    "itemKind": "fact",
+    "itemId": "eq-in-during-2",
+    "hazard": "earthquake",
+    "locationId": "IN-GENERAL",
+    "stage": "during",
+    "contentLang": "en",
+    "title": "Earthquake Preparedness and Safety (India — National Guidance)",
+    "text": "Do not rush toward doors or try to exit multi-story buildings while shaking is ongoing, as falling debris and stampedes cause injuries.",
+    "embedText": "earthquake during (IN-GENERAL): Do not rush toward doors or try to exit multi-story buildings while shaking is ongoing, as falling debris and stampedes cause injuries.",
+    "sourceIds": [
+      "SRC-NDMA-EQ"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:eq-in-during-3",
+    "itemKind": "fact",
+    "itemId": "eq-in-during-3",
+    "hazard": "earthquake",
+    "locationId": "IN-GENERAL",
+    "stage": "during",
+    "contentLang": "en",
+    "title": "Earthquake Preparedness and Safety (India — National Guidance)",
+    "text": "If outdoors, move away from buildings, trees, streetlights, and utility or power wires.",
+    "embedText": "earthquake during (IN-GENERAL): If outdoors, move away from buildings, trees, streetlights, and utility or power wires.",
+    "sourceIds": [
+      "SRC-NDMA-EQ"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:eq-in-during-4",
+    "itemKind": "fact",
+    "itemId": "eq-in-during-4",
+    "hazard": "earthquake",
+    "locationId": "IN-GENERAL",
+    "stage": "during",
+    "contentLang": "en",
+    "title": "Earthquake Preparedness and Safety (India — National Guidance)",
+    "text": "If driving, pull over safely away from bridges, flyovers, and overpasses, and stay inside the vehicle until shaking stops.",
+    "embedText": "earthquake during (IN-GENERAL): If driving, pull over safely away from bridges, flyovers, and overpasses, and stay inside the vehicle until shaking stops.",
+    "sourceIds": [
+      "SRC-NDMA-EQ"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:eq-in-after-1",
+    "itemKind": "fact",
+    "itemId": "eq-in-after-1",
+    "hazard": "earthquake",
+    "locationId": "IN-GENERAL",
+    "stage": "after",
+    "contentLang": "en",
+    "title": "Earthquake Preparedness and Safety (India — National Guidance)",
+    "text": "Do not use elevators after an earthquake; always use staircases if evacuation becomes necessary.",
+    "embedText": "earthquake after (IN-GENERAL): Do not use elevators after an earthquake; always use staircases if evacuation becomes necessary.",
+    "sourceIds": [
+      "SRC-NDMA-EQ"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:eq-in-after-2",
+    "itemKind": "fact",
+    "itemId": "eq-in-after-2",
+    "hazard": "earthquake",
+    "locationId": "IN-GENERAL",
+    "stage": "after",
+    "contentLang": "en",
+    "title": "Earthquake Preparedness and Safety (India — National Guidance)",
+    "text": "Do not light matches, candles, or turn on heavy electrical switches if you suspect a gas leak.",
+    "embedText": "earthquake after (IN-GENERAL): Do not light matches, candles, or turn on heavy electrical switches if you suspect a gas leak.",
+    "sourceIds": [
+      "SRC-NDMA-EQ"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:eq-in-evac-1",
+    "itemKind": "fact",
+    "itemId": "eq-in-evac-1",
+    "hazard": "earthquake",
+    "locationId": "IN-GENERAL",
+    "stage": "evacuation",
+    "contentLang": "en",
+    "title": "Earthquake Preparedness and Safety (India — National Guidance)",
+    "text": "Evacuate damaged buildings carefully via staircases only after shaking stops, and move to an open area away from unstable walls.",
+    "embedText": "earthquake evacuation (IN-GENERAL): Evacuate damaged buildings carefully via staircases only after shaking stops, and move to an open area away from unstable walls.",
+    "sourceIds": [
+      "SRC-NDMA-EQ",
+      "SRC-NIDM-PREP"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:eq-in-evac-2",
+    "itemKind": "fact",
+    "itemId": "eq-in-evac-2",
+    "hazard": "earthquake",
+    "locationId": "IN-GENERAL",
+    "stage": "evacuation",
+    "contentLang": "en",
+    "title": "Earthquake Preparedness and Safety (India — National Guidance)",
+    "text": "For rescue, medical, or fire emergencies, dial 112 (unified ERSS) or 1078 (NDRF helpline).",
+    "embedText": "earthquake evacuation (IN-GENERAL): For rescue, medical, or fire emergencies, dial 112 (unified ERSS) or 1078 (NDRF helpline).",
+    "sourceIds": [
+      "SRC-MHA-ERSS"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:eq-in-fa-1",
+    "itemKind": "fact",
+    "itemId": "eq-in-fa-1",
+    "hazard": "earthquake",
+    "locationId": "IN-GENERAL",
+    "stage": "firstAid",
+    "contentLang": "en",
+    "title": "Earthquake Preparedness and Safety (India — National Guidance)",
+    "text": "Use basic first-aid supplies only within your training and seek emergency medical help (108 / 112) for serious injuries.",
+    "embedText": "earthquake firstAid (IN-GENERAL): Use basic first-aid supplies only within your training and seek emergency medical help (108 / 112) for serious injuries.",
+    "sourceIds": [
+      "SRC-IRCS-FA",
+      "SRC-MHA-ERSS"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:IN-GENERAL:earthquake:sup-eq-kit",
+    "itemKind": "supply",
+    "itemId": "sup-eq-kit",
+    "hazard": "earthquake",
+    "locationId": "IN-GENERAL",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Earthquake Preparedness and Safety (India — National Guidance)",
+    "text": "Basic first-aid kit: Accessible bandages and basic emergency dressings.",
+    "embedText": "earthquake supplies (IN-GENERAL): Basic first-aid kit: Accessible bandages and basic emergency dressings.",
+    "sourceIds": [
+      "SRC-NDMA-EQ",
+      "SRC-IRCS-FA"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": [
+      "all"
+    ]
+  },
+  {
+    "chunkId": "chk:IN-GENERAL:earthquake:sup-eq-torch",
+    "itemKind": "supply",
+    "itemId": "sup-eq-torch",
+    "hazard": "earthquake",
+    "locationId": "IN-GENERAL",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Earthquake Preparedness and Safety (India — National Guidance)",
+    "text": "Flashlight and extra batteries: Safer alternative to matches or candles when checking after shaking.",
+    "embedText": "earthquake supplies (IN-GENERAL): Flashlight and extra batteries: Safer alternative to matches or candles when checking after shaking.",
+    "sourceIds": [
+      "SRC-NDMA-EQ"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": [
+      "all"
+    ]
+  },
+  {
+    "chunkId": "chk:IN-GENERAL:earthquake:sup-eq-shoes",
+    "itemKind": "supply",
+    "itemId": "sup-eq-shoes",
+    "hazard": "earthquake",
+    "locationId": "IN-GENERAL",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Earthquake Preparedness and Safety (India — National Guidance)",
+    "text": "Sturdy closed shoes: Keep near sleeping areas to protect feet from broken glass or debris. (Applies to: all, child, olderAdult)",
+    "embedText": "earthquake supplies (IN-GENERAL): Sturdy closed shoes: Keep near sleeping areas to protect feet from broken glass or debris. (Applies to: all, child, olderAdult)",
+    "sourceIds": [
+      "SRC-NIDM-PREP"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": [
+      "all",
+      "child",
+      "olderAdult"
+    ]
+  },
+  {
+    "chunkId": "chk:IN-GENERAL:earthquake:sup-eq-whistle",
+    "itemKind": "supply",
+    "itemId": "sup-eq-whistle",
+    "hazard": "earthquake",
+    "locationId": "IN-GENERAL",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Earthquake Preparedness and Safety (India — National Guidance)",
+    "text": "Emergency whistle: Signals for help without shouting if trapped. (Applies to: all, mobility)",
+    "embedText": "earthquake supplies (IN-GENERAL): Emergency whistle: Signals for help without shouting if trapped. (Applies to: all, mobility)",
+    "sourceIds": [
+      "SRC-NIDM-PREP"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": [
+      "all",
+      "mobility"
+    ]
+  },
+  {
+    "chunkId": "chk:IN-GENERAL:earthquake:sup-eq-meds",
+    "itemKind": "supply",
+    "itemId": "sup-eq-meds",
+    "hazard": "earthquake",
+    "locationId": "IN-GENERAL",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Earthquake Preparedness and Safety (India — National Guidance)",
+    "text": "Essential personal medicines: Keep critical prescribed medicines in a grab bag; do not improvise doses. (Applies to: medication, olderAdult)",
+    "embedText": "earthquake supplies (IN-GENERAL): Essential personal medicines: Keep critical prescribed medicines in a grab bag; do not improvise doses. (Applies to: medication, olderAdult)",
+    "sourceIds": [
+      "SRC-IRCS-FA"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": [
+      "medication",
+      "olderAdult"
+    ]
+  },
+  {
+    "chunkId": "chk:fire-in-before-1",
+    "itemKind": "fact",
+    "itemId": "fire-in-before-1",
+    "hazard": "fire",
+    "locationId": "IN-GENERAL",
+    "stage": "before",
+    "contentLang": "en",
+    "title": "Building Fire Safety and Evacuation (India — National Guidance)",
+    "text": "Know at least two escape routes and the location of emergency fire exits in your building.",
+    "embedText": "fire before (IN-GENERAL): Know at least two escape routes and the location of emergency fire exits in your building.",
+    "sourceIds": [
+      "SRC-NDMA-FIRE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:fire-in-before-2",
+    "itemKind": "fact",
+    "itemId": "fire-in-before-2",
+    "hazard": "fire",
+    "locationId": "IN-GENERAL",
+    "stage": "before",
+    "contentLang": "en",
+    "title": "Building Fire Safety and Evacuation (India — National Guidance)",
+    "text": "Keep balconies, corridors, staircases, and fire exit pathways completely clear of clutter, furniture, bicycles, or storage.",
+    "embedText": "fire before (IN-GENERAL): Keep balconies, corridors, staircases, and fire exit pathways completely clear of clutter, furniture, bicycles, or storage.",
+    "sourceIds": [
+      "SRC-NDMA-FIRE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:fire-in-before-3",
+    "itemKind": "fact",
+    "itemId": "fire-in-before-3",
+    "hazard": "fire",
+    "locationId": "IN-GENERAL",
+    "stage": "before",
+    "contentLang": "en",
+    "title": "Building Fire Safety and Evacuation (India — National Guidance)",
+    "text": "Do not lock, bolt, or wedge open fire-rated stairwell doors.",
+    "embedText": "fire before (IN-GENERAL): Do not lock, bolt, or wedge open fire-rated stairwell doors.",
+    "sourceIds": [
+      "SRC-NDMA-FIRE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:fire-in-during-1",
+    "itemKind": "fact",
+    "itemId": "fire-in-during-1",
+    "hazard": "fire",
+    "locationId": "IN-GENERAL",
+    "stage": "during",
+    "contentLang": "en",
+    "title": "Building Fire Safety and Evacuation (India — National Guidance)",
+    "text": "Evacuate calmly and immediately whenever a fire alarm or smoke detector sounds; do not panic, rush, or stop to collect belongings.",
+    "embedText": "fire during (IN-GENERAL): Evacuate calmly and immediately whenever a fire alarm or smoke detector sounds; do not panic, rush, or stop to collect belongings.",
+    "sourceIds": [
+      "SRC-NDMA-FIRE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:fire-in-during-2",
+    "itemKind": "fact",
+    "itemId": "fire-in-during-2",
+    "hazard": "fire",
+    "locationId": "IN-GENERAL",
+    "stage": "during",
+    "contentLang": "en",
+    "title": "Building Fire Safety and Evacuation (India — National Guidance)",
+    "text": "Before opening any closed door, feel it with the back of your hand; if it is hot, do not open it and use an alternate escape route.",
+    "embedText": "fire during (IN-GENERAL): Before opening any closed door, feel it with the back of your hand; if it is hot, do not open it and use an alternate escape route.",
+    "sourceIds": [
+      "SRC-NDMA-FIRE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:fire-in-during-3",
+    "itemKind": "fact",
+    "itemId": "fire-in-during-3",
+    "hazard": "fire",
+    "locationId": "IN-GENERAL",
+    "stage": "during",
+    "contentLang": "en",
+    "title": "Building Fire Safety and Evacuation (India — National Guidance)",
+    "text": "If smoke is present, crawl low near the ground where air is cooler and cleaner.",
+    "embedText": "fire during (IN-GENERAL): If smoke is present, crawl low near the ground where air is cooler and cleaner.",
+    "sourceIds": [
+      "SRC-NDMA-FIRE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:fire-in-during-4",
+    "itemKind": "fact",
+    "itemId": "fire-in-during-4",
+    "hazard": "fire",
+    "locationId": "IN-GENERAL",
+    "stage": "during",
+    "contentLang": "en",
+    "title": "Building Fire Safety and Evacuation (India — National Guidance)",
+    "text": "Do not use lifts or elevators during a fire evacuation; always use enclosed fire exit staircases and close doors behind you.",
+    "embedText": "fire during (IN-GENERAL): Do not use lifts or elevators during a fire evacuation; always use enclosed fire exit staircases and close doors behind you.",
+    "sourceIds": [
+      "SRC-NDMA-FIRE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:fire-in-during-5",
+    "itemKind": "fact",
+    "itemId": "fire-in-during-5",
+    "hazard": "fire",
+    "locationId": "IN-GENERAL",
+    "stage": "during",
+    "contentLang": "en",
+    "title": "Building Fire Safety and Evacuation (India — National Guidance)",
+    "text": "If clothing catches fire, do not run: Stop, Drop to the ground covering your face and eyes, and Roll over (or wrap in a heavy blanket) to smother flames.",
+    "embedText": "fire during (IN-GENERAL): If clothing catches fire, do not run: Stop, Drop to the ground covering your face and eyes, and Roll over (or wrap in a heavy blanket) to smother flames.",
+    "sourceIds": [
+      "SRC-NDMA-FIRE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:fire-in-after-1",
+    "itemKind": "fact",
+    "itemId": "fire-in-after-1",
+    "hazard": "fire",
+    "locationId": "IN-GENERAL",
+    "stage": "after",
+    "contentLang": "en",
+    "title": "Building Fire Safety and Evacuation (India — National Guidance)",
+    "text": "Do not re-enter a burned building for any reason until fire or emergency officials declare it safe.",
+    "embedText": "fire after (IN-GENERAL): Do not re-enter a burned building for any reason until fire or emergency officials declare it safe.",
+    "sourceIds": [
+      "SRC-NDMA-FIRE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:fire-in-after-2",
+    "itemKind": "fact",
+    "itemId": "fire-in-after-2",
+    "hazard": "fire",
+    "locationId": "IN-GENERAL",
+    "stage": "after",
+    "contentLang": "en",
+    "title": "Building Fire Safety and Evacuation (India — National Guidance)",
+    "text": "Once safe outside, dial 101 (Fire) or 112 (unified ERSS) and provide the exact address and details.",
+    "embedText": "fire after (IN-GENERAL): Once safe outside, dial 101 (Fire) or 112 (unified ERSS) and provide the exact address and details.",
+    "sourceIds": [
+      "SRC-NDMA-FIRE",
+      "SRC-MHA-ERSS"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:fire-in-evac-1",
+    "itemKind": "fact",
+    "itemId": "fire-in-evac-1",
+    "hazard": "fire",
+    "locationId": "IN-GENERAL",
+    "stage": "evacuation",
+    "contentLang": "en",
+    "title": "Building Fire Safety and Evacuation (India — National Guidance)",
+    "text": "Move steadily down fire exit stairs without pushing or overtaking, and ensure fire-rated stairwell doors latch shut behind you.",
+    "embedText": "fire evacuation (IN-GENERAL): Move steadily down fire exit stairs without pushing or overtaking, and ensure fire-rated stairwell doors latch shut behind you.",
+    "sourceIds": [
+      "SRC-NDMA-FIRE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:fire-in-evac-2",
+    "itemKind": "fact",
+    "itemId": "fire-in-evac-2",
+    "hazard": "fire",
+    "locationId": "IN-GENERAL",
+    "stage": "evacuation",
+    "contentLang": "en",
+    "title": "Building Fire Safety and Evacuation (India — National Guidance)",
+    "text": "Plan assistance for children, older adults, and people with mobility needs without using elevators.",
+    "embedText": "fire evacuation (IN-GENERAL): Plan assistance for children, older adults, and people with mobility needs without using elevators.",
+    "sourceIds": [
+      "SRC-NIDM-PREP",
+      "SRC-NDMA-FIRE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:fire-in-fa-1",
+    "itemKind": "fact",
+    "itemId": "fire-in-fa-1",
+    "hazard": "fire",
+    "locationId": "IN-GENERAL",
+    "stage": "firstAid",
+    "contentLang": "en",
+    "title": "Building Fire Safety and Evacuation (India — National Guidance)",
+    "text": "Cool minor burns with clean running water and seek immediate medical attention (108 / 112) for serious burns or smoke inhalation.",
+    "embedText": "fire firstAid (IN-GENERAL): Cool minor burns with clean running water and seek immediate medical attention (108 / 112) for serious burns or smoke inhalation.",
+    "sourceIds": [
+      "SRC-NDMA-FIRE",
+      "SRC-IRCS-FA",
+      "SRC-MHA-ERSS"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:IN-GENERAL:fire:sup-fire-torch",
+    "itemKind": "supply",
+    "itemId": "sup-fire-torch",
+    "hazard": "fire",
+    "locationId": "IN-GENERAL",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Building Fire Safety and Evacuation (India — National Guidance)",
+    "text": "Flashlight and extra batteries: Helps locate exit stairs if building power fails during smoke or fire.",
+    "embedText": "fire supplies (IN-GENERAL): Flashlight and extra batteries: Helps locate exit stairs if building power fails during smoke or fire.",
+    "sourceIds": [
+      "SRC-NDMA-FIRE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": [
+      "all"
+    ]
+  },
+  {
+    "chunkId": "chk:IN-GENERAL:fire:sup-fire-blanket",
+    "itemKind": "supply",
+    "itemId": "sup-fire-blanket",
+    "hazard": "fire",
+    "locationId": "IN-GENERAL",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Building Fire Safety and Evacuation (India — National Guidance)",
+    "text": "Heavy blanket (non-synthetic): May help smother flames if clothing catches fire alongside Stop, Drop, and Roll.",
+    "embedText": "fire supplies (IN-GENERAL): Heavy blanket (non-synthetic): May help smother flames if clothing catches fire alongside Stop, Drop, and Roll.",
+    "sourceIds": [
+      "SRC-NDMA-FIRE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": [
+      "all"
+    ]
+  },
+  {
+    "chunkId": "chk:IN-GENERAL:fire:sup-fire-fa",
+    "itemKind": "supply",
+    "itemId": "sup-fire-fa",
+    "hazard": "fire",
+    "locationId": "IN-GENERAL",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Building Fire Safety and Evacuation (India — National Guidance)",
+    "text": "Basic first-aid kit: Clean non-fluffy dressings while awaiting medical care; do not apply home remedies to severe burns. (Applies to: all, child)",
+    "embedText": "fire supplies (IN-GENERAL): Basic first-aid kit: Clean non-fluffy dressings while awaiting medical care; do not apply home remedies to severe burns. (Applies to: all, child)",
+    "sourceIds": [
+      "SRC-IRCS-FA"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": [
+      "all",
+      "child"
+    ]
+  },
+  {
+    "chunkId": "chk:IN-GENERAL:fire:sup-fire-whistle",
+    "itemKind": "supply",
+    "itemId": "sup-fire-whistle",
+    "hazard": "fire",
+    "locationId": "IN-GENERAL",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Building Fire Safety and Evacuation (India — National Guidance)",
+    "text": "Evacuation whistle: Alerts rescuers or family if smoke limits visibility. (Applies to: all, mobility, olderAdult)",
+    "embedText": "fire supplies (IN-GENERAL): Evacuation whistle: Alerts rescuers or family if smoke limits visibility. (Applies to: all, mobility, olderAdult)",
+    "sourceIds": [
+      "SRC-NIDM-PREP"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": [
+      "all",
+      "mobility",
+      "olderAdult"
+    ]
+  },
+  {
+    "chunkId": "chk:land-in-before-1",
+    "itemKind": "fact",
+    "itemId": "land-in-before-1",
+    "hazard": "landslide",
+    "locationId": "IN-GENERAL",
+    "stage": "before",
+    "contentLang": "en",
+    "title": "Landslide Preparedness and Safety (India — National Guidance)",
+    "text": "Check official weather forecasts and warnings before traveling to hilly or mountainous areas.",
+    "embedText": "landslide before (IN-GENERAL): Check official weather forecasts and warnings before traveling to hilly or mountainous areas.",
+    "sourceIds": [
+      "SRC-NDMA-LANDSLIDE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:land-in-before-2",
+    "itemKind": "fact",
+    "itemId": "land-in-before-2",
+    "hazard": "landslide",
+    "locationId": "IN-GENERAL",
+    "stage": "before",
+    "contentLang": "en",
+    "title": "Landslide Preparedness and Safety (India — National Guidance)",
+    "text": "Keep drainage channels around homes clean and free of debris to prevent water clogging on slopes.",
+    "embedText": "landslide before (IN-GENERAL): Keep drainage channels around homes clean and free of debris to prevent water clogging on slopes.",
+    "sourceIds": [
+      "SRC-NDMA-LANDSLIDE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:land-in-before-3",
+    "itemKind": "fact",
+    "itemId": "land-in-before-3",
+    "hazard": "landslide",
+    "locationId": "IN-GENERAL",
+    "stage": "before",
+    "contentLang": "en",
+    "title": "Landslide Preparedness and Safety (India — National Guidance)",
+    "text": "Do not build homes near steep slopes, drainage paths, or unstable cliffs, and do not excavate the base (toe) of a slope without authorized structural protection.",
+    "embedText": "landslide before (IN-GENERAL): Do not build homes near steep slopes, drainage paths, or unstable cliffs, and do not excavate the base (toe) of a slope without authorized structural protection.",
+    "sourceIds": [
+      "SRC-NDMA-LANDSLIDE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:land-in-before-4",
+    "itemKind": "fact",
+    "itemId": "land-in-before-4",
+    "hazard": "landslide",
+    "locationId": "IN-GENERAL",
+    "stage": "before",
+    "contentLang": "en",
+    "title": "Landslide Preparedness and Safety (India — National Guidance)",
+    "text": "Plant deep-rooted trees and vegetation on slopes to help bind soil.",
+    "embedText": "landslide before (IN-GENERAL): Plant deep-rooted trees and vegetation on slopes to help bind soil.",
+    "sourceIds": [
+      "SRC-NDMA-LANDSLIDE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:land-in-during-1",
+    "itemKind": "fact",
+    "itemId": "land-in-during-1",
+    "hazard": "landslide",
+    "locationId": "IN-GENERAL",
+    "stage": "during",
+    "contentLang": "en",
+    "title": "Landslide Preparedness and Safety (India — National Guidance)",
+    "text": "Stay alert and listen for unusual sounds such as cracking trees or rolling boulders that may signal moving debris.",
+    "embedText": "landslide during (IN-GENERAL): Stay alert and listen for unusual sounds such as cracking trees or rolling boulders that may signal moving debris.",
+    "sourceIds": [
+      "SRC-NDMA-LANDSLIDE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:land-in-during-2",
+    "itemKind": "fact",
+    "itemId": "land-in-during-2",
+    "hazard": "landslide",
+    "locationId": "IN-GENERAL",
+    "stage": "during",
+    "contentLang": "en",
+    "title": "Landslide Preparedness and Safety (India — National Guidance)",
+    "text": "Move away from the path of a landslide or downstream river valleys as quickly as possible.",
+    "embedText": "landslide during (IN-GENERAL): Move away from the path of a landslide or downstream river valleys as quickly as possible.",
+    "sourceIds": [
+      "SRC-NDMA-LANDSLIDE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:land-in-after-1",
+    "itemKind": "fact",
+    "itemId": "land-in-after-1",
+    "hazard": "landslide",
+    "locationId": "IN-GENERAL",
+    "stage": "after",
+    "contentLang": "en",
+    "title": "Landslide Preparedness and Safety (India — National Guidance)",
+    "text": "Stay away from the landslide area because secondary slides can occur.",
+    "embedText": "landslide after (IN-GENERAL): Stay away from the landslide area because secondary slides can occur.",
+    "sourceIds": [
+      "SRC-NDMA-LANDSLIDE",
+      "SRC-NIDM-PREP"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:land-in-after-2",
+    "itemKind": "fact",
+    "itemId": "land-in-after-2",
+    "hazard": "landslide",
+    "locationId": "IN-GENERAL",
+    "stage": "after",
+    "contentLang": "en",
+    "title": "Landslide Preparedness and Safety (India — National Guidance)",
+    "text": "Do not walk over loose mud, fallen debris, or downed electrical wires; report damaged utility lines to local authorities.",
+    "embedText": "landslide after (IN-GENERAL): Do not walk over loose mud, fallen debris, or downed electrical wires; report damaged utility lines to local authorities.",
+    "sourceIds": [
+      "SRC-NDMA-LANDSLIDE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:land-in-evac-1",
+    "itemKind": "fact",
+    "itemId": "land-in-evac-1",
+    "hazard": "landslide",
+    "locationId": "IN-GENERAL",
+    "stage": "evacuation",
+    "contentLang": "en",
+    "title": "Landslide Preparedness and Safety (India — National Guidance)",
+    "text": "Follow local authority evacuation instructions immediately and avoid steep road cuts or river valleys during heavy rainfall.",
+    "embedText": "landslide evacuation (IN-GENERAL): Follow local authority evacuation instructions immediately and avoid steep road cuts or river valleys during heavy rainfall.",
+    "sourceIds": [
+      "SRC-NDMA-LANDSLIDE",
+      "SRC-MHA-ERSS"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:land-in-evac-2",
+    "itemKind": "fact",
+    "itemId": "land-in-evac-2",
+    "hazard": "landslide",
+    "locationId": "IN-GENERAL",
+    "stage": "evacuation",
+    "contentLang": "en",
+    "title": "Landslide Preparedness and Safety (India — National Guidance)",
+    "text": "Call 112 (unified ERSS) or 1077 (District Disaster Control Room) if people are trapped or roadways are blocked.",
+    "embedText": "landslide evacuation (IN-GENERAL): Call 112 (unified ERSS) or 1077 (District Disaster Control Room) if people are trapped or roadways are blocked.",
+    "sourceIds": [
+      "SRC-MHA-ERSS"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:land-in-fa-1",
+    "itemKind": "fact",
+    "itemId": "land-in-fa-1",
+    "hazard": "landslide",
+    "locationId": "IN-GENERAL",
+    "stage": "firstAid",
+    "contentLang": "en",
+    "title": "Landslide Preparedness and Safety (India — National Guidance)",
+    "text": "Do not enter unstable slide debris to attempt unassisted rescue; call emergency services (112 / 1078) and obtain professional medical care for injuries.",
+    "embedText": "landslide firstAid (IN-GENERAL): Do not enter unstable slide debris to attempt unassisted rescue; call emergency services (112 / 1078) and obtain professional medical care for injuries.",
+    "sourceIds": [
+      "SRC-IRCS-FA",
+      "SRC-MHA-ERSS"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:IN-GENERAL:landslide:sup-land-torch",
+    "itemKind": "supply",
+    "itemId": "sup-land-torch",
+    "hazard": "landslide",
+    "locationId": "IN-GENERAL",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Landslide Preparedness and Safety (India — National Guidance)",
+    "text": "Flashlight and extra batteries: Essential for low-visibility evacuations in hilly terrain during rain or outages.",
+    "embedText": "landslide supplies (IN-GENERAL): Flashlight and extra batteries: Essential for low-visibility evacuations in hilly terrain during rain or outages.",
+    "sourceIds": [
+      "SRC-NIDM-PREP"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": [
+      "all"
+    ]
+  },
+  {
+    "chunkId": "chk:IN-GENERAL:landslide:sup-land-docs",
+    "itemKind": "supply",
+    "itemId": "sup-land-docs",
+    "hazard": "landslide",
+    "locationId": "IN-GENERAL",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Landslide Preparedness and Safety (India — National Guidance)",
+    "text": "Waterproof document pouch: Keep ID and medical records ready in case urgent evacuation is ordered.",
+    "embedText": "landslide supplies (IN-GENERAL): Waterproof document pouch: Keep ID and medical records ready in case urgent evacuation is ordered.",
+    "sourceIds": [
+      "SRC-NIDM-PREP"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": [
+      "all"
+    ]
+  },
+  {
+    "chunkId": "chk:IN-GENERAL:landslide:sup-land-shoes",
+    "itemKind": "supply",
+    "itemId": "sup-land-shoes",
+    "hazard": "landslide",
+    "locationId": "IN-GENERAL",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Landslide Preparedness and Safety (India — National Guidance)",
+    "text": "Sturdy closed footwear: Protects feet on uneven, wet, or rocky ground during evacuation. (Applies to: all, child, olderAdult)",
+    "embedText": "landslide supplies (IN-GENERAL): Sturdy closed footwear: Protects feet on uneven, wet, or rocky ground during evacuation. (Applies to: all, child, olderAdult)",
+    "sourceIds": [
+      "SRC-NIDM-PREP"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": [
+      "all",
+      "child",
+      "olderAdult"
+    ]
+  },
+  {
+    "chunkId": "chk:IN-GENERAL:landslide:sup-land-fa",
+    "itemKind": "supply",
+    "itemId": "sup-land-fa",
+    "hazard": "landslide",
+    "locationId": "IN-GENERAL",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Landslide Preparedness and Safety (India — National Guidance)",
+    "text": "Basic first-aid kit: Standard community first-aid supplies for minor scrapes while awaiting help.",
+    "embedText": "landslide supplies (IN-GENERAL): Basic first-aid kit: Standard community first-aid supplies for minor scrapes while awaiting help.",
+    "sourceIds": [
+      "SRC-IRCS-FA"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": [
+      "all"
+    ]
+  },
+  {
+    "chunkId": "chk:IN-GENERAL:landslide:sup-land-meds",
+    "itemKind": "supply",
+    "itemId": "sup-land-meds",
+    "hazard": "landslide",
+    "locationId": "IN-GENERAL",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Landslide Preparedness and Safety (India — National Guidance)",
+    "text": "Essential personal medicines: Pack physician-prescribed medications if road access may be cut off. (Applies to: medication, olderAdult)",
+    "embedText": "landslide supplies (IN-GENERAL): Essential personal medicines: Pack physician-prescribed medications if road access may be cut off. (Applies to: medication, olderAdult)",
+    "sourceIds": [
+      "SRC-IRCS-FA"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": [
+      "medication",
+      "olderAdult"
+    ]
+  },
+  {
+    "chunkId": "chk:storm-in-before-1",
+    "itemKind": "fact",
+    "itemId": "storm-in-before-1",
+    "hazard": "severe_storm",
+    "locationId": "IN-GENERAL",
+    "stage": "before",
+    "contentLang": "en",
+    "title": "Severe Storm, Thunderstorm and Lightning Safety (India — National Guidance)",
+    "text": "Check official weather forecasts before outdoor activities and postpone travel if thunderstorms or lightning are predicted.",
+    "embedText": "severe storm before (IN-GENERAL): Check official weather forecasts before outdoor activities and postpone travel if thunderstorms or lightning are predicted.",
+    "sourceIds": [
+      "SRC-NDMA-STORM",
+      "SRC-IMD-STORM"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:storm-in-before-2",
+    "itemKind": "fact",
+    "itemId": "storm-in-before-2",
+    "hazard": "severe_storm",
+    "locationId": "IN-GENERAL",
+    "stage": "before",
+    "contentLang": "en",
+    "title": "Severe Storm, Thunderstorm and Lightning Safety (India — National Guidance)",
+    "text": "Follow the 30/30 rule: go indoors if you cannot count to 30 between seeing lightning and hearing thunder, and stay indoors for 30 minutes after the last clap of thunder.",
+    "embedText": "severe storm before (IN-GENERAL): Follow the 30/30 rule: go indoors if you cannot count to 30 between seeing lightning and hearing thunder, and stay indoors for 30 minutes after the last clap of thunder.",
+    "sourceIds": [
+      "SRC-NDMA-STORM",
+      "SRC-IMD-STORM"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:storm-in-before-3",
+    "itemKind": "fact",
+    "itemId": "storm-in-before-3",
+    "hazard": "severe_storm",
+    "locationId": "IN-GENERAL",
+    "stage": "before",
+    "contentLang": "en",
+    "title": "Severe Storm, Thunderstorm and Lightning Safety (India — National Guidance)",
+    "text": "Secure outdoor objects that could blow away and unplug sensitive or heavy electrical appliances before the storm arrives.",
+    "embedText": "severe storm before (IN-GENERAL): Secure outdoor objects that could blow away and unplug sensitive or heavy electrical appliances before the storm arrives.",
+    "sourceIds": [
+      "SRC-NDMA-STORM",
+      "SRC-IMD-STORM"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:storm-in-during-1",
+    "itemKind": "fact",
+    "itemId": "storm-in-during-1",
+    "hazard": "severe_storm",
+    "locationId": "IN-GENERAL",
+    "stage": "during",
+    "contentLang": "en",
+    "title": "Severe Storm, Thunderstorm and Lightning Safety (India — National Guidance)",
+    "text": "Indoors, stay away from windows, doors, porches, concrete floors, and concrete walls; do not use corded phones or touch plumbing, metal pipes, or running water.",
+    "embedText": "severe storm during (IN-GENERAL): Indoors, stay away from windows, doors, porches, concrete floors, and concrete walls; do not use corded phones or touch plumbing, metal pipes, or running water.",
+    "sourceIds": [
+      "SRC-NDMA-STORM",
+      "SRC-IMD-STORM"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:storm-in-during-2",
+    "itemKind": "fact",
+    "itemId": "storm-in-during-2",
+    "hazard": "severe_storm",
+    "locationId": "IN-GENERAL",
+    "stage": "during",
+    "contentLang": "en",
+    "title": "Severe Storm, Thunderstorm and Lightning Safety (India — National Guidance)",
+    "text": "Outdoors, seek shelter inside a fully enclosed substantial building or a hard-topped metal vehicle with windows rolled up; do not shelter under isolated or tall trees.",
+    "embedText": "severe storm during (IN-GENERAL): Outdoors, seek shelter inside a fully enclosed substantial building or a hard-topped metal vehicle with windows rolled up; do not shelter under isolated or tall trees.",
+    "sourceIds": [
+      "SRC-NDMA-STORM",
+      "SRC-IMD-STORM"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:storm-in-during-3",
+    "itemKind": "fact",
+    "itemId": "storm-in-during-3",
+    "hazard": "severe_storm",
+    "locationId": "IN-GENERAL",
+    "stage": "during",
+    "contentLang": "en",
+    "title": "Severe Storm, Thunderstorm and Lightning Safety (India — National Guidance)",
+    "text": "If trapped in the open with no shelter, find a low-lying area and crouch low on the balls of your feet with your head between your knees and ears covered; do not lie flat on the ground, and spread out if in a group.",
+    "embedText": "severe storm during (IN-GENERAL): If trapped in the open with no shelter, find a low-lying area and crouch low on the balls of your feet with your head between your knees and ears covered; do not lie flat on the ground, and spread out if in a group.",
+    "sourceIds": [
+      "SRC-NDMA-STORM",
+      "SRC-IMD-STORM"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:storm-in-during-4",
+    "itemKind": "fact",
+    "itemId": "storm-in-during-4",
+    "hazard": "severe_storm",
+    "locationId": "IN-GENERAL",
+    "stage": "during",
+    "contentLang": "en",
+    "title": "Severe Storm, Thunderstorm and Lightning Safety (India — National Guidance)",
+    "text": "Rubber-soled shoes and rubber tires do not provide protection against lightning.",
+    "embedText": "severe storm during (IN-GENERAL): Rubber-soled shoes and rubber tires do not provide protection against lightning.",
+    "sourceIds": [
+      "SRC-NDMA-STORM",
+      "SRC-IMD-STORM"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:storm-in-during-5",
+    "itemKind": "fact",
+    "itemId": "storm-in-during-5",
+    "hazard": "severe_storm",
+    "locationId": "IN-GENERAL",
+    "stage": "during",
+    "contentLang": "en",
+    "title": "Severe Storm, Thunderstorm and Lightning Safety (India — National Guidance)",
+    "text": "If your hair stands on end or skin tingles, a strike may be imminent — drop immediately into the defensive crouch.",
+    "embedText": "severe storm during (IN-GENERAL): If your hair stands on end or skin tingles, a strike may be imminent — drop immediately into the defensive crouch.",
+    "sourceIds": [
+      "SRC-NDMA-STORM"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:storm-in-after-1",
+    "itemKind": "fact",
+    "itemId": "storm-in-after-1",
+    "hazard": "severe_storm",
+    "locationId": "IN-GENERAL",
+    "stage": "after",
+    "contentLang": "en",
+    "title": "Severe Storm, Thunderstorm and Lightning Safety (India — National Guidance)",
+    "text": "Wait at least 30 minutes after the last thunder before resuming outdoor activity, and avoid fallen power lines, damaged structures, and sharp debris.",
+    "embedText": "severe storm after (IN-GENERAL): Wait at least 30 minutes after the last thunder before resuming outdoor activity, and avoid fallen power lines, damaged structures, and sharp debris.",
+    "sourceIds": [
+      "SRC-IMD-STORM"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:storm-in-after-2",
+    "itemKind": "fact",
+    "itemId": "storm-in-after-2",
+    "hazard": "severe_storm",
+    "locationId": "IN-GENERAL",
+    "stage": "after",
+    "contentLang": "en",
+    "title": "Severe Storm, Thunderstorm and Lightning Safety (India — National Guidance)",
+    "text": "Move livestock into enclosed shelters equipped with lightning protection when feasible rather than letting animals gather under trees.",
+    "embedText": "severe storm after (IN-GENERAL): Move livestock into enclosed shelters equipped with lightning protection when feasible rather than letting animals gather under trees.",
+    "sourceIds": [
+      "SRC-NDMA-STORM"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:storm-in-evac-1",
+    "itemKind": "fact",
+    "itemId": "storm-in-evac-1",
+    "hazard": "severe_storm",
+    "locationId": "IN-GENERAL",
+    "stage": "evacuation",
+    "contentLang": "en",
+    "title": "Severe Storm, Thunderstorm and Lightning Safety (India — National Guidance)",
+    "text": "Evacuate open fields, water bodies, hilltops, and metal structures immediately when lightning approaches; dial 112 for emergencies.",
+    "embedText": "severe storm evacuation (IN-GENERAL): Evacuate open fields, water bodies, hilltops, and metal structures immediately when lightning approaches; dial 112 for emergencies.",
+    "sourceIds": [
+      "SRC-IMD-STORM",
+      "SRC-MHA-ERSS"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:storm-in-fa-1",
+    "itemKind": "fact",
+    "itemId": "storm-in-fa-1",
+    "hazard": "severe_storm",
+    "locationId": "IN-GENERAL",
+    "stage": "firstAid",
+    "contentLang": "en",
+    "title": "Severe Storm, Thunderstorm and Lightning Safety (India — National Guidance)",
+    "text": "Call 108 or 112 immediately for anyone injured during a storm or lightning strike; seek professional medical evaluation.",
+    "embedText": "severe storm firstAid (IN-GENERAL): Call 108 or 112 immediately for anyone injured during a storm or lightning strike; seek professional medical evaluation.",
+    "sourceIds": [
+      "SRC-IRCS-FA",
+      "SRC-MHA-ERSS"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:IN-GENERAL:severe_storm:sup-storm-torch",
+    "itemKind": "supply",
+    "itemId": "sup-storm-torch",
+    "hazard": "severe_storm",
+    "locationId": "IN-GENERAL",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Severe Storm, Thunderstorm and Lightning Safety (India — National Guidance)",
+    "text": "Flashlight and extra batteries: Lighting during storm-related power outages.",
+    "embedText": "severe storm supplies (IN-GENERAL): Flashlight and extra batteries: Lighting during storm-related power outages.",
+    "sourceIds": [
+      "SRC-IMD-CYCLONE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": [
+      "all"
+    ]
+  },
+  {
+    "chunkId": "chk:IN-GENERAL:severe_storm:sup-storm-radio",
+    "itemKind": "supply",
+    "itemId": "sup-storm-radio",
+    "hazard": "severe_storm",
+    "locationId": "IN-GENERAL",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Severe Storm, Thunderstorm and Lightning Safety (India — National Guidance)",
+    "text": "Battery-operated radio: Monitor official IMD weather updates during power or network loss.",
+    "embedText": "severe storm supplies (IN-GENERAL): Battery-operated radio: Monitor official IMD weather updates during power or network loss.",
+    "sourceIds": [
+      "SRC-IMD-CYCLONE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": [
+      "all"
+    ]
+  },
+  {
+    "chunkId": "chk:IN-GENERAL:severe_storm:sup-storm-water",
+    "itemKind": "supply",
+    "itemId": "sup-storm-water",
+    "hazard": "severe_storm",
+    "locationId": "IN-GENERAL",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Severe Storm, Thunderstorm and Lightning Safety (India — National Guidance)",
+    "text": "Safe drinking water: Keep potable water indoors so you do not leave shelter during a storm. (Applies to: all, child, olderAdult)",
+    "embedText": "severe storm supplies (IN-GENERAL): Safe drinking water: Keep potable water indoors so you do not leave shelter during a storm. (Applies to: all, child, olderAdult)",
+    "sourceIds": [
+      "SRC-NIDM-PREP"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": [
+      "all",
+      "child",
+      "olderAdult"
+    ]
+  },
+  {
+    "chunkId": "chk:IN-GENERAL:severe_storm:sup-storm-pet",
+    "itemKind": "supply",
+    "itemId": "sup-storm-pet",
+    "hazard": "severe_storm",
+    "locationId": "IN-GENERAL",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Severe Storm, Thunderstorm and Lightning Safety (India — National Guidance)",
+    "text": "Pet carrier or indoor leash: Bring domestic animals indoors away from open yards and trees. (Applies to: pet)",
+    "embedText": "severe storm supplies (IN-GENERAL): Pet carrier or indoor leash: Bring domestic animals indoors away from open yards and trees. (Applies to: pet)",
+    "sourceIds": [
+      "SRC-NDMA-STORM"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": [
+      "pet"
+    ]
+  },
+  {
+    "chunkId": "chk:cyc-vskp-before-1",
+    "itemKind": "fact",
+    "itemId": "cyc-vskp-before-1",
+    "hazard": "cyclone",
+    "locationId": "IN-AP-VSKP",
+    "stage": "before",
+    "contentLang": "en",
+    "title": "Cyclone Preparedness and Safety (Visakhapatnam, Andhra Pradesh)",
+    "text": "Monitor official IMD cyclone bulletins and Andhra Pradesh State Disaster Management Authority (APSDMA) advisories before taking action; ignore unverified social media rumors.",
+    "embedText": "cyclone before (IN-AP-VSKP): Monitor official IMD cyclone bulletins and Andhra Pradesh State Disaster Management Authority (APSDMA) advisories before taking action; ignore unverified social media rumors.",
+    "sourceIds": [
+      "SRC-IMD-CYCLONE",
+      "SRC-APSDMA-LOCAL",
+      "SRC-NDMA-CYCLONE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:cyc-vskp-before-2",
+    "itemKind": "fact",
+    "itemId": "cyc-vskp-before-2",
+    "hazard": "cyclone",
+    "locationId": "IN-AP-VSKP",
+    "stage": "before",
+    "contentLang": "en",
+    "title": "Cyclone Preparedness and Safety (Visakhapatnam, Andhra Pradesh)",
+    "text": "Secure loose roof sheets, board up glass windows, trim tree branches, and keep phones charged (prefer SMS).",
+    "embedText": "cyclone before (IN-AP-VSKP): Secure loose roof sheets, board up glass windows, trim tree branches, and keep phones charged (prefer SMS).",
+    "sourceIds": [
+      "SRC-NDMA-CYCLONE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:cyc-vskp-before-3",
+    "itemKind": "fact",
+    "itemId": "cyc-vskp-before-3",
+    "hazard": "cyclone",
+    "locationId": "IN-AP-VSKP",
+    "stage": "before",
+    "contentLang": "en",
+    "title": "Cyclone Preparedness and Safety (Visakhapatnam, Andhra Pradesh)",
+    "text": "Store ready-to-eat food and safe drinking water for at least one week, plus a battery-operated radio and flashlight.",
+    "embedText": "cyclone before (IN-AP-VSKP): Store ready-to-eat food and safe drinking water for at least one week, plus a battery-operated radio and flashlight.",
+    "sourceIds": [
+      "SRC-NDMA-CYCLONE",
+      "SRC-IMD-CYCLONE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:cyc-vskp-during-1",
+    "itemKind": "fact",
+    "itemId": "cyc-vskp-during-1",
+    "hazard": "cyclone",
+    "locationId": "IN-AP-VSKP",
+    "stage": "during",
+    "contentLang": "en",
+    "title": "Cyclone Preparedness and Safety (Visakhapatnam, Andhra Pradesh)",
+    "text": "Switch off electrical mains, unplug appliances, turn off gas connections, and shelter indoors away from windows.",
+    "embedText": "cyclone during (IN-AP-VSKP): Switch off electrical mains, unplug appliances, turn off gas connections, and shelter indoors away from windows.",
+    "sourceIds": [
+      "SRC-NDMA-CYCLONE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:cyc-vskp-during-2",
+    "itemKind": "fact",
+    "itemId": "cyc-vskp-during-2",
+    "hazard": "cyclone",
+    "locationId": "IN-AP-VSKP",
+    "stage": "during",
+    "contentLang": "en",
+    "title": "Cyclone Preparedness and Safety (Visakhapatnam, Andhra Pradesh)",
+    "text": "Do not go outdoors during a temporary calm lull; report urgent danger via 112 (ERSS) or district control room 1077.",
+    "embedText": "cyclone during (IN-AP-VSKP): Do not go outdoors during a temporary calm lull; report urgent danger via 112 (ERSS) or district control room 1077.",
+    "sourceIds": [
+      "SRC-NDMA-CYCLONE",
+      "SRC-MHA-ERSS"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:cyc-vskp-after-1",
+    "itemKind": "fact",
+    "itemId": "cyc-vskp-after-1",
+    "hazard": "cyclone",
+    "locationId": "IN-AP-VSKP",
+    "stage": "after",
+    "contentLang": "en",
+    "title": "Cyclone Preparedness and Safety (Visakhapatnam, Andhra Pradesh)",
+    "text": "Do not enter damaged buildings or touch fallen power lines; report electricity hazards in Visakhapatnam to APEPDCL call center 155333 and civic issues to GVMC toll-free 1800-4250-0009.",
+    "embedText": "cyclone after (IN-AP-VSKP): Do not enter damaged buildings or touch fallen power lines; report electricity hazards in Visakhapatnam to APEPDCL call center 155333 and civic issues to GVMC toll-free 1800-4250-0009.",
+    "sourceIds": [
+      "SRC-GVMC-LOCAL",
+      "SRC-IMD-CYCLONE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:cyc-vskp-after-2",
+    "itemKind": "fact",
+    "itemId": "cyc-vskp-after-2",
+    "hazard": "cyclone",
+    "locationId": "IN-AP-VSKP",
+    "stage": "after",
+    "contentLang": "en",
+    "title": "Cyclone Preparedness and Safety (Visakhapatnam, Andhra Pradesh)",
+    "text": "Use only safe or chlorinated drinking water and follow Visakhapatnam District Administration and APSDMA recovery updates.",
+    "embedText": "cyclone after (IN-AP-VSKP): Use only safe or chlorinated drinking water and follow Visakhapatnam District Administration and APSDMA recovery updates.",
+    "sourceIds": [
+      "SRC-NDMA-CYCLONE",
+      "SRC-VSKP-DIST",
+      "SRC-APSDMA-LOCAL"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:cyc-vskp-evac-1",
+    "itemKind": "fact",
+    "itemId": "cyc-vskp-evac-1",
+    "hazard": "cyclone",
+    "locationId": "IN-AP-VSKP",
+    "stage": "evacuation",
+    "contentLang": "en",
+    "title": "Cyclone Preparedness and Safety (Visakhapatnam, Andhra Pradesh)",
+    "text": "Follow Visakhapatnam District Administration and APSDMA instructions for official shelter locations and evacuation routes; static shelter addresses are intentionally omitted because they change by event.",
+    "embedText": "cyclone evacuation (IN-AP-VSKP): Follow Visakhapatnam District Administration and APSDMA instructions for official shelter locations and evacuation routes; static shelter addresses are intentionally omitted because they change by event.",
+    "sourceIds": [
+      "SRC-APSDMA-LOCAL",
+      "SRC-VSKP-DIST"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:cyc-vskp-fa-1",
+    "itemKind": "fact",
+    "itemId": "cyc-vskp-fa-1",
+    "hazard": "cyclone",
+    "locationId": "IN-AP-VSKP",
+    "stage": "firstAid",
+    "contentLang": "en",
+    "title": "Cyclone Preparedness and Safety (Visakhapatnam, Andhra Pradesh)",
+    "text": "For injuries or medical emergencies call 108 (Ambulance) or 112 (ERSS); keep a basic first-aid kit ready.",
+    "embedText": "cyclone firstAid (IN-AP-VSKP): For injuries or medical emergencies call 108 (Ambulance) or 112 (ERSS); keep a basic first-aid kit ready.",
+    "sourceIds": [
+      "SRC-IRCS-FA",
+      "SRC-MHA-ERSS"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:IN-AP-VSKP:cyclone:sup-vskp-water-week",
+    "itemKind": "supply",
+    "itemId": "sup-vskp-water-week",
+    "hazard": "cyclone",
+    "locationId": "IN-AP-VSKP",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Cyclone Preparedness and Safety (Visakhapatnam, Andhra Pradesh)",
+    "text": "Potable water (7-day reserve): Adequate sealed drinking water for at least a week.",
+    "embedText": "cyclone supplies (IN-AP-VSKP): Potable water (7-day reserve): Adequate sealed drinking water for at least a week.",
+    "sourceIds": [
+      "SRC-NDMA-CYCLONE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": [
+      "all"
+    ]
+  },
+  {
+    "chunkId": "chk:IN-AP-VSKP:cyclone:sup-vskp-food-week",
+    "itemKind": "supply",
+    "itemId": "sup-vskp-food-week",
+    "hazard": "cyclone",
+    "locationId": "IN-AP-VSKP",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Cyclone Preparedness and Safety (Visakhapatnam, Andhra Pradesh)",
+    "text": "Ready-to-eat food (7-day reserve): Non-perishable household rations suited for children and older adults. (Applies to: all, child, olderAdult)",
+    "embedText": "cyclone supplies (IN-AP-VSKP): Ready-to-eat food (7-day reserve): Non-perishable household rations suited for children and older adults. (Applies to: all, child, olderAdult)",
+    "sourceIds": [
+      "SRC-NDMA-CYCLONE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": [
+      "all",
+      "child",
+      "olderAdult"
+    ]
+  },
+  {
+    "chunkId": "chk:IN-AP-VSKP:cyclone:sup-vskp-radio",
+    "itemKind": "supply",
+    "itemId": "sup-vskp-radio",
+    "hazard": "cyclone",
+    "locationId": "IN-AP-VSKP",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Cyclone Preparedness and Safety (Visakhapatnam, Andhra Pradesh)",
+    "text": "Battery-operated radio: Monitor IMD and APSDMA official broadcasts during power/network outages.",
+    "embedText": "cyclone supplies (IN-AP-VSKP): Battery-operated radio: Monitor IMD and APSDMA official broadcasts during power/network outages.",
+    "sourceIds": [
+      "SRC-IMD-CYCLONE",
+      "SRC-APSDMA-LOCAL"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": [
+      "all"
+    ]
+  },
+  {
+    "chunkId": "chk:IN-AP-VSKP:cyclone:sup-vskp-meds",
+    "itemKind": "supply",
+    "itemId": "sup-vskp-meds",
+    "hazard": "cyclone",
+    "locationId": "IN-AP-VSKP",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Cyclone Preparedness and Safety (Visakhapatnam, Andhra Pradesh)",
+    "text": "Essential personal medicines: Physician-prescribed medications kept dry with prescription copies. (Applies to: medication, olderAdult)",
+    "embedText": "cyclone supplies (IN-AP-VSKP): Essential personal medicines: Physician-prescribed medications kept dry with prescription copies. (Applies to: medication, olderAdult)",
+    "sourceIds": [
+      "SRC-IRCS-FA"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": [
+      "medication",
+      "olderAdult"
+    ]
+  },
+  {
+    "chunkId": "chk:flood-vskp-before-1",
+    "itemKind": "fact",
+    "itemId": "flood-vskp-before-1",
+    "hazard": "flood",
+    "locationId": "IN-AP-VSKP",
+    "stage": "before",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (Visakhapatnam, Andhra Pradesh)",
+    "text": "Store important documents in waterproof bags and prepare an emergency kit with dry food, safe drinking water, flashlight, batteries, and essential medicines.",
+    "embedText": "flood before (IN-AP-VSKP): Store important documents in waterproof bags and prepare an emergency kit with dry food, safe drinking water, flashlight, batteries, and essential medicines.",
+    "sourceIds": [
+      "SRC-NDMA-FLOOD",
+      "SRC-IRCS-FA"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:flood-vskp-before-2",
+    "itemKind": "fact",
+    "itemId": "flood-vskp-before-2",
+    "hazard": "flood",
+    "locationId": "IN-AP-VSKP",
+    "stage": "before",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (Visakhapatnam, Andhra Pradesh)",
+    "text": "Monitor official APSDMA and Visakhapatnam District Administration advisories during heavy rain alerts.",
+    "embedText": "flood before (IN-AP-VSKP): Monitor official APSDMA and Visakhapatnam District Administration advisories during heavy rain alerts.",
+    "sourceIds": [
+      "SRC-APSDMA-LOCAL",
+      "SRC-VSKP-DIST"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:flood-vskp-during-1",
+    "itemKind": "fact",
+    "itemId": "flood-vskp-during-1",
+    "hazard": "flood",
+    "locationId": "IN-AP-VSKP",
+    "stage": "during",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (Visakhapatnam, Andhra Pradesh)",
+    "text": "Do not walk, swim, or drive through moving floodwaters; just 2 feet of moving water can sweep away cars.",
+    "embedText": "flood during (IN-AP-VSKP): Do not walk, swim, or drive through moving floodwaters; just 2 feet of moving water can sweep away cars.",
+    "sourceIds": [
+      "SRC-NDMA-FLOOD"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:flood-vskp-during-2",
+    "itemKind": "fact",
+    "itemId": "flood-vskp-during-2",
+    "hazard": "flood",
+    "locationId": "IN-AP-VSKP",
+    "stage": "during",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (Visakhapatnam, Andhra Pradesh)",
+    "text": "Do not touch downed power lines or wet electrical equipment; report electrical hazards in Visakhapatnam to APEPDCL 155333 and civic emergencies to GVMC 1800-4250-0009.",
+    "embedText": "flood during (IN-AP-VSKP): Do not touch downed power lines or wet electrical equipment; report electrical hazards in Visakhapatnam to APEPDCL 155333 and civic emergencies to GVMC 1800-4250-0009.",
+    "sourceIds": [
+      "SRC-NDMA-FLOOD",
+      "SRC-GVMC-LOCAL"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:flood-vskp-during-3",
+    "itemKind": "fact",
+    "itemId": "flood-vskp-during-3",
+    "hazard": "flood",
+    "locationId": "IN-AP-VSKP",
+    "stage": "during",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (Visakhapatnam, Andhra Pradesh)",
+    "text": "Drink only boiled or chlorinated water and keep children away from floodwaters.",
+    "embedText": "flood during (IN-AP-VSKP): Drink only boiled or chlorinated water and keep children away from floodwaters.",
+    "sourceIds": [
+      "SRC-NDMA-FLOOD"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:flood-vskp-after-1",
+    "itemKind": "fact",
+    "itemId": "flood-vskp-after-1",
+    "hazard": "flood",
+    "locationId": "IN-AP-VSKP",
+    "stage": "after",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (Visakhapatnam, Andhra Pradesh)",
+    "text": "Return home only when declared safe by local authorities, and use disinfectants and mosquito nets as advised.",
+    "embedText": "flood after (IN-AP-VSKP): Return home only when declared safe by local authorities, and use disinfectants and mosquito nets as advised.",
+    "sourceIds": [
+      "SRC-NDMA-FLOOD",
+      "SRC-VSKP-DIST"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:flood-vskp-evac-1",
+    "itemKind": "fact",
+    "itemId": "flood-vskp-evac-1",
+    "hazard": "flood",
+    "locationId": "IN-AP-VSKP",
+    "stage": "evacuation",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (Visakhapatnam, Andhra Pradesh)",
+    "text": "Evacuate to raised ground or officially designated shelters when directed; call 112 (ERSS) or 1077 (District Control Room) for urgent assistance.",
+    "embedText": "flood evacuation (IN-AP-VSKP): Evacuate to raised ground or officially designated shelters when directed; call 112 (ERSS) or 1077 (District Control Room) for urgent assistance.",
+    "sourceIds": [
+      "SRC-MHA-ERSS",
+      "SRC-NDMA-FLOOD"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:flood-vskp-fa-1",
+    "itemKind": "fact",
+    "itemId": "flood-vskp-fa-1",
+    "hazard": "flood",
+    "locationId": "IN-AP-VSKP",
+    "stage": "firstAid",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (Visakhapatnam, Andhra Pradesh)",
+    "text": "Seek medical care (108 / 112) for injuries or suspected waterborne illness after flood exposure.",
+    "embedText": "flood firstAid (IN-AP-VSKP): Seek medical care (108 / 112) for injuries or suspected waterborne illness after flood exposure.",
+    "sourceIds": [
+      "SRC-IRCS-FA",
+      "SRC-MHA-ERSS"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:IN-AP-VSKP:flood:sup-vskp-fl-water",
+    "itemKind": "supply",
+    "itemId": "sup-vskp-fl-water",
+    "hazard": "flood",
+    "locationId": "IN-AP-VSKP",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (Visakhapatnam, Andhra Pradesh)",
+    "text": "Safe drinking water: Sealed potable water plus means to boil or chlorinate water.",
+    "embedText": "flood supplies (IN-AP-VSKP): Safe drinking water: Sealed potable water plus means to boil or chlorinate water.",
+    "sourceIds": [
+      "SRC-NDMA-FLOOD"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": [
+      "all"
+    ]
+  },
+  {
+    "chunkId": "chk:IN-AP-VSKP:flood:sup-vskp-fl-docs",
+    "itemKind": "supply",
+    "itemId": "sup-vskp-fl-docs",
+    "hazard": "flood",
+    "locationId": "IN-AP-VSKP",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (Visakhapatnam, Andhra Pradesh)",
+    "text": "Waterproof document pouch: Protect ID cards, prescriptions, and essential household papers.",
+    "embedText": "flood supplies (IN-AP-VSKP): Waterproof document pouch: Protect ID cards, prescriptions, and essential household papers.",
+    "sourceIds": [
+      "SRC-NDMA-FLOOD"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": [
+      "all"
+    ]
+  },
+  {
+    "chunkId": "chk:IN-AP-VSKP:flood:sup-vskp-fl-torch",
+    "itemKind": "supply",
+    "itemId": "sup-vskp-fl-torch",
+    "hazard": "flood",
+    "locationId": "IN-AP-VSKP",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (Visakhapatnam, Andhra Pradesh)",
+    "text": "Flashlight and extra batteries: Safe lighting during waterlogging and power outages. (Applies to: all, mobility)",
+    "embedText": "flood supplies (IN-AP-VSKP): Flashlight and extra batteries: Safe lighting during waterlogging and power outages. (Applies to: all, mobility)",
+    "sourceIds": [
+      "SRC-NDMA-FLOOD"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": [
+      "all",
+      "mobility"
+    ]
+  },
+  {
+    "chunkId": "chk:flood-hyd-before-1",
+    "itemKind": "fact",
+    "itemId": "flood-hyd-before-1",
+    "hazard": "flood",
+    "locationId": "IN-TS-HYD",
+    "stage": "before",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (Hyderabad, Telangana)",
+    "text": "Prepare a household emergency kit with dry food, safe drinking water, flashlight, extra batteries, first-aid supplies, and waterproof bags for important documents.",
+    "embedText": "flood before (IN-TS-HYD): Prepare a household emergency kit with dry food, safe drinking water, flashlight, extra batteries, first-aid supplies, and waterproof bags for important documents.",
+    "sourceIds": [
+      "SRC-NDMA-FLOOD",
+      "SRC-IRCS-FA"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:flood-hyd-before-2",
+    "itemKind": "fact",
+    "itemId": "flood-hyd-before-2",
+    "hazard": "flood",
+    "locationId": "IN-TS-HYD",
+    "stage": "before",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (Hyderabad, Telangana)",
+    "text": "Check official GHMC and Telangana State Disaster Response and Fire Services updates during heavy rainfall warnings.",
+    "embedText": "flood before (IN-TS-HYD): Check official GHMC and Telangana State Disaster Response and Fire Services updates during heavy rainfall warnings.",
+    "sourceIds": [
+      "SRC-GHMC-LOCAL",
+      "SRC-TS-FIRE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:flood-hyd-during-1",
+    "itemKind": "fact",
+    "itemId": "flood-hyd-during-1",
+    "hazard": "flood",
+    "locationId": "IN-TS-HYD",
+    "stage": "during",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (Hyderabad, Telangana)",
+    "text": "Do not walk, swim, or drive through moving urban floodwaters; just 2 feet of moving water can sweep away cars.",
+    "embedText": "flood during (IN-TS-HYD): Do not walk, swim, or drive through moving urban floodwaters; just 2 feet of moving water can sweep away cars.",
+    "sourceIds": [
+      "SRC-NDMA-FLOOD"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:flood-hyd-during-2",
+    "itemKind": "fact",
+    "itemId": "flood-hyd-during-2",
+    "hazard": "flood",
+    "locationId": "IN-TS-HYD",
+    "stage": "during",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (Hyderabad, Telangana)",
+    "text": "Do not touch downed power lines or wet electrical equipment, and do not allow children to play near flooded roads or open drains.",
+    "embedText": "flood during (IN-TS-HYD): Do not touch downed power lines or wet electrical equipment, and do not allow children to play near flooded roads or open drains.",
+    "sourceIds": [
+      "SRC-NDMA-FLOOD"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:flood-hyd-during-3",
+    "itemKind": "fact",
+    "itemId": "flood-hyd-during-3",
+    "hazard": "flood",
+    "locationId": "IN-TS-HYD",
+    "stage": "during",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (Hyderabad, Telangana)",
+    "text": "Drink only boiled or chlorinated water and avoid food exposed to floodwater.",
+    "embedText": "flood during (IN-TS-HYD): Drink only boiled or chlorinated water and avoid food exposed to floodwater.",
+    "sourceIds": [
+      "SRC-NDMA-FLOOD"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:flood-hyd-after-1",
+    "itemKind": "fact",
+    "itemId": "flood-hyd-after-1",
+    "hazard": "flood",
+    "locationId": "IN-TS-HYD",
+    "stage": "after",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (Hyderabad, Telangana)",
+    "text": "Follow local authority clearance before returning to waterlogged premises, and use disinfectants and mosquito protection as advised.",
+    "embedText": "flood after (IN-TS-HYD): Follow local authority clearance before returning to waterlogged premises, and use disinfectants and mosquito protection as advised.",
+    "sourceIds": [
+      "SRC-NDMA-FLOOD",
+      "SRC-GHMC-LOCAL"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:flood-hyd-evac-1",
+    "itemKind": "fact",
+    "itemId": "flood-hyd-evac-1",
+    "hazard": "flood",
+    "locationId": "IN-TS-HYD",
+    "stage": "evacuation",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (Hyderabad, Telangana)",
+    "text": "For life-threatening flooding or rescue requests in Hyderabad, call 112 (unified ERSS) or 101 (Fire & Disaster Response).",
+    "embedText": "flood evacuation (IN-TS-HYD): For life-threatening flooding or rescue requests in Hyderabad, call 112 (unified ERSS) or 101 (Fire & Disaster Response).",
+    "sourceIds": [
+      "SRC-MHA-ERSS",
+      "SRC-TS-FIRE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:flood-hyd-fa-1",
+    "itemKind": "fact",
+    "itemId": "flood-hyd-fa-1",
+    "hazard": "flood",
+    "locationId": "IN-TS-HYD",
+    "stage": "firstAid",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (Hyderabad, Telangana)",
+    "text": "Seek medical assistance (108 / 112) for injuries or floodwater-related illness.",
+    "embedText": "flood firstAid (IN-TS-HYD): Seek medical assistance (108 / 112) for injuries or floodwater-related illness.",
+    "sourceIds": [
+      "SRC-IRCS-FA",
+      "SRC-MHA-ERSS"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:IN-TS-HYD:flood:sup-hyd-fl-water",
+    "itemKind": "supply",
+    "itemId": "sup-hyd-fl-water",
+    "hazard": "flood",
+    "locationId": "IN-TS-HYD",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (Hyderabad, Telangana)",
+    "text": "Safe drinking water: Sealed potable water reserve and purification supplies.",
+    "embedText": "flood supplies (IN-TS-HYD): Safe drinking water: Sealed potable water reserve and purification supplies.",
+    "sourceIds": [
+      "SRC-NDMA-FLOOD"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": [
+      "all"
+    ]
+  },
+  {
+    "chunkId": "chk:IN-TS-HYD:flood:sup-hyd-fl-docs",
+    "itemKind": "supply",
+    "itemId": "sup-hyd-fl-docs",
+    "hazard": "flood",
+    "locationId": "IN-TS-HYD",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (Hyderabad, Telangana)",
+    "text": "Waterproof document pouch: Keep ID and medical records protected from rainwater.",
+    "embedText": "flood supplies (IN-TS-HYD): Waterproof document pouch: Keep ID and medical records protected from rainwater.",
+    "sourceIds": [
+      "SRC-NDMA-FLOOD"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": [
+      "all"
+    ]
+  },
+  {
+    "chunkId": "chk:IN-TS-HYD:flood:sup-hyd-fl-torch",
+    "itemKind": "supply",
+    "itemId": "sup-hyd-fl-torch",
+    "hazard": "flood",
+    "locationId": "IN-TS-HYD",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Flood Preparedness and Safety (Hyderabad, Telangana)",
+    "text": "Flashlight and extra batteries: Lighting during monsoon power cuts. (Applies to: all, olderAdult)",
+    "embedText": "flood supplies (IN-TS-HYD): Flashlight and extra batteries: Lighting during monsoon power cuts. (Applies to: all, olderAdult)",
+    "sourceIds": [
+      "SRC-NDMA-FLOOD"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": [
+      "all",
+      "olderAdult"
+    ]
+  },
+  {
+    "chunkId": "chk:fire-hyd-before-1",
+    "itemKind": "fact",
+    "itemId": "fire-hyd-before-1",
+    "hazard": "fire",
+    "locationId": "IN-TS-HYD",
+    "stage": "before",
+    "contentLang": "en",
+    "title": "Building Fire Safety and Evacuation (Hyderabad, Telangana)",
+    "text": "Know at least two escape routes and keep corridors, balconies, and fire exit staircases completely clear of storage or obstruction.",
+    "embedText": "fire before (IN-TS-HYD): Know at least two escape routes and keep corridors, balconies, and fire exit staircases completely clear of storage or obstruction.",
+    "sourceIds": [
+      "SRC-NDMA-FIRE",
+      "SRC-TS-FIRE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:fire-hyd-before-2",
+    "itemKind": "fact",
+    "itemId": "fire-hyd-before-2",
+    "hazard": "fire",
+    "locationId": "IN-TS-HYD",
+    "stage": "before",
+    "contentLang": "en",
+    "title": "Building Fire Safety and Evacuation (Hyderabad, Telangana)",
+    "text": "Do not lock, bolt, or wedge open fire-rated stairwell doors.",
+    "embedText": "fire before (IN-TS-HYD): Do not lock, bolt, or wedge open fire-rated stairwell doors.",
+    "sourceIds": [
+      "SRC-NDMA-FIRE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:fire-hyd-during-1",
+    "itemKind": "fact",
+    "itemId": "fire-hyd-during-1",
+    "hazard": "fire",
+    "locationId": "IN-TS-HYD",
+    "stage": "during",
+    "contentLang": "en",
+    "title": "Building Fire Safety and Evacuation (Hyderabad, Telangana)",
+    "text": "Evacuate immediately via fire exit staircases — never use lifts or elevators — and feel closed doors with the back of your hand before opening.",
+    "embedText": "fire during (IN-TS-HYD): Evacuate immediately via fire exit staircases — never use lifts or elevators — and feel closed doors with the back of your hand before opening.",
+    "sourceIds": [
+      "SRC-NDMA-FIRE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:fire-hyd-during-2",
+    "itemKind": "fact",
+    "itemId": "fire-hyd-during-2",
+    "hazard": "fire",
+    "locationId": "IN-TS-HYD",
+    "stage": "during",
+    "contentLang": "en",
+    "title": "Building Fire Safety and Evacuation (Hyderabad, Telangana)",
+    "text": "Crawl low under smoke and close doors behind you to slow smoke spread.",
+    "embedText": "fire during (IN-TS-HYD): Crawl low under smoke and close doors behind you to slow smoke spread.",
+    "sourceIds": [
+      "SRC-NDMA-FIRE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:fire-hyd-during-3",
+    "itemKind": "fact",
+    "itemId": "fire-hyd-during-3",
+    "hazard": "fire",
+    "locationId": "IN-TS-HYD",
+    "stage": "during",
+    "contentLang": "en",
+    "title": "Building Fire Safety and Evacuation (Hyderabad, Telangana)",
+    "text": "If clothing catches fire, do not run: Stop, Drop, cover your face, and Roll to smother the flames.",
+    "embedText": "fire during (IN-TS-HYD): If clothing catches fire, do not run: Stop, Drop, cover your face, and Roll to smother the flames.",
+    "sourceIds": [
+      "SRC-NDMA-FIRE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:fire-hyd-after-1",
+    "itemKind": "fact",
+    "itemId": "fire-hyd-after-1",
+    "hazard": "fire",
+    "locationId": "IN-TS-HYD",
+    "stage": "after",
+    "contentLang": "en",
+    "title": "Building Fire Safety and Evacuation (Hyderabad, Telangana)",
+    "text": "Do not re-enter the building until cleared by Telangana State Disaster Response and Fire Services; report active fires via 101 or 112.",
+    "embedText": "fire after (IN-TS-HYD): Do not re-enter the building until cleared by Telangana State Disaster Response and Fire Services; report active fires via 101 or 112.",
+    "sourceIds": [
+      "SRC-NDMA-FIRE",
+      "SRC-TS-FIRE",
+      "SRC-MHA-ERSS"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": true,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:fire-hyd-evac-1",
+    "itemKind": "fact",
+    "itemId": "fire-hyd-evac-1",
+    "hazard": "fire",
+    "locationId": "IN-TS-HYD",
+    "stage": "evacuation",
+    "contentLang": "en",
+    "title": "Building Fire Safety and Evacuation (Hyderabad, Telangana)",
+    "text": "Exit steadily using enclosed stairwells without stopping for belongings.",
+    "embedText": "fire evacuation (IN-TS-HYD): Exit steadily using enclosed stairwells without stopping for belongings.",
+    "sourceIds": [
+      "SRC-NDMA-FIRE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:fire-hyd-fa-1",
+    "itemKind": "fact",
+    "itemId": "fire-hyd-fa-1",
+    "hazard": "fire",
+    "locationId": "IN-TS-HYD",
+    "stage": "firstAid",
+    "contentLang": "en",
+    "title": "Building Fire Safety and Evacuation (Hyderabad, Telangana)",
+    "text": "Cool burns with clean running water and call 108 or 112 immediately for serious burns or smoke inhalation.",
+    "embedText": "fire firstAid (IN-TS-HYD): Cool burns with clean running water and call 108 or 112 immediately for serious burns or smoke inhalation.",
+    "sourceIds": [
+      "SRC-IRCS-FA",
+      "SRC-MHA-ERSS"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:IN-TS-HYD:fire:sup-hyd-fire-torch",
+    "itemKind": "supply",
+    "itemId": "sup-hyd-fire-torch",
+    "hazard": "fire",
+    "locationId": "IN-TS-HYD",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Building Fire Safety and Evacuation (Hyderabad, Telangana)",
+    "text": "Flashlight and extra batteries: Locate stairwells if lighting fails.",
+    "embedText": "fire supplies (IN-TS-HYD): Flashlight and extra batteries: Locate stairwells if lighting fails.",
+    "sourceIds": [
+      "SRC-NDMA-FIRE"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": [
+      "all"
+    ]
+  },
+  {
+    "chunkId": "chk:IN-TS-HYD:fire:sup-hyd-fire-fa",
+    "itemKind": "supply",
+    "itemId": "sup-hyd-fire-fa",
+    "hazard": "fire",
+    "locationId": "IN-TS-HYD",
+    "stage": "supplies",
+    "contentLang": "en",
+    "title": "Building Fire Safety and Evacuation (Hyderabad, Telangana)",
+    "text": "Basic first-aid kit: Clean dressings while awaiting medical care. (Applies to: all, child)",
+    "embedText": "fire supplies (IN-TS-HYD): Basic first-aid kit: Clean dressings while awaiting medical care. (Applies to: all, child)",
+    "sourceIds": [
+      "SRC-IRCS-FA"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": [
+      "all",
+      "child"
+    ]
+  },
+  {
+    "chunkId": "chk:dir:IN-GENERAL:dir-in-112",
+    "itemKind": "contact",
+    "itemId": "dir-in-112",
+    "hazard": "general",
+    "locationId": "IN-GENERAL",
+    "stage": "general",
+    "contentLang": "en",
+    "title": "India — National Emergency Directory",
+    "text": "National Emergency Number (ERSS — Police, Fire, Ambulance) | Helpline: 112 | Official portal: https://112.gov.in",
+    "embedText": "official emergency helpline India — National Emergency Directory (IN-GENERAL): National Emergency Number (ERSS — Police, Fire, Ambulance) | Helpline: 112 | Official portal: https://112.gov.in",
+    "sourceIds": [
+      "SRC-MHA-ERSS"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:dir:IN-GENERAL:dir-in-101",
+    "itemKind": "contact",
+    "itemId": "dir-in-101",
+    "hazard": "general",
+    "locationId": "IN-GENERAL",
+    "stage": "general",
+    "contentLang": "en",
+    "title": "India — National Emergency Directory",
+    "text": "Fire Services | Helpline: 101 | Official portal: https://112.gov.in",
+    "embedText": "official emergency helpline India — National Emergency Directory (IN-GENERAL): Fire Services | Helpline: 101 | Official portal: https://112.gov.in",
+    "sourceIds": [
+      "SRC-MHA-ERSS"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:dir:IN-GENERAL:dir-in-108",
+    "itemKind": "contact",
+    "itemId": "dir-in-108",
+    "hazard": "general",
+    "locationId": "IN-GENERAL",
+    "stage": "general",
+    "contentLang": "en",
+    "title": "India — National Emergency Directory",
+    "text": "Emergency Ambulance (EMRI) | Helpline: 108 | Official portal: https://112.gov.in",
+    "embedText": "official emergency helpline India — National Emergency Directory (IN-GENERAL): Emergency Ambulance (EMRI) | Helpline: 108 | Official portal: https://112.gov.in",
+    "sourceIds": [
+      "SRC-MHA-ERSS"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:dir:IN-GENERAL:dir-in-100",
+    "itemKind": "contact",
+    "itemId": "dir-in-100",
+    "hazard": "general",
+    "locationId": "IN-GENERAL",
+    "stage": "general",
+    "contentLang": "en",
+    "title": "India — National Emergency Directory",
+    "text": "Police | Helpline: 100 | Official portal: https://112.gov.in",
+    "embedText": "official emergency helpline India — National Emergency Directory (IN-GENERAL): Police | Helpline: 100 | Official portal: https://112.gov.in",
+    "sourceIds": [
+      "SRC-MHA-ERSS"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:dir:IN-GENERAL:dir-in-1070",
+    "itemKind": "contact",
+    "itemId": "dir-in-1070",
+    "hazard": "general",
+    "locationId": "IN-GENERAL",
+    "stage": "general",
+    "contentLang": "en",
+    "title": "India — National Emergency Directory",
+    "text": "State Disaster Emergency Control Room | Helpline: 1070 | Official portal: https://112.gov.in",
+    "embedText": "official emergency helpline India — National Emergency Directory (IN-GENERAL): State Disaster Emergency Control Room | Helpline: 1070 | Official portal: https://112.gov.in",
+    "sourceIds": [
+      "SRC-MHA-ERSS"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:dir:IN-GENERAL:dir-in-1077",
+    "itemKind": "contact",
+    "itemId": "dir-in-1077",
+    "hazard": "general",
+    "locationId": "IN-GENERAL",
+    "stage": "general",
+    "contentLang": "en",
+    "title": "India — National Emergency Directory",
+    "text": "District Disaster Management Control Room | Helpline: 1077 | Official portal: https://112.gov.in",
+    "embedText": "official emergency helpline India — National Emergency Directory (IN-GENERAL): District Disaster Management Control Room | Helpline: 1077 | Official portal: https://112.gov.in",
+    "sourceIds": [
+      "SRC-MHA-ERSS"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:dir:IN-GENERAL:dir-in-1078",
+    "itemKind": "contact",
+    "itemId": "dir-in-1078",
+    "hazard": "general",
+    "locationId": "IN-GENERAL",
+    "stage": "general",
+    "contentLang": "en",
+    "title": "India — National Emergency Directory",
+    "text": "NDRF Helpline | Helpline: 1078 | Official portal: https://112.gov.in",
+    "embedText": "official emergency helpline India — National Emergency Directory (IN-GENERAL): NDRF Helpline | Helpline: 1078 | Official portal: https://112.gov.in",
+    "sourceIds": [
+      "SRC-MHA-ERSS"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:dir:IN-AP-VSKP:dir-vskp-112",
+    "itemKind": "contact",
+    "itemId": "dir-vskp-112",
+    "hazard": "general",
+    "locationId": "IN-AP-VSKP",
+    "stage": "general",
+    "contentLang": "en",
+    "title": "Visakhapatnam, Andhra Pradesh",
+    "text": "National Emergency Number (ERSS) | Helpline: 112 | Official portal: https://112.gov.in",
+    "embedText": "official emergency helpline Visakhapatnam, Andhra Pradesh (IN-AP-VSKP): National Emergency Number (ERSS) | Helpline: 112 | Official portal: https://112.gov.in",
+    "sourceIds": [
+      "SRC-MHA-ERSS"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:dir:IN-AP-VSKP:dir-vskp-1077",
+    "itemKind": "contact",
+    "itemId": "dir-vskp-1077",
+    "hazard": "general",
+    "locationId": "IN-AP-VSKP",
+    "stage": "general",
+    "contentLang": "en",
+    "title": "Visakhapatnam, Andhra Pradesh",
+    "text": "District Disaster Management Control Room | Helpline: 1077 | Official portal: https://visakhapatnam.ap.gov.in",
+    "embedText": "official emergency helpline Visakhapatnam, Andhra Pradesh (IN-AP-VSKP): District Disaster Management Control Room | Helpline: 1077 | Official portal: https://visakhapatnam.ap.gov.in",
+    "sourceIds": [
+      "SRC-MHA-ERSS",
+      "SRC-VSKP-DIST"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:dir:IN-AP-VSKP:dir-vskp-apsdma",
+    "itemKind": "contact",
+    "itemId": "dir-vskp-apsdma",
+    "hazard": "general",
+    "locationId": "IN-AP-VSKP",
+    "stage": "general",
+    "contentLang": "en",
+    "title": "Visakhapatnam, Andhra Pradesh",
+    "text": "Andhra Pradesh State Disaster Management Authority (APSDMA) | Helpline: 1070 | Official portal: https://apsdma.ap.gov.in",
+    "embedText": "official emergency helpline Visakhapatnam, Andhra Pradesh (IN-AP-VSKP): Andhra Pradesh State Disaster Management Authority (APSDMA) | Helpline: 1070 | Official portal: https://apsdma.ap.gov.in",
+    "sourceIds": [
+      "SRC-APSDMA-LOCAL",
+      "SRC-MHA-ERSS"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:dir:IN-AP-VSKP:dir-vskp-1902",
+    "itemKind": "contact",
+    "itemId": "dir-vskp-1902",
+    "hazard": "general",
+    "locationId": "IN-AP-VSKP",
+    "stage": "general",
+    "contentLang": "en",
+    "title": "Visakhapatnam, Andhra Pradesh",
+    "text": "AP Citizen Call Center (Spandana) | Helpline: 1902 | Official portal: https://visakhapatnam.ap.gov.in",
+    "embedText": "official emergency helpline Visakhapatnam, Andhra Pradesh (IN-AP-VSKP): AP Citizen Call Center (Spandana) | Helpline: 1902 | Official portal: https://visakhapatnam.ap.gov.in",
+    "sourceIds": [
+      "SRC-VSKP-DIST"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:dir:IN-AP-VSKP:dir-vskp-gvmc",
+    "itemKind": "contact",
+    "itemId": "dir-vskp-gvmc",
+    "hazard": "general",
+    "locationId": "IN-AP-VSKP",
+    "stage": "general",
+    "contentLang": "en",
+    "title": "Visakhapatnam, Andhra Pradesh",
+    "text": "GVMC Toll-Free Call Center | Helpline: 1800-4250-0009 | Official portal: https://www.gvmc.gov.in",
+    "embedText": "official emergency helpline Visakhapatnam, Andhra Pradesh (IN-AP-VSKP): GVMC Toll-Free Call Center | Helpline: 1800-4250-0009 | Official portal: https://www.gvmc.gov.in",
+    "sourceIds": [
+      "SRC-GVMC-LOCAL"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:dir:IN-AP-VSKP:dir-vskp-apepdcl",
+    "itemKind": "contact",
+    "itemId": "dir-vskp-apepdcl",
+    "hazard": "general",
+    "locationId": "IN-AP-VSKP",
+    "stage": "general",
+    "contentLang": "en",
+    "title": "Visakhapatnam, Andhra Pradesh",
+    "text": "APEPDCL Electricity Call Center | Helpline: 155333 | Official portal: https://www.gvmc.gov.in",
+    "embedText": "official emergency helpline Visakhapatnam, Andhra Pradesh (IN-AP-VSKP): APEPDCL Electricity Call Center | Helpline: 155333 | Official portal: https://www.gvmc.gov.in",
+    "sourceIds": [
+      "SRC-GVMC-LOCAL"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:dir:IN-TS-HYD:dir-hyd-112",
+    "itemKind": "contact",
+    "itemId": "dir-hyd-112",
+    "hazard": "general",
+    "locationId": "IN-TS-HYD",
+    "stage": "general",
+    "contentLang": "en",
+    "title": "Hyderabad, Telangana",
+    "text": "National Emergency Number (ERSS) | Helpline: 112 | Official portal: https://112.gov.in",
+    "embedText": "official emergency helpline Hyderabad, Telangana (IN-TS-HYD): National Emergency Number (ERSS) | Helpline: 112 | Official portal: https://112.gov.in",
+    "sourceIds": [
+      "SRC-MHA-ERSS"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:dir:IN-TS-HYD:dir-hyd-101",
+    "itemKind": "contact",
+    "itemId": "dir-hyd-101",
+    "hazard": "general",
+    "locationId": "IN-TS-HYD",
+    "stage": "general",
+    "contentLang": "en",
+    "title": "Hyderabad, Telangana",
+    "text": "Telangana State Disaster Response and Fire Services | Helpline: 101 | Official portal: https://fire.telangana.gov.in",
+    "embedText": "official emergency helpline Hyderabad, Telangana (IN-TS-HYD): Telangana State Disaster Response and Fire Services | Helpline: 101 | Official portal: https://fire.telangana.gov.in",
+    "sourceIds": [
+      "SRC-TS-FIRE",
+      "SRC-MHA-ERSS"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:dir:IN-TS-HYD:dir-hyd-108",
+    "itemKind": "contact",
+    "itemId": "dir-hyd-108",
+    "hazard": "general",
+    "locationId": "IN-TS-HYD",
+    "stage": "general",
+    "contentLang": "en",
+    "title": "Hyderabad, Telangana",
+    "text": "Emergency Ambulance (EMRI) | Helpline: 108 | Official portal: https://112.gov.in",
+    "embedText": "official emergency helpline Hyderabad, Telangana (IN-TS-HYD): Emergency Ambulance (EMRI) | Helpline: 108 | Official portal: https://112.gov.in",
+    "sourceIds": [
+      "SRC-MHA-ERSS"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:dir:IN-TS-HYD:dir-hyd-1070",
+    "itemKind": "contact",
+    "itemId": "dir-hyd-1070",
+    "hazard": "general",
+    "locationId": "IN-TS-HYD",
+    "stage": "general",
+    "contentLang": "en",
+    "title": "Hyderabad, Telangana",
+    "text": "State Disaster Emergency Control Room | Helpline: 1070 | Official portal: https://112.gov.in",
+    "embedText": "official emergency helpline Hyderabad, Telangana (IN-TS-HYD): State Disaster Emergency Control Room | Helpline: 1070 | Official portal: https://112.gov.in",
+    "sourceIds": [
+      "SRC-MHA-ERSS"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:dir:IN-TS-HYD:dir-hyd-1077",
+    "itemKind": "contact",
+    "itemId": "dir-hyd-1077",
+    "hazard": "general",
+    "locationId": "IN-TS-HYD",
+    "stage": "general",
+    "contentLang": "en",
+    "title": "Hyderabad, Telangana",
+    "text": "District Disaster Management Control Room | Helpline: 1077 | Official portal: https://112.gov.in",
+    "embedText": "official emergency helpline Hyderabad, Telangana (IN-TS-HYD): District Disaster Management Control Room | Helpline: 1077 | Official portal: https://112.gov.in",
+    "sourceIds": [
+      "SRC-MHA-ERSS"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  },
+  {
+    "chunkId": "chk:dir:IN-TS-HYD:dir-hyd-ghmc",
+    "itemKind": "contact",
+    "itemId": "dir-hyd-ghmc",
+    "hazard": "general",
+    "locationId": "IN-TS-HYD",
+    "stage": "general",
+    "contentLang": "en",
+    "title": "Hyderabad, Telangana",
+    "text": "Greater Hyderabad Municipal Corporation (GHMC) Official Portal | Official portal: https://www.ghmc.gov.in",
+    "embedText": "official emergency helpline Hyderabad, Telangana (IN-TS-HYD): Greater Hyderabad Municipal Corporation (GHMC) Official Portal | Official portal: https://www.ghmc.gov.in",
+    "sourceIds": [
+      "SRC-GHMC-LOCAL"
+    ],
+    "catalogRevision": "2026.12.24-v1",
+    "preprocessingVersion": "1.0.0",
+    "hasNegation": false,
+    "appliesTo": []
+  }
+]
