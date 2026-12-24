@@ -1,0 +1,36 @@
+# =============================================================================
+# Prometheus Configuration for Saathi
+# Scrapes FastAPI /metrics securely without exposing private user data.
+# =============================================================================
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  scrape_timeout: 10s
+  external_labels:
+    service: saathi
+    environment: local
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets:
+          - localhost:9090
+
+  - job_name: saathi-backend
+    metrics_path: /metrics
+    scheme: http
+    # Provide the same token configured in METRICS_TOKEN via a mounted file
+    # (never commit real tokens to Git). See monitoring/README.md.
+    authorization:
+      type: Bearer
+      credentials_file: /etc/prometheus/metrics_token
+    static_configs:
+      - targets:
+          - host.docker.internal:8000
+        labels:
+          app: saathi-api
+    metric_relabel_configs:
+      # Defense in depth: drop any unexpected high-cardinality/PII-style labels
+      - action: labeldrop
+        regex: "(email|user_id|owner_id|phone|token|password|prompt|message)"

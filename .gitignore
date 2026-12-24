@@ -1,0 +1,102 @@
+# =============================================================================
+# Saathi — Git Ignore Rules
+# =============================================================================
+
+# --- Environment & Secrets ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets/
+credentials*.json
+service-account*.json
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+env/
+pip-wheel-metadata/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# --- Node / Frontend ---
+node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tsbuildinfo
+
+# --- Local Database Data ---
+data/db/
+database/data/
+mongodb_data/
+*.wt
+mongod.lock
+WiredTiger*
+
+# --- User Uploads & Private Media (NEVER commit) ---
+uploads/
+user_uploads/
+tmp_uploads/
+voice_recordings/
+private_docs/
+qr_cards/
+
+# --- AI Models, Weights & Generated Indexes ---
+models/
+weights/
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.onnx
+*.gguf
+*.ckpt
+*.faiss
+*.index
+faiss_index/
+ai-features/data/faiss_index/
+.cache/
+huggingface/
+
+# --- Monitoring Local Volumes ---
+monitoring/data/
+monitoring/metrics_token
+prometheus_data/
+grafana_data/
+
+# --- Logs & Temp ---
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+
+# --- IDE / OS ---
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini

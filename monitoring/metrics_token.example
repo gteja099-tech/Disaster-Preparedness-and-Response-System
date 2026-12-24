@@ -1,0 +1,3 @@
+# Place your local Bearer token in a separate untracked file (e.g., metrics_token)
+# and pass METRICS_TOKEN_FILE=./metrics_token when running Docker Compose.
+# Leave blank only for unauthenticated local development testing.

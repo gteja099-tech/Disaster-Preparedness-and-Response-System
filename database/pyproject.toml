@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "saathi-db"
+version = "0.1.0"
+description = "MongoDB database layer and repository package for Saathi — AI-Powered Disaster Preparedness and Response Assistant."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Saathi Database Team" }]
+dependencies = [
+    "pymongo[srv]>=4.6,<5.0",
+    "pydantic>=2.0,<3.0",
+    "python-dotenv>=1.0,<2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0,<10.0",
+]
+
+[project.scripts]
+saathi-init-db = "saathi_db.init_db:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["saathi_db*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "mongodb: requires a reachable MongoDB server via MONGODB_URI or TEST_MONGODB_URI",
+]
