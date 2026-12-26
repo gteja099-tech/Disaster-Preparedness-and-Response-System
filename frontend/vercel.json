@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/v1/:path*",
-      "destination": "https://YOUR-RENDER-SERVICE.onrender.com/:path*"
+      "destination": "https://saathi-api-xyin.onrender.com/:path*"
     },
     {
       "source": "/((?!api/v1/).*)",
