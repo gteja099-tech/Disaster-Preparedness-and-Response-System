@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import {
-  AlertTriangle,
   ArrowRight,
   Check,
   Copy,
+  ExternalLink,
   Mic,
   MicOff,
   Phone,
@@ -16,6 +16,7 @@ import {
 import { api, describeApiError } from '../api/client';
 import { PageTransition } from '../components/MotionPrimitives';
 import { PageHeader } from '../components/PageHeader';
+import { NoticeBanner, StatusPill } from '../components/ui/SaathiUI';
 import { HAZARD_LABELS, LANG_LOCALE, LOCATION_LABELS } from '../i18n/messages';
 import { useApp } from '../services/appContext';
 import type { ChatResponseMode, Hazard, Lang, LocationId, Source } from '../types/api';
@@ -44,10 +45,10 @@ function getSpeechRec(): SpeechRecCtor | null {
 }
 
 const SUGGESTIONS = [
-  'How can my family prepare for floods?',
-  'What should go in a cyclone emergency go-bag?',
-  'What should we do immediately during an earthquake?',
-  'How do I verify a forwarded evacuation message?',
+  'Help me prepare for a cyclone.',
+  'What should I pack for my family?',
+  'Help me understand a disaster warning.',
+  'How can I create a family communication plan?',
 ];
 
 interface Message {
@@ -60,19 +61,50 @@ interface Message {
   contentLang?: Lang;
 }
 
-const MODE_BADGES: Record<ChatResponseMode, { label: string; style: string }> = {
-  generated: { label: 'Generated from reviewed sources', style: 'bg-[#0E4F4A] text-[#F1EEE8]' },
-  extractive: { label: 'Extractive source match', style: 'bg-[#E7E3DA] text-[#0C302A]' },
-  insufficient: { label: 'Insufficient evidence', style: 'bg-[#FCF4E3] text-[#824E00] border border-[#D69B2B]/50' },
-  urgent: { label: 'Urgent — contact authorities', style: 'bg-[#FDF2F2] text-[#9B1C1C] border border-[#C84040]/50' },
+const MODE_DISPLAY: Record<
+  ChatResponseMode,
+  { label: string; tone: 'success' | 'neutral' | 'warning' | 'danger' }
+> = {
+  generated: { label: 'Written from reviewed sources', tone: 'success' },
+  extractive: { label: 'Direct from safety guide', tone: 'neutral' },
+  insufficient: { label: 'Not enough verified info', tone: 'warning' },
+  urgent: { label: 'Emergency — call 112', tone: 'danger' },
 };
+
+function FormattedAnswer({ text }: { text: string }) {
+  const lines = text
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean);
+
+  const bulletLines = lines.filter((l) => /^[-*•]\s+/.test(l));
+  if (bulletLines.length >= 2 && bulletLines.length === lines.length) {
+    return (
+      <ul className="space-y-2 list-disc pl-5 text-[16px] leading-[1.6] text-[#0C302A]">
+        {bulletLines.map((l, i) => (
+          <li key={i}>{l.replace(/^[-*•]\s+/, '')}</li>
+        ))}
+      </ul>
+    );
+  }
+
+  return (
+    <div className="space-y-2.5 text-[16px] leading-[1.65] text-[#0C302A] prose-measure">
+      {lines.map((line, i) => (
+        <p key={i} className="m-0">
+          {line.replace(/^[-*•]\s+/, '• ')}
+        </p>
+      ))}
+    </div>
+  );
+}
 
 export function AssistantPage() {
   const { lang, setLang, locationId, setLocationId } = useApp();
   const [searchParams] = useSearchParams();
   const recRef = useRef<SpeechRecInstance | null>(null);
 
-  const [hazard, setHazard] = useState<Hazard>('flood');
+  const [hazard, setHazard] = useState<Hazard>('cyclone');
   const [question, setQuestion] = useState(searchParams.get('q') ?? '');
   const [allowCloud, setAllowCloud] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
@@ -120,7 +152,7 @@ export function AssistantPage() {
           id: `a-${Date.now()}`,
           role: 'assistant',
           text: res.answer,
-          mode: res.mode ?? 'generated',
+          mode: res.mode ?? 'extractive',
           sources: res.sources ?? [],
           notice: res.notice,
           contentLang: res.contentLang,
@@ -150,8 +182,8 @@ export function AssistantPage() {
       setListening(false);
       setVoiceNote(
         e.error === 'not-allowed'
-          ? 'Microphone permission denied. Type your question below.'
-          : `Voice recognition stopped (${e.error}).`
+          ? 'Microphone access was blocked. You can type your question below.'
+          : 'Voice input stopped. You can type your question instead.'
       );
     };
     rec.onend = () => setListening(false);
@@ -159,7 +191,7 @@ export function AssistantPage() {
     try {
       rec.start();
       setListening(true);
-      setVoiceNote(`Listening in ${LANG_LOCALE[lang]} — review text before sending.`);
+      setVoiceNote(`Listening in ${LANG_LOCALE[lang]} — check the text before sending.`);
     } catch {
       setListening(false);
     }
@@ -189,27 +221,26 @@ export function AssistantPage() {
   return (
     <PageTransition>
       <PageHeader
-        eyebrow="Evidence-grounded conversation"
+        eyebrow="Safety assistant"
         title="Ask Saathi"
-        subtitle="Questions are answered strictly from reviewed preparedness sources. Never rely on an AI response during an immediate life-safety emergency."
+        subtitle="Ask questions about preparing for emergencies. Answers come from reviewed public safety sources."
         actions={
-          <Link
-            to="/alerts#emergency"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#FDF2F2] border border-[#C84040]/50 text-[#9B1C1C] px-4 py-2 text-[0.86rem] font-medium"
+          <a
+            href="tel:112"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF3F2] border border-[#F0B4AE] text-[#B42318] px-4 py-2 min-h-[42px] text-[14.5px] font-semibold"
           >
-            <Phone size={14} /> Immediate help: 112
-          </Link>
+            <Phone size={15} aria-hidden="true" /> In danger? Call 112
+          </a>
         }
       />
 
-      <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-10 py-10 space-y-8">
-        {/* Controls strip */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 pb-7 border-b border-[#C9D0C8]">
-          <div>
-            <label htmlFor="ai-loc" className="eyebrow block mb-1.5">Location</label>
+      <div className="max-w-[960px] mx-auto px-4 sm:px-6 lg:px-10 py-8 space-y-6">
+        {/* Compact selectors */}
+        <div className="bg-white border border-[#DCE2DC] rounded-2xl p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="field">
+            <label htmlFor="ai-loc">Location</label>
             <select
               id="ai-loc"
-              className="input-box"
               value={locationId}
               onChange={(e) => setLocationId(e.target.value as LocationId)}
             >
@@ -218,11 +249,10 @@ export function AssistantPage() {
               ))}
             </select>
           </div>
-          <div>
-            <label htmlFor="ai-hazard" className="eyebrow block mb-1.5">Hazard</label>
+          <div className="field">
+            <label htmlFor="ai-hazard">Topic</label>
             <select
               id="ai-hazard"
-              className="input-box"
               value={hazard}
               onChange={(e) => setHazard(e.target.value as Hazard)}
             >
@@ -231,230 +261,252 @@ export function AssistantPage() {
               ))}
             </select>
           </div>
-          <div>
-            <label htmlFor="ai-lang" className="eyebrow block mb-1.5">Language</label>
+          <div className="field">
+            <label htmlFor="ai-lang">Language</label>
             <select
               id="ai-lang"
-              className="input-box"
               value={lang}
               onChange={(e) => setLang(e.target.value as Lang)}
             >
-              <option value="en">English (en-IN)</option>
-              <option value="hi">हिन्दी (hi-IN)</option>
-              <option value="te">తెలుగు (te-IN)</option>
+              <option value="en">English</option>
+              <option value="hi">हिन्दी</option>
+              <option value="te">తెలుగు</option>
             </select>
           </div>
         </div>
 
-        {/* Consent & Voice opt-in */}
-        <div className="flex flex-col sm:flex-row gap-4 sm:gap-8 text-[0.86rem] text-[#526762]">
-          <label className="flex items-start gap-2.5 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={allowCloud}
-              onChange={(e) => setAllowCloud(e.target.checked)}
-              className="w-4 h-4 mt-0.5 accent-[#0E4F4A]"
-            />
-            <span>
-              Allow cloud AI model if local generation is unavailable (leave unchecked for
-              local-only / extractive answers).
-            </span>
-          </label>
-          {recSupported && (
-            <label className="flex items-start gap-2.5 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={voiceOptIn}
-                onChange={(e) => {
-                  setVoiceOptIn(e.target.checked);
-                  if (!e.target.checked && listening) recRef.current?.stop();
-                }}
-                className="w-4 h-4 mt-0.5 accent-[#0E4F4A]"
-              />
-              <span>Opt in to push-to-talk (browser may send audio externally).</span>
-            </label>
-          )}
-        </div>
-
-        {/* Conversation stream */}
-        <div className="min-h-[260px] space-y-6 py-4" aria-live="polite">
-          {messages.length === 0 ? (
-            <div className="py-8">
-              <p className="eyebrow mb-4">Suggested Questions</p>
-              <div className="flex flex-wrap gap-2.5">
-                {SUGGESTIONS.map((q) => (
-                  <button
-                    key={q}
-                    type="button"
-                    onClick={() => ask(q)}
-                    className="btn-outline text-[0.86rem]"
-                  >
-                    {q}
-                  </button>
-                ))}
-              </div>
-            </div>
-          ) : (
-            messages.map((m) => (
-              <div
-                key={m.id}
-                className={`border-b border-[#C9D0C8] pb-6 ${
-                  m.role === 'user' ? 'text-[#0C302A]' : ''
-                }`}
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                  <span className="eyebrow">
-                    {m.role === 'user' ? 'You asked' : 'Saathi response'}
-                  </span>
-                  <div className="flex items-center gap-2">
-                    {m.mode && (
-                      <span className={`text-[0.72rem] font-medium px-2.5 py-0.5 rounded-full ${MODE_BADGES[m.mode].style}`}>
-                        {MODE_BADGES[m.mode].label}
-                      </span>
-                    )}
-                    {m.role === 'assistant' && (
-                      <>
-                        <button
-                          type="button"
-                          onClick={() => copyText(m.id, m.text)}
-                          className="p-1.5 text-[#526762] hover:text-[#0E4F4A] cursor-pointer"
-                          aria-label="Copy response"
-                        >
-                          {copiedId === m.id ? <Check size={14} /> : <Copy size={14} />}
-                        </button>
-                        {ttsSupported && (
-                          <button
-                            type="button"
-                            onClick={() => speakText(m.text, m.contentLang)}
-                            className="p-1.5 text-[#526762] hover:text-[#0E4F4A] cursor-pointer"
-                            aria-label="Read response aloud"
-                          >
-                            <Volume2 size={14} />
-                          </button>
-                        )}
-                      </>
-                    )}
-                  </div>
+        {/* Conversation area */}
+        <div
+          className="bg-white border border-[#DCE2DC] rounded-3xl p-5 sm:p-7 min-h-[320px] flex flex-col justify-between gap-6 shadow-[0_2px_10px_rgba(12,48,42,0.04)]"
+          aria-live="polite"
+        >
+          <div className="space-y-5">
+            {messages.length === 0 ? (
+              <div className="py-8 text-center max-w-xl mx-auto space-y-5">
+                <h2 className="heading-md text-[#0C302A]">How can I help you prepare?</h2>
+                <p className="text-[15.5px] text-[#526762]">
+                  Pick a question below or type your own. Please avoid sharing private phone
+                  numbers or home addresses.
+                </p>
+                <div className="flex flex-wrap justify-center gap-2.5 pt-1">
+                  {SUGGESTIONS.map((q) => (
+                    <button
+                      key={q}
+                      type="button"
+                      onClick={() => ask(q)}
+                      className="btn-outline text-[14.5px] py-2 px-4"
+                    >
+                      {q}
+                    </button>
+                  ))}
                 </div>
-                <p
+              </div>
+            ) : (
+              messages.map((m) => (
+                <div
+                  key={m.id}
                   className={
                     m.role === 'user'
-                      ? 'font-display font-bold text-[22px] tracking-[-0.015em] text-[#0C302A]'
-                      : 'text-[#0C302A] text-[16px] leading-[1.65] whitespace-pre-wrap prose-measure'
+                      ? 'flex justify-end'
+                      : 'bg-[#F8F8F6] border border-[#E5EAE5] rounded-2xl p-5 space-y-3'
                   }
                 >
-                  {m.text}
-                </p>
-                {m.notice && <p className="text-[0.82rem] text-[#526762] mt-2">{m.notice}</p>}
-                {m.sources && m.sources.length > 0 && (
-                  <details className="mt-4 text-[0.86rem] text-[#526762]">
-                    <summary className="cursor-pointer font-medium text-[#0E4F4A]">
-                      Verified references ({m.sources.length})
-                    </summary>
-                    <ul className="mt-2 space-y-1.5 pl-4">
-                      {m.sources.map((s) => (
-                        <li key={s.id}>
-                          <strong>{s.publisher}</strong> — {s.title} ({s.section}, {s.checkedOn}){' '}
-                          <a href={s.url} target="_blank" rel="noopener noreferrer" className="underline text-[#0E4F4A]">
-                            Original
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </details>
-                )}
+                  {m.role === 'user' ? (
+                    <div className="bg-[#0E4F4A] text-white rounded-2xl rounded-br-md px-5 py-3 max-w-[85%] text-[15.5px] leading-[1.5]">
+                      {m.text}
+                    </div>
+                  ) : (
+                    <>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        {m.mode && (
+                          <StatusPill tone={MODE_DISPLAY[m.mode].tone}>
+                            {MODE_DISPLAY[m.mode].label}
+                          </StatusPill>
+                        )}
+                        <div className="flex items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() => copyText(m.id, m.text)}
+                            className="p-2 rounded-lg text-[#526762] hover:bg-white hover:text-[#0E4F4A] cursor-pointer"
+                            aria-label="Copy answer"
+                          >
+                            {copiedId === m.id ? <Check size={16} /> : <Copy size={16} />}
+                          </button>
+                          {ttsSupported && (
+                            <button
+                              type="button"
+                              onClick={() => speakText(m.text, m.contentLang)}
+                              className="p-2 rounded-lg text-[#526762] hover:bg-white hover:text-[#0E4F4A] cursor-pointer"
+                              aria-label="Read answer aloud"
+                            >
+                              <Volume2 size={16} />
+                            </button>
+                          )}
+                        </div>
+                      </div>
+
+                      <FormattedAnswer text={m.text} />
+
+                      {m.notice && (
+                        <p className="text-[13.5px] text-[#526762] pt-1">{m.notice}</p>
+                      )}
+
+                      {m.sources && m.sources.length > 0 && (
+                        <details className="pt-2 border-t border-[#E5EAE5] text-[14px]">
+                          <summary className="cursor-pointer font-semibold text-[#0E4F4A] py-1">
+                            View sources ({m.sources.length})
+                          </summary>
+                          <ul className="mt-2 space-y-2">
+                            {m.sources.map((s) => (
+                              <li key={s.id} className="flex flex-wrap items-center justify-between gap-2 bg-white border border-[#E5EAE5] rounded-xl px-3.5 py-2.5">
+                                <span className="text-[#0C302A]">
+                                  <strong>{s.publisher}</strong> — {s.title}
+                                </span>
+                                <a
+                                  href={s.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#0E4F4A] hover:underline shrink-0"
+                                >
+                                  Open <ExternalLink size={12} aria-hidden="true" />
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        </details>
+                      )}
+                    </>
+                  )}
+                </div>
+              ))
+            )}
+
+            {busy && (
+              <div className="bg-[#F8F8F6] border border-[#E5EAE5] rounded-2xl p-5 text-[15px] text-[#526762] animate-pulse">
+                Checking reviewed safety guidance…
               </div>
-            ))
-          )}
-          {busy && <p className="text-[#526762] text-[0.94rem]">Consulting reviewed guidance…</p>}
-        </div>
-
-        {speaking && (
-          <button
-            type="button"
-            onClick={() => {
-              window.speechSynthesis.cancel();
-              setSpeaking(false);
-            }}
-            className="btn-outline text-[0.85rem]"
-          >
-            <Square size={13} /> Stop read-aloud
-          </button>
-        )}
-
-        {voiceNote && <p className="text-[0.85rem] text-[#526762]">{voiceNote}</p>}
-
-        {error && (
-          <div className="bg-[#FDF2F2] border border-[#C84040]/40 text-[#9B1C1C] px-5 py-4 rounded-xl text-[0.9rem] flex flex-wrap items-center justify-between gap-3" role="alert">
-            <span className="inline-flex items-center gap-2">
-              <AlertTriangle size={16} />
-              {error}
-            </span>
-            {lastFailedQuestion && (
-              <button
-                type="button"
-                onClick={() => ask(lastFailedQuestion)}
-                className="btn-outline border-[#C84040] text-[#9B1C1C] text-[0.82rem] py-1 px-3"
-              >
-                <RefreshCw size={13} /> Retry
-              </button>
             )}
           </div>
-        )}
 
-        {/* Composer */}
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            ask(question);
-          }}
-          className="pt-6 border-t border-[#0C302A] flex flex-col sm:flex-row gap-4 items-stretch sm:items-end"
-        >
-          <div className="flex-1">
-            <label htmlFor="ai-composer" className="eyebrow block mb-1.5">
-              Your question
-            </label>
-            <input
-              id="ai-composer"
-              type="text"
-              value={question}
-              onChange={(e) => setQuestion(e.target.value)}
-              placeholder="Type or dictate a preparedness question…"
-              className="input-editorial text-[1.08rem]"
-            />
-          </div>
-          <div className="flex items-center gap-2.5 shrink-0">
-            {recSupported && (
-              <button
-                type="button"
-                disabled={!voiceOptIn}
-                onClick={() => (listening ? recRef.current?.stop() : startMic())}
-                className="btn-outline"
-                aria-label={listening ? 'Stop microphone' : 'Start push-to-talk'}
-              >
-                {listening ? <MicOff size={16} /> : <Mic size={16} />}
-                {listening ? 'Stop' : 'Speak'}
-              </button>
-            )}
-            <button type="submit" disabled={busy || !question.trim()} className="btn-teal">
-              Ask <ArrowRight size={15} />
-            </button>
-            {messages.length > 0 && (
+          {speaking && (
+            <div>
               <button
                 type="button"
                 onClick={() => {
-                  setMessages([]);
-                  setError(null);
+                  window.speechSynthesis.cancel();
+                  setSpeaking(false);
                 }}
-                className="btn-outline px-3"
-                aria-label="Clear conversation"
-                title="Clear conversation"
+                className="btn-outline text-[14px] py-1.5 px-4 min-h-[38px]"
               >
-                <Trash2 size={15} />
+                <Square size={14} /> Stop reading aloud
               </button>
-            )}
+            </div>
+          )}
+
+          {error && (
+            <NoticeBanner
+              tone="danger"
+              action={
+                lastFailedQuestion && (
+                  <button
+                    type="button"
+                    onClick={() => ask(lastFailedQuestion)}
+                    className="btn-outline text-[14px] py-1.5 px-4 min-h-[38px]"
+                  >
+                    <RefreshCw size={14} /> Try again
+                  </button>
+                )
+              }
+            >
+              {error}
+            </NoticeBanner>
+          )}
+
+          {/* Composer + clean options */}
+          <div className="space-y-3 pt-4 border-t border-[#ECEFE9]">
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                ask(question);
+              }}
+              className="flex flex-col sm:flex-row gap-2.5"
+            >
+              <label htmlFor="ai-composer" className="sr-only">
+                Ask a preparedness question
+              </label>
+              <input
+                id="ai-composer"
+                type="text"
+                value={question}
+                onChange={(e) => setQuestion(e.target.value)}
+                placeholder="Type a preparedness question…"
+                className="input-box flex-1"
+              />
+              <div className="flex gap-2 shrink-0">
+                {recSupported && (
+                  <button
+                    type="button"
+                    disabled={!voiceOptIn}
+                    onClick={() => (listening ? recRef.current?.stop() : startMic())}
+                    className="btn-outline px-3.5"
+                    aria-label={listening ? 'Stop microphone' : 'Speak your question'}
+                    title={voiceOptIn ? 'Speak your question' : 'Turn on microphone option below first'}
+                  >
+                    {listening ? <MicOff size={18} /> : <Mic size={18} />}
+                  </button>
+                )}
+                <button type="submit" disabled={busy || !question.trim()} className="btn-teal">
+                  Send <ArrowRight size={16} aria-hidden="true" />
+                </button>
+                {messages.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMessages([]);
+                      setError(null);
+                    }}
+                    className="btn-outline px-3"
+                    aria-label="Clear conversation"
+                    title="Clear conversation"
+                  >
+                    <Trash2 size={17} />
+                  </button>
+                )}
+              </div>
+            </form>
+
+            {voiceNote && <p className="text-[13.5px] text-[#526762]">{voiceNote}</p>}
+
+            {/* Plain-language privacy toggles */}
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-6 text-[13.5px] text-[#526762] pt-1">
+              <label className="inline-flex items-start gap-2 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={allowCloud}
+                  onChange={(e) => setAllowCloud(e.target.checked)}
+                  className="w-4 h-4 mt-0.5 accent-[#0E4F4A]"
+                />
+                <span>
+                  Allow enhanced answer phrasing (personal phone numbers and emails are removed first).
+                </span>
+              </label>
+              {recSupported && (
+                <label className="inline-flex items-start gap-2 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={voiceOptIn}
+                    onChange={(e) => {
+                      setVoiceOptIn(e.target.checked);
+                      if (!e.target.checked && listening) recRef.current?.stop();
+                    }}
+                    className="w-4 h-4 mt-0.5 accent-[#0E4F4A]"
+                  />
+                  <span>Enable microphone input</span>
+                </label>
+              )}
+            </div>
           </div>
-        </form>
+        </div>
       </div>
     </PageTransition>
   );

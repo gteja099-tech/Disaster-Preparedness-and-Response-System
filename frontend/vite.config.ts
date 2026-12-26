@@ -11,6 +11,7 @@ export default defineConfig({
       '/api/v1': {
         target: process.env.VITE_API_PROXY_TARGET || 'http://127.0.0.1:8000',
         changeOrigin: true,
+        ws: true,
         // Strip the /api/v1 prefix exactly once: /api/v1/chat -> /chat
         rewrite: (path) => path.replace(/^\/api\/v1/, ''),
       },

@@ -57,7 +57,7 @@ def register_and_login(
         headers=headers,
     )
     assert resp.status_code == 201, resp.text
-    return headers
+    return get_csrf_headers(client)
 
 
 def make_minimal_pdf(text: str = "Saathi Emergency Guide", pages: int = 1) -> bytes:

@@ -377,8 +377,8 @@ export function FamilyPractice({
             {ui.practiceWithFamily} — {HAZARD_LABELS[lang][plan.input.hazard]}
           </h2>
           <p className="muted small" style={{ margin: '0.25rem 0 0' }}>
-            Branching table-top rehearsal over your household plan. Fictional events only.
-            Practice choices never overwrite saved facts or send answers to an AI model.
+            Step-by-step fictional table-top practice using your family plan. Practice
+            choices never overwrite your saved plan or share private answers.
           </p>
         </div>
         <div className="btn-row">
@@ -701,9 +701,9 @@ export function FamilyPractice({
                   {activeSceneKey === 'network' && (
                     <>
                       <span>
-                        <strong>Offline household check-in agreement:</strong> Discuss how
-                        members will share status without SMS/mobile data. We never store
-                        your private method or treat <code>channel=other</code> as proof.
+                        <strong>Offline check-in agreement:</strong> Discuss how family
+                        members will check in if calls or mobile data stop working. We do not
+                        store your private method.
                       </span>
                       <div className="btn-row">
                         <label className="checkbox-row" style={{ padding: '0.35rem 0.6rem' }}>
@@ -747,9 +747,9 @@ export function FamilyPractice({
                   )}
                   {activeSceneKey === 'place' && (
                     <>
-                      <span>
-                        Missing a primary meeting point or a distinct alternate meeting
-                        point. Location labels remain private.
+            <span>
+                        Missing a primary meeting point or a different backup meeting point.
+                        Meeting place names stay private.
                       </span>
                       <button
                         type="button"
@@ -809,20 +809,21 @@ export function FamilyPractice({
       {/* Baseline vs Replay side-by-side comparison */}
       {baseline && !recallActive && (
         <div className="card">
-          <h3 className="card-title" style={{ fontSize: '1.05rem', marginBottom: '0.5rem' }}>
-            3. Baseline and replay comparison
+        <h3 className="card-title" style={{ fontSize: '1.05rem', marginBottom: '0.5rem' }}>
+            3. Compare your first run and retry
           </h3>
           {!canShowComparison ? (
             <p className="muted small">
-              Baseline recorded: <strong>{baseline.result.gaps}</strong> gap(s) out of{' '}
-              {baseline.result.total}. Update a contact/place or confirm offline agreement,
-              then click <strong>Replay drill</strong> with the same disruptions.
+              First run recorded: <strong>{baseline.result.gaps}</strong> gap(s) out of{' '}
+              {baseline.result.total}. Update a contact or meeting point, or confirm an
+              offline check-in, then select <strong>Replay drill</strong> with the same
+              scenarios to see what improved.
             </p>
           ) : (
             <div className="split-grid">
               <div className="card" style={{ marginBottom: 0 }}>
                 <h4 style={{ margin: '0 0 0.4rem' }}>
-                  Baseline ({baseline.result.gaps}/{baseline.result.total} gaps)
+                  First run ({baseline.result.gaps}/{baseline.result.total} gaps)
                 </h4>
                 <ul className="list-clean small">
                   {baseline.result.checks.map((c) => (
@@ -839,7 +840,7 @@ export function FamilyPractice({
               </div>
               <div className="card" style={{ marginBottom: 0 }}>
                 <h4 style={{ margin: '0 0 0.4rem' }}>
-                  Replay ({latest.result.gaps}/{latest.result.total} gaps)
+                  Retry ({latest.result.gaps}/{latest.result.total} gaps)
                 </h4>
                 <ul className="list-clean small">
                   {comparisonRows.map((row) => (
@@ -924,7 +925,7 @@ export function FamilyPractice({
         <div className="card" style={{ marginBottom: 0 }}>
           <h3 className="card-title" style={{ fontSize: '1rem' }}>
             <History size={18} aria-hidden="true" />
-            Optional saved practice history
+            Saved practice history
           </h3>
           <div className="btn-row" style={{ marginTop: '0.5rem' }}>
             {FLAG_DRILL_HISTORY && (
@@ -957,7 +958,7 @@ export function FamilyPractice({
                       disabled={historyBusy}
                       onClick={() => handleLoadCoach(item.id)}
                     >
-                      Ask coach questions
+                      Get coaching questions
                     </button>
                   )}
                 </li>

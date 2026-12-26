@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 HazardType = Literal["flood", "cyclone", "earthquake", "fire", "landslide", "severe_storm"]
 LanguageType = Literal["en", "hi", "te"]
@@ -22,9 +22,24 @@ class HouseholdInput(BaseModel):
 
 class ContactInput(BaseModel):
     name: str = Field(..., min_length=1, max_length=100)
-    relation: str = Field(default="", max_length=60)
-    phone: str = Field(default="", max_length=30)
-    outOfArea: bool = False
+    role: str = Field(default="", max_length=120)
+    relationship: str = Field(default="", max_length=120)
+    relation: str = Field(default="", max_length=120)
+    phone: str = Field(..., min_length=1, max_length=40)
+    isPrimary: bool | None = None
+    outOfArea: bool | None = None
+
+    @model_validator(mode="after")
+    def _normalize_contact(self) -> ContactInput:
+        merged_role = (self.role or self.relationship or self.relation or "").strip()
+        self.role = merged_role
+        self.relationship = merged_role
+        self.relation = merged_role
+        if self.isPrimary is None:
+            self.isPrimary = False if self.outOfArea else True
+        if self.outOfArea is None:
+            self.outOfArea = not self.isPrimary
+        return self
 
 
 class PlanCreateRequest(BaseModel):
@@ -33,11 +48,11 @@ class PlanCreateRequest(BaseModel):
     locationId: LocationType = "IN-GENERAL"
     lang: LanguageType = "en"
     household: HouseholdInput = Field(default_factory=HouseholdInput)
-    contacts: list[ContactInput] = Field(default_factory=list, max_length=20)
-    meetingPoint: str = Field(default="", max_length=200)
-    backupMeetingPoint: str = Field(default="", max_length=200)
-    checkIn: str = Field(default="", max_length=120)
-    channel: str = Field(default="sms", max_length=40)
+    contacts: list[ContactInput] = Field(default_factory=list, max_length=25)
+    meetingPoint: str = Field(default="", max_length=500)
+    backupMeetingPoint: str = Field(default="", max_length=500)
+    checkIn: str = Field(default="", max_length=200)
+    channel: str = Field(default="sms", max_length=64)
 
 
 class PlanUpdateRequest(BaseModel):
@@ -53,6 +68,7 @@ class ChecklistPatchRequest(BaseModel):
 
 class PlanResponse(BaseModel):
     id: str
+    title: str = ""
     version: int
     createdAt: str
     updatedAt: str
@@ -60,6 +76,7 @@ class PlanResponse(BaseModel):
     guide: dict[str, Any]
     summary: str
     summaryMode: str
+    reminders: list[str] = Field(default_factory=list)
     checklist: list[dict[str, Any]]
     communication: dict[str, Any]
     messages: list[dict[str, Any]]

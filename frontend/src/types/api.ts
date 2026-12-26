@@ -12,9 +12,12 @@ export type LocationId = 'IN-AP-VSKP' | 'IN-TS-HYD' | 'IN-GENERAL';
 
 export interface LocationInfo {
   id: LocationId;
+  locationId?: LocationId;
   name: string;
   state: string;
   description?: string;
+  officialAlertsUrl?: string;
+  supportedHazards?: Hazard[];
 }
 
 export interface HouseholdDetails {
@@ -131,6 +134,7 @@ export interface AuthUser {
   id: string;
   name: string;
   email: string;
+  role?: 'USER' | 'ADMIN';
 }
 
 export interface CsrfTokenResponse {
@@ -214,7 +218,8 @@ export interface KitScanCandidate {
 }
 
 export interface KitScanResponse {
-  mode: 'vision';
+  status?: string;
+  mode: 'vision' | 'VISION_UNAVAILABLE';
   candidates: KitScanCandidate[];
   notice: string;
 }

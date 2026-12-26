@@ -183,6 +183,114 @@ export interface UiStrings {
   labelWarning: string;
 }
 
+export const NAV_COPY: Record<
+  Lang,
+  {
+    home: string;
+    prepare: string;
+    learn: string;
+    aiAssistant: string;
+    emergencyHelp: string;
+    signIn: string;
+    askSaathi: string;
+    myPlan: string;
+    heroBadge: string;
+    heroLine1: string;
+    heroLine2: string;
+    heroSubtitle: string;
+    heroPrimaryCta: string;
+    heroSecondaryCta: string;
+    welcomeBack: string;
+    dashboardSubtitle: string;
+    createFirstPlan: string;
+    continuePreparing: string;
+    getStarted: string;
+    officialAlerts: string;
+    whatNeedsAttention: string;
+    quickAccess: string;
+    settingsTitle: string;
+  }
+> = {
+  en: {
+    home: 'Home',
+    prepare: 'Prepare',
+    learn: 'Learn',
+    aiAssistant: 'AI Assistant',
+    emergencyHelp: 'Emergency help',
+    signIn: 'Sign in',
+    askSaathi: 'Ask Saathi',
+    myPlan: 'My Plan',
+    heroBadge: 'Your family preparedness companion',
+    heroLine1: 'Be prepared.',
+    heroLine2: 'Protect the people you love.',
+    heroSubtitle:
+      'Create a family emergency plan, understand disaster risks and get trusted guidance in one simple place.',
+    heroPrimaryCta: 'Create my family plan',
+    heroSecondaryCta: 'Explore safety guides',
+    welcomeBack: 'Welcome back',
+    dashboardSubtitle: 'Here is what you can do to prepare your family.',
+    createFirstPlan: 'Let’s create your first emergency plan.',
+    continuePreparing: 'Continue preparing your family.',
+    getStarted: 'Get started',
+    officialAlerts: 'Official alerts',
+    whatNeedsAttention: 'What needs attention',
+    quickAccess: 'Quick access',
+    settingsTitle: 'Profile & settings',
+  },
+  hi: {
+    home: 'होम',
+    prepare: 'तैयारी',
+    learn: 'सीखें',
+    aiAssistant: 'AI सहायक',
+    emergencyHelp: 'आपात सहायता',
+    signIn: 'साइन इन',
+    askSaathi: 'साथी से पूछें',
+    myPlan: 'मेरी योजना',
+    heroBadge: 'आपके परिवार का सुरक्षा साथी',
+    heroLine1: 'तैयार रहें।',
+    heroLine2: 'अपने अपनों की सुरक्षा करें।',
+    heroSubtitle:
+      'एक सरल स्थान पर परिवार की आपात योजना बनाएँ, आपदा सुरक्षा कदम समझें और भरोसेमंद जानकारी पाएँ।',
+    heroPrimaryCta: 'मेरी पारिवारिक योजना बनाएँ',
+    heroSecondaryCta: 'सुरक्षा गाइड देखें',
+    welcomeBack: 'वापसी पर स्वागत है',
+    dashboardSubtitle: 'अपने परिवार की तैयारी के लिए आप यह कर सकते हैं।',
+    createFirstPlan: 'आइए आपकी पहली आपात योजना बनाएँ।',
+    continuePreparing: 'अपने परिवार की तैयारी जारी रखें।',
+    getStarted: 'शुरू करें',
+    officialAlerts: 'आधिकारिक अलर्ट',
+    whatNeedsAttention: 'किस पर ध्यान दें',
+    quickAccess: 'त्वरित पहुँच',
+    settingsTitle: 'प्रोफ़ाइल और सेटिंग्स',
+  },
+  te: {
+    home: 'హోమ్',
+    prepare: 'సిద్ధత',
+    learn: 'తెలుసుకోండి',
+    aiAssistant: 'AI సహాయకుడు',
+    emergencyHelp: 'అత్యవసర సహాయం',
+    signIn: 'సైన్ ఇన్',
+    askSaathi: 'సాథిని అడగండి',
+    myPlan: 'నా ప్రణాళిక',
+    heroBadge: 'మీ కుటుంబ భద్రతా సహచరుడు',
+    heroLine1: 'సిద్ధంగా ఉండండి.',
+    heroLine2: 'మీ ప్రియమైన వారిని రక్షించండి.',
+    heroSubtitle:
+      'ఒకే సులభమైన స్థలంలో కుటుంబ అత్యవసర ప్రణాళికను రూపొందించండి, విపత్తు జాగ్రత్తలను తెలుసుకోండి మరియు నమ్మకమైన మార్గదర్శకత్వం పొందండి.',
+    heroPrimaryCta: 'నా కుటుంబ ప్రణాళికను రూపొందించండి',
+    heroSecondaryCta: 'భద్రతా గైడ్‌లను చూడండి',
+    welcomeBack: 'తిరిగి స్వాగతం',
+    dashboardSubtitle: 'మీ కుటుంబాన్ని సిద్ధం చేయడానికి మీరు చేయగలిగేవి ఇక్కడ ఉన్నాయి.',
+    createFirstPlan: 'మీ మొదటి అత్యవసర ప్రణాళికను రూపొందిద్దాం.',
+    continuePreparing: 'మీ కుటుంబ సిద్ధతను కొనసాగించండి.',
+    getStarted: 'ప్రారంభించండి',
+    officialAlerts: 'అధికారిక హెచ్చరికలు',
+    whatNeedsAttention: 'శ్రద్ధ వహించాల్సినవి',
+    quickAccess: 'త్వరిత యాక్సెస్',
+    settingsTitle: 'ప్రొఫైల్ & సెట్టింగ్‌లు',
+  },
+};
+
 export const UI_STRINGS: Record<Lang, UiStrings> = {
   en: {
     appName: 'Saathi',
@@ -211,13 +319,13 @@ export const UI_STRINGS: Record<Lang, UiStrings> = {
     stopSpeech: 'Stop',
     pauseSpeech: 'Pause',
     resumeSpeech: 'Resume',
-    qrTitle: 'Emergency QR card',
-    checkMyKit: 'Check my kit',
-    checkClaim: 'Check a forwarded claim',
-    simplifyPdf: 'Simplify an advisory PDF',
-    inventoryTitle: 'Inventory',
-    budgetTitle: 'Budget planner',
-    expiryTitle: 'Expiry tracker',
+    qrTitle: 'Emergency card',
+    checkMyKit: 'Scan my supplies',
+    checkClaim: 'Check a forwarded message',
+    simplifyPdf: 'Understand a document',
+    inventoryTitle: 'My emergency supplies',
+    budgetTitle: 'Plan my shopping budget',
+    expiryTitle: 'Check expiry dates',
     missingDate: 'Missing expiry date',
     labelWarning:
       'Review original product labels and physical condition directly. This tracker never labels items safe to use.',

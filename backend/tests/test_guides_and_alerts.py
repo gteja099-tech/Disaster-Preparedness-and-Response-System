@@ -41,10 +41,15 @@ def test_locations_guides_and_helplines(client: TestClient) -> None:
     assert len(data["before"][0]["sourceIds"]) > 0
     assert len(data["sources"]) > 0
 
-    # Multilingual fallback or native
+    # Multilingual fallback or native (release catalog has approved en; drafts stay excluded)
     hi_guide = client.get("/guides?hazard=flood&locationId=IN-GENERAL&lang=hi")
     assert hi_guide.status_code == 200
-    assert hi_guide.json()["contentLang"] == "hi"
+    hi_data = hi_guide.json()
+    assert hi_data["requestedLang"] == "hi"
+    assert hi_data["contentLang"] in {"hi", "en"}
+    if hi_data["contentLang"] != "hi":
+        assert hi_data["verifiedTranslation"] is False
+        assert "translation is not yet published" in hi_data["notice"].lower()
 
     # Helplines
     helplines = client.get("/helplines?locationId=IN-AP-VSKP")

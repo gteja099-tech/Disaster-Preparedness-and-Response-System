@@ -202,11 +202,15 @@ export function KitScanner({
       }
 
       setScanResult(res);
-      setStatusMsg(
-        res.candidates.length === 0
-          ? 'Scan complete. No supply items were confidently identified.'
-          : `Scan complete. Review ${res.candidates.length} suggested item(s) below.`
-      );
+      if (res.mode === 'VISION_UNAVAILABLE' || res.status === 'VISION_UNAVAILABLE') {
+        setStatusMsg('Local image recognition is unavailable in this environment. You can still review checklist items manually below.');
+      } else {
+        setStatusMsg(
+          res.candidates.length === 0
+            ? 'Scan complete. No supply items were confidently identified.'
+            : `Scan complete. Review ${res.candidates.length} suggested item(s) below.`
+        );
+      }
     } catch (err) {
       if (err instanceof DOMException && err.name === 'AbortError') {
         setStatusMsg('Scan cancelled.');
@@ -310,11 +314,10 @@ export function KitScanner({
             <Camera size={18} aria-hidden="true" />
             {ui.checkMyKit}
           </h3>
-          <p className="muted small" style={{ margin: '0.2rem 0 0' }}>
-            Optional photo review. Only visible objects can be suggested — the model cannot
-            verify condition, contents, expiry dates, or completeness. Please upload a photo
-            containing only supplies (no faces, IDs, or private records).
-          </p>
+            <p className="muted small" style={{ margin: '0.2rem 0 0' }}>
+              Optional photo check. Only visible items can be suggested — photos cannot
+              confirm condition, expiry dates, or sealed contents. Use a photo of supplies only.
+            </p>
         </div>
         <button
           type="button"
@@ -336,9 +339,8 @@ export function KitScanner({
           onChange={(e) => setConsent(e.target.checked)}
         />
         <span className="small">
-          I confirm this photo contains only emergency supplies and I agree to send it to
-          the kit-scan endpoint for this plan version (v{plan.version}). No checklist items
-          change automatically.
+          I confirm this photo shows only emergency supplies and agree to check it for my
+          plan. Nothing is marked complete automatically.
         </span>
       </label>
 

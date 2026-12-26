@@ -9,6 +9,7 @@ from typing import Any
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 PACKAGE_ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = PACKAGE_ROOT.parent
 DEFAULT_CATALOG_PATH = PACKAGE_ROOT / "content" / "release" / "catalog.v1.json"
 DEFAULT_REGISTRY_PATH = PACKAGE_ROOT / "content" / "sources" / "registry.json"
 DEFAULT_INDEX_DIR = PACKAGE_ROOT / "index_store"
@@ -31,9 +32,15 @@ def _resolve_path(raw: str | Path | None, default: Path) -> Path:
     if raw is None or str(raw).strip() == "":
         return default
     path = Path(raw)
-    if not path.is_absolute():
-        return (PACKAGE_ROOT / path).resolve()
-    return path.resolve()
+    if path.is_absolute():
+        return path.resolve()
+    repo_candidate = (REPO_ROOT / path).resolve()
+    pkg_candidate = (PACKAGE_ROOT / path).resolve()
+    if repo_candidate.exists():
+        return repo_candidate
+    if pkg_candidate.exists():
+        return pkg_candidate
+    return repo_candidate if str(raw).replace("\\", "/").lstrip("./").startswith("ai-features/") else pkg_candidate
 
 
 class Settings(BaseModel):
@@ -59,7 +66,7 @@ class Settings(BaseModel):
     top_k: int = Field(default=5, ge=1, le=20)
     preprocessing_version: str = Field(default="1.0.0")
     auto_build_index: bool = Field(default=True)
-    min_retrieval_score: float = Field(default=0.22, ge=0.0, le=1.0)
+    min_retrieval_score: float = Field(default=0.34, ge=0.0, le=1.0)
     lexical_min_score: float = Field(default=0.12, ge=0.0, le=1.0)
 
     # Groq Cloud API
@@ -105,6 +112,14 @@ class Settings(BaseModel):
     @classmethod
     def from_env(cls, overrides: dict[str, Any] | None = None) -> Settings:
         """Build Settings from environment variables with optional dict overrides."""
+        try:
+            from dotenv import load_dotenv
+
+            root_env = REPO_ROOT / ".env"
+            if root_env.is_file():
+                load_dotenv(dotenv_path=root_env, override=False)
+        except Exception:
+            pass
         env = os.environ
         base: dict[str, Any] = {
             "catalog_path": _resolve_path(env.get("SAATHI_CATALOG_PATH"), DEFAULT_CATALOG_PATH),

@@ -24,6 +24,56 @@ from saathi_api.settings import Settings
 router = APIRouter(tags=["uploads"])
 
 
+def _map_simplify_result(result: dict[str, Any], fallback_page_count: int, lang: str) -> dict[str, Any]:
+    """Normalize saathi_ai.simplify() output into frontend + backend compatible payload."""
+    points: list[dict[str, Any]] = []
+    uncertain_pages: list[int] = []
+
+    if isinstance(result.get("points"), list) and result["points"]:
+        for p in result["points"]:
+            if isinstance(p, dict) and p.get("text"):
+                points.append({"page": int(p.get("page", 1)), "text": str(p["text"])})
+        uncertain_pages = [int(pg) for pg in (result.get("uncertainPages") or [])]
+    else:
+        for page_obj in result.get("pages") or []:
+            if not isinstance(page_obj, dict):
+                continue
+            page_num = int(page_obj.get("page", 1))
+            if page_obj.get("unclear"):
+                uncertain_pages.append(page_num)
+            for warn in page_obj.get("warnings") or []:
+                points.append({"page": page_num, "text": f"Warning: {warn}"})
+            for instr in page_obj.get("instructions") or []:
+                points.append({"page": page_num, "text": str(instr)})
+            if not (page_obj.get("warnings") or page_obj.get("instructions")):
+                excerpt = str(page_obj.get("excerpt") or "").strip()
+                if excerpt:
+                    points.append({"page": page_num, "text": excerpt[:280]})
+
+    raw_mode = str(result.get("mode") or result.get("status") or "extractive")
+    mode = "generated" if raw_mode in {"generated", "simplified"} else "extractive"
+    return {
+        "status": str(result.get("status") or "ok"),
+        "mode": mode,
+        "contentLang": str(result.get("contentLang") or lang),
+        "pageCount": int(result.get("pageCount") or fallback_page_count),
+        "summary": str(result.get("summary") or ""),
+        "points": points,
+        "warnings": list(result.get("warnings") or []),
+        "instructions": list(result.get("instructions") or []),
+        "dates": list(result.get("dates") or []),
+        "quantities": list(result.get("quantities") or []),
+        "locations": list(result.get("locations") or []),
+        "flags": list(result.get("flags") or []),
+        "uncertainPages": uncertain_pages,
+        "indexedToOfficialDb": False,
+        "notice": str(
+            result.get("notice")
+            or "User-uploaded document summary; kept separate from official Saathi guidance."
+        ),
+    }
+
+
 @router.post("/upload", dependencies=[Depends(require_csrf)])
 async def upload_document(
     file: UploadFile = File(...),
@@ -36,7 +86,12 @@ async def upload_document(
 ) -> dict[str, Any]:
     """Upload and simplify a user PDF document without mixing it into official guidance."""
     if not consent:
-        raise ApiError(400, "CONSENT_REQUIRED", "Explicit user consent is required to process uploaded documents.", {"consent": "Must be true"})
+        raise ApiError(
+            400,
+            "CONSENT_REQUIRED",
+            "Explicit user consent is required to process uploaded documents.",
+            {"consent": "Must be true"},
+        )
 
     if lang not in SUPPORTED_LANGUAGES:
         raise ApiError(400, "INVALID_LANGUAGE", f"Unsupported language '{lang}'.", {"lang": "Must be en, hi, or te"})
@@ -57,34 +112,24 @@ async def upload_document(
             try:
                 result = await executor.run(engine.simplify, pdf_bytes, lang)
                 if isinstance(result, dict):
-                    points = [
-                        {"page": int(p.get("page", 1)), "text": str(p.get("text", ""))}
-                        for p in result.get("points", [])
-                        if isinstance(p, dict)
-                    ]
-                    return {
-                        "mode": str(result.get("mode") or "simplified"),
-                        "contentLang": str(result.get("contentLang") or lang),
-                        "pageCount": int(result.get("pageCount") or page_count),
-                        "points": points,
-                        "uncertainPages": list(result.get("uncertainPages") or []),
-                        "notice": str(result.get("notice") or "User-uploaded document summary; kept separate from official Saathi guidance."),
-                    }
+                    return _map_simplify_result(result, page_count, lang)
             except Exception:
                 pass
 
         # Deterministic fallback if AI engine is unavailable
         first_line = extracted_text.splitlines()[0][:240] if extracted_text else ""
         return {
+            "status": "ok",
             "mode": "extractive",
             "contentLang": lang,
             "pageCount": page_count,
+            "summary": first_line,
             "points": [{"page": 1, "text": first_line}] if first_line else [],
             "uncertainPages": [],
+            "indexedToOfficialDb": False,
             "notice": "AI simplifier is unavailable; extracted preview shown. User uploads remain separate from official guidance.",
         }
     finally:
-        # Discard temporary buffers
         del pdf_bytes
         await file.close()
 
@@ -94,6 +139,7 @@ async def scan_emergency_kit(
     plan_id: str,
     file: UploadFile = File(...),
     lang: str = Form(default="en"),
+    version: int | None = Form(default=None),
     user: dict[str, str] = Depends(get_current_user),
     store: Any = Depends(get_store),
     engine: Any | None = Depends(get_engine),
@@ -118,31 +164,84 @@ async def scan_emergency_kit(
             settings.image_max_bytes,
         )
 
-        allowed_items = catalog.get_all_supply_ids()
-        suggestions: list[dict[str, Any]] = []
-        mode = "unavailable"
-        notice = "Suggested items are not automatically marked complete on your checklist."
+        # Build allowed list from plan supplies + catalog supplies
+        allowed_map: dict[str, str] = {}
+        for c in plan.get("checklist") or []:
+            if isinstance(c, dict) and c.get("category") == "supply" and c.get("id"):
+                allowed_map[str(c["id"])] = str(c.get("label") or c["id"])
+        for sid in catalog.get_all_supply_ids():
+            allowed_map.setdefault(sid, sid.replace("_", " ").replace("-", " ").title())
+        allowed_ids = set(allowed_map.keys())
+        allowed_for_ai = [{"id": k, "label": v} for k, v in allowed_map.items()]
+
+        candidates: list[dict[str, Any]] = []
+        mode = "VISION_UNAVAILABLE"
+        status = "VISION_UNAVAILABLE"
+        notice = (
+            "Local image recognition model is not configured in this environment. "
+            "Suggested items are never automatically marked complete on your checklist."
+        )
 
         if engine is not None:
             try:
-                scan_res = await executor.run(engine.scan, clean_bytes, allowed_items, lang)
+                scan_res = await executor.run(engine.scan, clean_bytes, allowed_for_ai, lang)
                 if isinstance(scan_res, dict):
-                    mode = str(scan_res.get("mode") or "vision")
-                    for item in scan_res.get("suggestedItems", scan_res.get("items", [])):
-                        if isinstance(item, dict) and item.get("itemId") in allowed_items:
-                            suggestions.append(item)
-                        elif isinstance(item, str) and item in allowed_items:
-                            suggestions.append({"itemId": item, "confidence": 0.5})
+                    raw_status = str(scan_res.get("status") or scan_res.get("mode") or "VISION_UNAVAILABLE")
+                    if raw_status in {"ok", "vision"}:
+                        status = "ok"
+                        mode = "vision"
+                    else:
+                        status = raw_status
+                        mode = "VISION_UNAVAILABLE"
+                    if scan_res.get("notice"):
+                        notice = str(scan_res["notice"])
+
+                    raw_list = (
+                        scan_res.get("candidates")
+                        if isinstance(scan_res.get("candidates"), list)
+                        else scan_res.get("suggestedItems", scan_res.get("items", []))
+                    )
+                    for item in raw_list or []:
+                        if isinstance(item, dict) and item.get("itemId") in allowed_ids:
+                            item_id = str(item["itemId"])
+                            obs = str(
+                                item.get("observation")
+                                or item.get("detectedClass")
+                                or item.get("label")
+                                or item_id
+                            )
+                            candidates.append(
+                                {
+                                    "itemId": item_id,
+                                    "observation": obs,
+                                    "label": str(item.get("label") or allowed_map.get(item_id, item_id)),
+                                    "confidence": float(item.get("confidence", 0.5)),
+                                    "requiresHumanConfirmation": True,
+                                }
+                            )
+                        elif isinstance(item, str) and item in allowed_ids:
+                            candidates.append(
+                                {
+                                    "itemId": item,
+                                    "observation": allowed_map.get(item, item),
+                                    "label": allowed_map.get(item, item),
+                                    "confidence": 0.5,
+                                    "requiresHumanConfirmation": True,
+                                }
+                            )
             except Exception:
-                mode = "unavailable"
+                status = "VISION_UNAVAILABLE"
+                mode = "VISION_UNAVAILABLE"
 
         return {
             "planId": plan_id,
+            "status": status,
             "mode": mode,
             "imageFormat": fmt,
             "dimensions": {"width": dimensions[0], "height": dimensions[1]},
             "metadataStripped": True,
-            "suggestedItems": suggestions,
+            "candidates": candidates,
+            "suggestedItems": candidates,
             "autoCompleted": False,
             "notice": notice,
         }

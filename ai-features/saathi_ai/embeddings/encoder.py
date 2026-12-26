@@ -72,7 +72,8 @@ class SentenceTransformerEncoder:
 
         try:
             self._model = SentenceTransformer(self.model_id, **kwargs)
-            self._dimension = int(self._model.get_sentence_embedding_dimension())
+            dim_fn = getattr(self._model, "get_embedding_dimension", None) or self._model.get_sentence_embedding_dimension
+            self._dimension = int(dim_fn())
             self._load_error = None
             return True
         except Exception as exc:  # noqa: BLE001

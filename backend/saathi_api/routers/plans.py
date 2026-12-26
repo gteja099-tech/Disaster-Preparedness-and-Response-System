@@ -36,18 +36,33 @@ from saathi_api.utils.common import utc_iso
 router = APIRouter(prefix="/plans", tags=["plans"])
 
 
+def _normalize_checklist_item(raw: dict[str, Any]) -> dict[str, Any]:
+    label = str(raw.get("label") or raw.get("title") or "").strip()
+    return {
+        "id": str(raw.get("id") or ""),
+        "label": label,
+        "note": str(raw.get("note") or ""),
+        "category": str(raw.get("category") or "task"),
+        "done": bool(raw.get("done", False)),
+        "sourceIds": [str(s) for s in (raw.get("sourceIds") or []) if str(s)],
+    }
+
+
 def _normalize_plan(raw: dict[str, Any]) -> dict[str, Any]:
-    checklist = list(raw.get("checklist") or [])
+    checklist = [_normalize_checklist_item(item) for item in (raw.get("checklist") or []) if isinstance(item, dict)]
     done_count, total_count = recount_checklist(checklist)
+    plan_input = dict(raw.get("input") or {})
     return {
         "id": str(raw.get("id") or raw.get("_id")),
+        "title": str(raw.get("title") or plan_input.get("title") or ""),
         "version": int(raw.get("version", 1)),
         "createdAt": str(raw.get("createdAt") or utc_iso()),
         "updatedAt": str(raw.get("updatedAt") or utc_iso()),
-        "input": dict(raw.get("input") or {}),
+        "input": plan_input,
         "guide": dict(raw.get("guide") or {}),
         "summary": str(raw.get("summary") or ""),
-        "summaryMode": str(raw.get("summaryMode") or "deterministic"),
+        "summaryMode": str(raw.get("summaryMode") or "template"),
+        "reminders": [str(r) for r in (raw.get("reminders") or [])],
         "checklist": checklist,
         "communication": dict(raw.get("communication") or {}),
         "messages": list(raw.get("messages") or []),
@@ -56,11 +71,27 @@ def _normalize_plan(raw: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _household_needs_flags(household: dict[str, Any]) -> list[str]:
+    flags: list[str] = []
+    if int(household.get("children", 0)) > 0:
+        flags.append("child")
+    if int(household.get("olderAdults", 0)) > 0:
+        flags.append("olderAdult")
+    if bool(household.get("mobilitySupport", False)):
+        flags.append("mobility")
+    if bool(household.get("medicationReminder", False)):
+        flags.append("medication")
+    if int(household.get("pets", 0)) > 0:
+        flags.append("pet")
+    return flags
+
+
 async def _build_plan_payload(
     plan_input: dict[str, Any],
     catalog: CatalogService,
     engine: Any | None,
     executor: BoundedExecutor,
+    allow_cloud: bool = False,
 ) -> dict[str, Any]:
     hazard = str(plan_input["hazard"])
     location_id = str(plan_input.get("locationId", "IN-GENERAL"))
@@ -68,51 +99,83 @@ async def _build_plan_payload(
     household = dict(plan_input.get("household") or {})
 
     guide = catalog.get_guide(hazard=hazard, location_id=location_id, lang=lang)
-    supplies = compute_required_supplies(catalog=catalog, hazard=hazard, household=household)
+    supplies = compute_required_supplies(
+        catalog=catalog,
+        hazard=hazard,
+        household=household,
+        guide=guide,
+    )
     essential_checklist = build_essential_checklist(guide=guide, household=household, supplies=supplies)
     communication, messages = build_communication_and_messages(plan_input)
 
+    adults = int(household.get("adults", 1))
+    children = int(household.get("children", 0))
+    older_adults = int(household.get("olderAdults", 0))
+    total_people = max(1, adults + children + older_adults)
+
     summary = (
-        f"Preparedness plan for {plan_input.get('title', 'Family')} covering {hazard} "
-        f"in {location_id} with {len(essential_checklist)} essential safety tasks."
+        f"Preparedness plan for {plan_input.get('title', 'Family')} covering {hazard.replace('_', ' ')} "
+        f"in {location_id} for {total_people} household member(s) with {len(essential_checklist)} essential tasks and supplies."
     )
-    summary_mode = "deterministic"
+    summary_mode = "template"
+    reminders: list[str] = []
 
     if engine is not None:
+        # Privacy: NEVER send contact names, phone numbers, meeting points, or medical text to AI.
+        ai_payload = {
+            "hazard": hazard,
+            "locationId": location_id,
+            "lang": lang,
+            "householdCounts": {
+                "adults": adults,
+                "children": children,
+                "olderAdults": older_adults,
+                "pets": int(household.get("pets", 0)),
+            },
+            "needsFlags": _household_needs_flags(household),
+            "approvedSupplyIds": [s["itemId"] for s in supplies],
+            "allowCloud": allow_cloud,
+            "catalogRevision": catalog.revision,
+        }
         try:
-            organized = await executor.run(
-                engine.organize,
-                {
-                    "input": plan_input,
-                    "guide": guide,
-                    "supplies": supplies,
-                    "checklist": essential_checklist,
-                },
-            )
+            organized = await executor.run(engine.organize, ai_payload)
             if isinstance(organized, dict):
                 if organized.get("summary"):
                     summary = str(organized["summary"])
-                    summary_mode = str(organized.get("summaryMode") or "ai")
-                # Allow AI to suggest extra tasks, never removing essential approved tasks
+                    summary_mode = str(organized.get("mode") or organized.get("summaryMode") or "template")
+                if isinstance(organized.get("reminders"), list):
+                    reminders = [str(r) for r in organized["reminders"] if r]
+
+                # Prioritize supplies per AI priorityIds without removing ANY essential approved item.
+                priority_ids = organized.get("priorityIds")
+                if isinstance(priority_ids, list) and priority_ids:
+                    rank = {str(pid): idx for idx, pid in enumerate(priority_ids)}
+                    tasks = [it for it in essential_checklist if it["category"] != "supply"]
+                    supply_items = [it for it in essential_checklist if it["category"] == "supply"]
+                    supply_items.sort(key=lambda it: rank.get(it["id"], len(rank)))
+                    essential_checklist = tasks + supply_items
+
+                # Support legacy FakeAIEngine extraChecklist without removing essentials.
                 extra_tasks = organized.get("extraChecklist") or []
                 existing_ids = {item["id"] for item in essential_checklist}
+                default_sids = [s["id"] for s in guide.get("sources", [])[:1] if isinstance(s, dict) and s.get("id")]
                 for idx, task in enumerate(extra_tasks):
-                    if isinstance(task, dict) and task.get("title"):
+                    if isinstance(task, dict) and (task.get("label") or task.get("title")):
                         tid = str(task.get("id") or f"ai-extra-{idx}")
                         if tid not in existing_ids:
                             existing_ids.add(tid)
                             essential_checklist.append(
                                 {
                                     "id": tid,
-                                    "title": str(task["title"]),
-                                    "category": str(task.get("category") or "guidance"),
-                                    "essential": False,
+                                    "label": str(task.get("label") or task.get("title")),
+                                    "note": str(task.get("note") or "AI-suggested extra step"),
+                                    "category": "task",
                                     "done": False,
-                                    "sourceIds": [s["id"] for s in guide.get("sources", [])[:1]],
+                                    "sourceIds": default_sids,
                                 }
                             )
         except Exception:
-            # Never expose raw model errors; deterministic plan remains intact
+            # Never expose raw model errors; deterministic plan remains intact.
             pass
 
     done_count, total_count = recount_checklist(essential_checklist)
@@ -125,6 +188,7 @@ async def _build_plan_payload(
         "guide": guide,
         "summary": summary,
         "summaryMode": summary_mode,
+        "reminders": reminders,
         "checklist": essential_checklist,
         "communication": communication,
         "messages": messages,
@@ -280,7 +344,11 @@ async def delete_plan(
         raise ApiError(409, "VERSION_CONFLICT", "Plan version conflict on delete.")
 
     deleted = await executor.run(store.delete_plan, user["id"], plan_id, target_version)
-    if not deleted:
+    if isinstance(deleted, dict):
+        ok = bool(deleted.get("deleted", True))
+    else:
+        ok = bool(deleted)
+    if not ok:
         raise ApiError(409, "VERSION_CONFLICT", "Could not delete plan due to version conflict.")
     return {"status": "deleted", "id": plan_id}
 
@@ -300,13 +368,16 @@ async def plan_budget(
         raise ApiError(404, "PLAN_NOT_FOUND", "Preparedness plan not found.")
 
     plan_input = plan.get("input", {})
+    guide = plan.get("guide") if isinstance(plan.get("guide"), dict) else None
     required_supplies = compute_required_supplies(
         catalog=catalog,
         hazard=str(plan_input.get("hazard", "flood")),
         household=dict(plan_input.get("household") or {}),
+        guide=guide,
     )
-    snapshot = await executor.run(store.budget_snapshot, user["id"], plan_id)
-    inventory_items = list(snapshot) if isinstance(snapshot, list) else list(snapshot.get("items", []))
+    # Use list_inventory directly (saathi_db.budget_snapshot returns aggregate totals, not rows).
+    raw_items = await executor.run(store.list_inventory, user["id"], plan_id)
+    inventory_items = list(raw_items) if isinstance(raw_items, list) else []
 
     result = calculate_budget_plan(
         required_supplies=required_supplies,

@@ -21,39 +21,60 @@ function renderAt(path: string) {
   );
 }
 
-describe('Saathi Editorial App & Privacy Export', () => {
+describe('Saathi Sidebar Shell, Landing Page & Privacy Export', () => {
   beforeEach(() => {
     vi.restoreAllMocks();
+    window.localStorage.clear();
     vi.spyOn(globalThis, 'fetch').mockRejectedValue(new TypeError('Offline'));
   });
 
-  it('renders luxury editorial landing page with PREPARED masthead, 6 guide pills, accordion, Ask Saathi, and 9 tools', async () => {
+  it('renders sidebar shell, collapsible groups, welcome banner (no portrait), quick actions, and 6 disaster cards', async () => {
     const user = userEvent.setup();
     renderAt('/');
 
     const main = within(screen.getByRole('main'));
-    expect(screen.getByRole('heading', { name: 'PREPARED' })).toBeInTheDocument();
-    expect(main.getByRole('link', { name: /Build my plan/i })).toBeInTheDocument();
-    expect(main.getByRole('link', { name: 'Flood' })).toHaveAttribute('href', '/guides/flood');
-    expect(main.getByRole('link', { name: 'Cyclone' })).toHaveAttribute('href', '/guides/cyclone');
-    expect(main.getByRole('link', { name: 'Earthquake' })).toHaveAttribute('href', '/guides/earthquake');
-    expect(main.getByRole('link', { name: 'Fire' })).toHaveAttribute('href', '/guides/fire');
-    expect(main.getByRole('link', { name: 'Landslide' })).toHaveAttribute('href', '/guides/landslide');
-    expect(main.getByRole('link', { name: 'Storm' })).toHaveAttribute('href', '/guides/severe_storm');
-    expect(main.getByRole('heading', { name: /Ask Saathi/i })).toBeInTheDocument();
-    expect(main.getByRole('link', { name: /Emergency QR card/i })).toHaveAttribute('href', '/tools/qr-card');
+    expect(
+      main.getByRole('heading', { name: /Prepare today\.\s*Stay ready for tomorrow\./i })
+    ).toBeInTheDocument();
+    // Ensure old portrait image is completely removed
+    expect(main.queryByRole('img', { name: /woman/i })).not.toBeInTheDocument();
 
-    // Interactive accordion toggle
-    const accBtn = main.getByRole('button', { name: /02.*A contact is unavailable/i });
-    await user.click(accBtn);
-    expect(accBtn).toHaveAttribute('aria-expanded', 'true');
+    expect(main.getAllByRole('link', { name: /Create my family plan/i })[0]).toHaveAttribute('href', '/plan/new');
+    expect(main.getByRole('heading', { name: /What would you like to do\?/i })).toBeInTheDocument();
+    expect(main.getByRole('heading', { name: /Prepare for a disaster/i })).toBeInTheDocument();
+
+    expect(main.getByRole('link', { name: /^Flood/i })).toHaveAttribute('href', '/guides/flood');
+    expect(main.getByRole('link', { name: /^Cyclone/i })).toHaveAttribute('href', '/guides/cyclone');
+    expect(main.getByRole('link', { name: /^Earthquake/i })).toHaveAttribute('href', '/guides/earthquake');
+    expect(main.getByRole('link', { name: /^Fire/i })).toHaveAttribute('href', '/guides/fire');
+    expect(main.getByRole('link', { name: /^Landslide/i })).toHaveAttribute('href', '/guides/landslide');
+    expect(main.getByRole('link', { name: /^Severe storm/i })).toHaveAttribute('href', '/guides/severe_storm');
+
+    // Top header has NO duplicated feature dropdown buttons
+    const header = within(screen.getByRole('banner'));
+    expect(header.queryByRole('button', { name: /^Prepare$/i })).not.toBeInTheDocument();
+    expect(header.queryByRole('button', { name: /^Learn$/i })).not.toBeInTheDocument();
+    expect(header.queryByRole('button', { name: /^AI Assistant$/i })).not.toBeInTheDocument();
+
+    // Expandable sidebar group reveals nested item
+    const sidebar = within(screen.getByRole('navigation', { name: /Primary sidebar navigation/i }));
+    const resourcesBtn = sidebar.getByRole('button', { name: /Resources/i });
+    await user.click(resourcesBtn);
+    expect(sidebar.getByRole('link', { name: /Emergency QR Card/i })).toHaveAttribute('href', '/tools/qr-card');
+
+    // Collapse sidebar toggle works and persists preference
+    const collapseBtn = header.getByRole('button', { name: /Collapse sidebar/i });
+    await user.click(collapseBtn);
+    expect(window.localStorage.getItem('saathi.sidebar.collapsed')).toBe('true');
+    expect(header.getByRole('button', { name: /Expand sidebar/i })).toBeInTheDocument();
   });
 
-  it('navigates cleanly to /alerts, /tools/qr-card, and 404 fallback', () => {
+  it('renders emergency assistance immediately at /alerts without login', () => {
     renderAt('/alerts');
     expect(
       screen.getByRole('heading', { name: /In immediate danger, dial 112/i })
     ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /112.*All emergencies/i })).toHaveAttribute('href', 'tel:112');
   });
 
   it('omits private contact numbers and meeting points from HTML export unless explicitly opted in', () => {

@@ -46,6 +46,7 @@ class SaathiContextMiddleware(BaseHTTPMiddleware):
         request.state.request_id = request_id
         request.state.user = None
         request.state.session_token_hash = None
+        request.state.session_csrf_hash = None
 
         start = time.perf_counter()
 
@@ -83,11 +84,19 @@ class SaathiContextMiddleware(BaseHTTPMiddleware):
                     if user_id:
                         user = await executor.run(store.get_user, user_id)
                         if user:
+                            email = str(user.get("email", ""))
+                            raw_name = str(user.get("name") or "").strip()
+                            display_name = raw_name or (email.split("@", 1)[0] if email else "Member")
+                            raw_role = str(user.get("role") or "USER").upper()
                             request.state.user = {
                                 "id": str(user.get("id") or user.get("_id")),
-                                "email": str(user.get("email", "")),
+                                "email": email,
+                                "name": display_name,
+                                "role": "ADMIN" if raw_role == "ADMIN" else "USER",
                             }
                             request.state.session_token_hash = token_hash
+                            csrf_hash = session.get("csrfHash")
+                            request.state.session_csrf_hash = str(csrf_hash) if csrf_hash else None
             except Exception:
                 # Never crash middleware on transient session lookup failure
                 pass

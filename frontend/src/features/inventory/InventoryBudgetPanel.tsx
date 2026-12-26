@@ -76,12 +76,14 @@ interface InventoryBudgetPanelProps {
   plan: Plan;
   lang: Lang;
   demoMode: boolean;
+  section?: 'all' | 'supplies' | 'budget' | 'expiry';
 }
 
 export function InventoryBudgetPanel({
   plan,
   lang,
   demoMode,
+  section = 'all',
 }: InventoryBudgetPanelProps) {
   const ui = UI_STRINGS[lang];
   const supplies = useMemo(
@@ -105,7 +107,7 @@ export function InventoryBudgetPanel({
   async function loadInventory(preserveDraftIds: string[] = []) {
     if (demoMode) {
       setGlobalError(
-        'Inventory API is not connected in offline synthetic preview. Connect backend on :8080 for authoritative server saves and budget math.'
+        'Supply saving is unavailable in sample preview mode. Sign in with a real account to save your supplies and calculate your budget.'
       );
       return;
     }
@@ -206,7 +208,7 @@ export function InventoryBudgetPanel({
     if (demoMode) {
       setRowErrors((p) => ({
         ...p,
-        [itemId]: 'Demo mode does not fake server writes. Connect backend PUT /plans/{id}/inventory/{itemId}.',
+        [itemId]: 'Sample preview does not save changes. Sign in with a real account to update your supplies.',
       }));
       return;
     }
@@ -233,7 +235,7 @@ export function InventoryBudgetPanel({
       if (err instanceof ApiError && err.status === 409) {
         setRowErrors((p) => ({
           ...p,
-          [itemId]: 'Stale inventory version (409). Latest values reloaded — your draft is preserved for review.',
+          [itemId]: 'This supply list was updated elsewhere. We reloaded the latest values — please review your draft and save again.',
         }));
         await loadInventory([itemId]);
       } else {
@@ -281,7 +283,7 @@ export function InventoryBudgetPanel({
     }
     if (demoMode) {
       setBudgetError(
-        'Authoritative budget calculation requires the Spring backend POST /api/v1/plans/{id}/budget.'
+        'Budget calculation requires a signed-in account connected to live saving.'
       );
       return;
     }
@@ -319,6 +321,7 @@ export function InventoryBudgetPanel({
 
   return (
     <div data-testid="inventory-panel">
+      {(section === 'all' || section === 'supplies') && (
       <section className="card" aria-labelledby="inventory-heading">
         <div className="card-header">
           <div>
@@ -326,10 +329,10 @@ export function InventoryBudgetPanel({
               <Package size={20} aria-hidden="true" />
               {ui.inventoryTitle}
             </h2>
-            <p className="muted small" style={{ margin: '0.2rem 0 0' }}>
-              Enter actual unit counts, priority (1 = highest, 3 = lowest), estimated INR
-              price (blank = unknown, 0 = ₹0 explicit), and earliest expiry date. Nothing
-              is checked or purchased automatically.
+          <p className="muted small" style={{ margin: '0.2rem 0 0' }}>
+              Enter how many units you have, how many you need, your estimated price in INR
+              (leave blank if unknown, or enter 0 if free), and the earliest expiry date.
+              Nothing is checked off or purchased automatically.
             </p>
           </div>
           <button
@@ -437,6 +440,7 @@ export function InventoryBudgetPanel({
                     <td data-label="Priority">
                       <select
                         aria-label={`${sup.label} priority`}
+                        style={{ minWidth: '116px' }}
                         value={draft.priority}
                         onChange={(e) =>
                           updateDraft(sup.id, {
@@ -488,8 +492,10 @@ export function InventoryBudgetPanel({
           </table>
         </div>
       </section>
+      )}
 
       {/* Budget Planner (server-calculated) */}
+      {(section === 'all' || section === 'budget') && (
       <section className="card" aria-labelledby="budget-heading">
         <h2 id="budget-heading" className="card-title">
           <Calculator size={20} aria-hidden="true" />
@@ -568,8 +574,10 @@ export function InventoryBudgetPanel({
           </div>
         )}
       </section>
+      )}
 
       {/* Expiry Tracker (always visible even if budget exhausted) */}
+      {(section === 'all' || section === 'expiry') && (
       <section className="card" aria-labelledby="expiry-heading">
         <h2 id="expiry-heading" className="card-title">
           <CalendarClock size={20} aria-hidden="true" />
@@ -581,7 +589,7 @@ export function InventoryBudgetPanel({
           exhausted.
         </p>
 
-        <div className="field-grid">
+        <div className="field-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))' }}>
           {(['past', 'today', 'next30', 'later', 'missing'] as ExpiryBucket[]).map((bucket) => (
             <div key={bucket} className="card" style={{ marginBottom: 0 }}>
               <span className={`badge ${BUCKET_META[bucket].className}`}>
@@ -605,6 +613,7 @@ export function InventoryBudgetPanel({
           ))}
         </div>
       </section>
+      )}
     </div>
   );
 }

@@ -93,7 +93,7 @@ export function PdfSimplifier({ lang, accountId }: PdfSimplifierProps) {
     setResult(null);
 
     try {
-      const res = await api.simplifyDocument(file, lang, controller.signal);
+      const res = await api.simplifyDocument(file, lang, true, controller.signal);
       setResult(res);
     } catch (err) {
       if (err instanceof DOMException && err.name === 'AbortError') return;
@@ -123,10 +123,8 @@ export function PdfSimplifier({ lang, accountId }: PdfSimplifierProps) {
             {ui.simplifyPdf}
           </h2>
           <p className="muted small" style={{ margin: '0.2rem 0 0' }}>
-            Uploads only the selected PDF (max 8 MiB, 12 pages) to extract page-numbered
-            points. It is never added to the official knowledge base or styled as an alert.
-            The original stays on your device after processing and clears when you leave
-            this tab or sign out.
+            Upload a PDF notice (up to 8 MB, 12 pages) to read clear page-by-page points.
+            Uploaded files stay separate from reviewed safety guides and clear when you leave.
           </p>
         </div>
         {(file || result) && (

@@ -10,9 +10,27 @@ from saathi_api.dependencies import get_current_user, get_executor, get_store, r
 from saathi_api.exceptions import ApiError
 from saathi_api.schemas.features import InventoryPutRequest
 from saathi_api.services.executor import BoundedExecutor
+from saathi_api.services.planning import priority_to_int, priority_to_str
 from saathi_api.utils.common import utc_iso
 
 router = APIRouter(prefix="/plans/{plan_id}/inventory", tags=["inventory"])
+
+
+def _normalize_inventory_out(raw: dict[str, Any]) -> dict[str, Any]:
+    raw_price = raw.get("unitPricePaise")
+    unit_price: int | None = (
+        int(raw_price) if isinstance(raw_price, int) and not isinstance(raw_price, bool) else None
+    )
+    return {
+        "itemId": str(raw.get("itemId") or ""),
+        "version": int(raw.get("version", 1)),
+        "ownedUnits": int(raw.get("ownedUnits", 0)),
+        "neededUnits": int(raw.get("neededUnits", 0)),
+        "unitPricePaise": unit_price,
+        "priority": priority_to_int(raw.get("priority", 2)),
+        "expiryDate": raw.get("expiryDate") or None,
+        "updatedAt": str(raw.get("updatedAt") or utc_iso()),
+    }
 
 
 @router.get("")
@@ -28,7 +46,10 @@ async def list_inventory(
         raise ApiError(404, "PLAN_NOT_FOUND", "Preparedness plan not found.")
 
     items = await executor.run(store.list_inventory, user["id"], plan_id)
-    return {"planId": plan_id, "items": list(items)}
+    return {
+        "planId": plan_id,
+        "items": [_normalize_inventory_out(item) for item in items if isinstance(item, dict)],
+    }
 
 
 @router.put("/{item_id}", dependencies=[Depends(require_csrf)])
@@ -40,25 +61,28 @@ async def put_inventory_item(
     store: Any = Depends(get_store),
     executor: BoundedExecutor = Depends(get_executor),
 ) -> dict[str, Any]:
-    """Create or update an emergency inventory item for an owned plan."""
+    """Create (version omitted or 0) or update (version >= 1) an inventory item."""
     plan = await executor.run(store.get_plan, user["id"], plan_id)
     if not plan:
         raise ApiError(404, "PLAN_NOT_FOUND", "Preparedness plan not found.")
 
-    doc = {
+    doc: dict[str, Any] = {
         "itemId": item_id,
-        "version": payload.version,
         "ownedUnits": payload.ownedUnits,
         "neededUnits": payload.neededUnits,
         "unitPricePaise": payload.unitPricePaise,
-        "priority": payload.priority,
+        "priority": priority_to_str(payload.priority),
         "expiryDate": payload.expiryDate,
         "updatedAt": utc_iso(),
     }
+    # saathi_db expects version omitted (None) when creating a new item (version starts at 1).
+    if payload.version is not None and payload.version >= 1:
+        doc["version"] = payload.version
+
     saved = await executor.run(store.put_inventory, user["id"], plan_id, item_id, doc)
     if not saved:
         raise ApiError(409, "VERSION_CONFLICT", "Inventory item version conflict.")
-    return saved
+    return _normalize_inventory_out(saved)
 
 
 @router.delete("/{item_id}", dependencies=[Depends(require_csrf)])
@@ -76,6 +100,7 @@ async def delete_inventory_item(
         raise ApiError(404, "PLAN_NOT_FOUND", "Preparedness plan not found.")
 
     deleted = await executor.run(store.delete_inventory, user["id"], plan_id, item_id, version)
-    if not deleted:
+    ok = bool(deleted.get("deleted", True)) if isinstance(deleted, dict) else bool(deleted)
+    if not ok:
         raise ApiError(404, "INVENTORY_NOT_FOUND", "Inventory item not found or version mismatch.")
     return {"status": "deleted", "itemId": item_id}

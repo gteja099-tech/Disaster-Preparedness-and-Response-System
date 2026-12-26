@@ -27,8 +27,13 @@ def test_register_login_me_logout_flow(client: TestClient, store: InMemoryStore)
     )
     assert reg.status_code == 201
     user_data = reg.json()
-    assert set(user_data.keys()) == {"id", "email"}
+    assert set(user_data.keys()) == {"id", "email", "name", "role"}
+    assert user_data["role"] == "USER"
     assert user_data["email"] == "user@example.com"
+    assert user_data["name"] == "user"
+
+    # CSRF cookie rotates on auth; re-read rotated token for subsequent mutations
+    headers = get_csrf_headers(client)
 
     # Password stored as Argon2id hash
     stored_user = store.find_user("user@example.com")
@@ -48,12 +53,15 @@ def test_register_login_me_logout_flow(client: TestClient, store: InMemoryStore)
     )
     assert dup.status_code == 409
 
-    # Logout clears session
+    # Logout clears session and CSRF cookie
     logout_res = client.post("/auth/logout", headers=headers)
     assert logout_res.status_code == 200
     assert client.get("/auth/me").status_code == 401
 
-    # Login restores session
+    # Re-fetch CSRF token after logout before logging back in
+    headers = get_csrf_headers(client)
+
+    # Login restores session and rotates CSRF token
     login_res = client.post(
         "/auth/login",
         json={"email": "user@example.com", "password": "StrongPass123"},
@@ -61,6 +69,7 @@ def test_register_login_me_logout_flow(client: TestClient, store: InMemoryStore)
     )
     assert login_res.status_code == 200
     assert login_res.json() == user_data
+    headers = get_csrf_headers(client)
 
     # Wrong password returns 401
     bad_login = client.post(

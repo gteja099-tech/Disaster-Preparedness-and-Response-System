@@ -1,74 +1,122 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
-  Activity,
-  ArrowUpRight,
-  CloudLightning,
+  ArrowRight,
+  BookmarkCheck,
+  ClipboardList,
+  Compass,
   Download,
-  Flame,
-  Mountain,
-  Waves,
-  Wind,
+  ExternalLink,
+  HeartPulse,
+  MapPin,
+  MessageSquare,
+  Phone,
+  ShieldCheck,
 } from 'lucide-react';
 import { api, describeApiError } from '../api/client';
+import { DisasterArtwork } from '../components/home/DisasterArtwork';
 import { PageTransition } from '../components/MotionPrimitives';
 import { PageHeader } from '../components/PageHeader';
+import {
+  EmergencyStrip,
+  LoadingState,
+  NoticeBanner,
+  SegmentedTabs,
+  StatusPill,
+} from '../components/ui/SaathiUI';
 import { saveOfflineBundle } from '../features/offline/offlineStore';
 import { SYNTHETIC_GUIDE, SYNTHETIC_HELPLINES } from '../fixtures/demoFixtures';
-import { HAZARD_LABELS, LOCATION_LABELS } from '../i18n/messages';
+import { LOCATION_LABELS } from '../i18n/messages';
 import { useApp } from '../services/appContext';
-import type { GuideContent, Hazard, HelplineEntry } from '../types/api';
+import type { GuideContent, Hazard, HelplineEntry, LocationId } from '../types/api';
+import { DISASTER_BY_HAZARD, DISASTER_LIST, LOCATION_LIST } from '../utils/disasterMeta';
 
-const HAZARDS: Array<{ key: Hazard; icon: typeof Waves; summary: string }> = [
-  { key: 'flood', icon: Waves, summary: 'Heavy rainfall, urban waterlogging, riverine overflow, and safe post-flood recovery.' },
-  { key: 'cyclone', icon: Wind, summary: 'Coastal wind preparedness, securing loose items, evacuation timing, and shelter checklists.' },
-  { key: 'earthquake', icon: Activity, summary: 'Drop, cover, and hold on; structural checks; gas shutoff; and aftershock readiness.' },
-  { key: 'fire', icon: Flame, summary: 'Domestic fire and wildfire distinction, smoke safety, exits, and extinguisher awareness.' },
-  { key: 'landslide', icon: Mountain, summary: 'Slope warning signs, monsoon travel caution, and early relocation planning.' },
-  { key: 'severe_storm', icon: CloudLightning, summary: 'Lightning safety, high-wind shelter indoors, and power-outage preparations.' },
-];
+type GuideTab = 'before' | 'during' | 'after' | 'more';
+
+function splitIntoSteps(body: string): string[] {
+  const cleaned = body.trim();
+  if (!cleaned) return [];
+  const parts = cleaned
+    .split(/(?<=[.!?])\s+(?=[A-Z0-9\u0900-\u097F\u0C00-\u0C7F])/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  return parts.length > 0 ? parts : [cleaned];
+}
 
 export function GuidesDirectoryPage() {
-  const { lang, locationId } = useApp();
+  const { lang, locationId, setLocationId } = useApp();
+
   return (
     <PageTransition>
       <PageHeader
-        eyebrow="Reviewed public guidance"
-        title="Disaster guides"
-        subtitle={`Practical before, during, and after checklists grounded in reviewed sources for ${LOCATION_LABELS[lang][locationId]}.`}
+        eyebrow="Safety guides"
+        title="Which disaster are you preparing for?"
+        subtitle={`Simple, reviewed before, during, and after safety steps for ${LOCATION_LABELS[lang][locationId]}. No sign-in required.`}
         actions={
           <Link to="/offline" className="btn-outline">
-            Manage offline copies
+            <BookmarkCheck size={16} aria-hidden="true" />
+            Saved offline guides
           </Link>
         }
       />
 
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-12">
-        <div className="divide-y divide-[#C9D0C8] border-b border-[#C9D0C8]">
-          {HAZARDS.map(({ key, icon: Icon, summary }, i) => (
-            <Link
-              key={key}
-              to={`/guides/${key}`}
-              className="group py-8 grid grid-cols-1 md:grid-cols-12 gap-4 items-center hover:bg-[#E7E3DA]/45 transition-colors px-2 -mx-2 rounded-lg"
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8 space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-2.5 text-[15px] text-[#526762]">
+            <MapPin size={17} className="text-[#0E4F4A]" aria-hidden="true" />
+            <label htmlFor="guides-loc-select" className="font-medium text-[#0C302A]">
+              Showing guidance for:
+            </label>
+            <select
+              id="guides-loc-select"
+              value={locationId}
+              onChange={(e) => setLocationId(e.target.value as LocationId)}
+              className="bg-white border border-[#C9D0C8] rounded-full px-3.5 py-2 text-[14.5px] font-medium text-[#0C302A] cursor-pointer"
             >
-              <span className="md:col-span-1 font-display font-semibold text-[15px] text-[#526762] tabular-nums">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <div className="md:col-span-4 flex items-center gap-3.5">
-                <Icon size={22} strokeWidth={1.7} className="text-[#0E4F4A]" />
-                <span className="font-display font-bold text-[clamp(22px,2.2vw,30px)] tracking-[-0.02em] text-[#0C302A] group-hover:text-[#0E4F4A]">
-                  {HAZARD_LABELS[lang][key]}
+              {LOCATION_LIST.map((loc) => (
+                <option key={loc.id} value={loc.id}>
+                  {loc.name[lang]} ({loc.region[lang]})
+                </option>
+              ))}
+            </select>
+          </div>
+          <Link to="/alerts" className="text-[14.5px] font-semibold text-[#B42318] hover:underline inline-flex items-center gap-1.5">
+            <Phone size={15} aria-hidden="true" /> Need urgent help? Call 112
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {DISASTER_LIST.map((item) => (
+              <Link
+                key={item.hazard}
+                to={`/guides/${item.hazard}`}
+                className="group bg-white border border-[#DCE2DC] hover:border-[#0E4F4A] rounded-2xl p-6 shadow-[0_1px_2px_rgba(12,48,42,0.04)] hover:shadow-[0_8px_24px_rgba(12,48,42,0.08)] transition-all flex flex-col justify-between gap-5"
+              >
+                <div>
+                  <span
+                    className="w-14 h-14 rounded-2xl flex items-center justify-center border mb-4"
+                    style={{
+                      backgroundColor: item.tintBg,
+                      borderColor: item.tintBorder,
+                    }}
+                  >
+                    <DisasterArtwork hazard={item.hazard} size={40} />
+                  </span>
+                  <h2 className="font-display font-bold text-[21px] text-[#0C302A] group-hover:text-[#0E4F4A] transition-colors">
+                    {item.guideTitle[lang]}
+                  </h2>
+                  <p className="text-[15.5px] text-[#526762] mt-1.5 leading-[1.55]">
+                    {item.summary[lang]}
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-[#0E4F4A]">
+                  Read guide <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                 </span>
-              </div>
-              <p className="md:col-span-6 text-[#526762] text-[0.96rem]">{summary}</p>
-              <span className="md:col-span-1 flex md:justify-end">
-                <span className="w-9 h-9 rounded-full border border-[#C9D0C8] group-hover:border-[#0E4F4A] group-hover:bg-[#0E4F4A] group-hover:text-[#F1EEE8] flex items-center justify-center transition-colors">
-                  <ArrowUpRight size={16} />
-                </span>
-              </span>
-            </Link>
+              </Link>
           ))}
         </div>
+
+        <EmergencyStrip compact />
       </div>
     </PageTransition>
   );
@@ -76,15 +124,24 @@ export function GuidesDirectoryPage() {
 
 export function GuideDetailPage() {
   const { hazard: paramHazard } = useParams<{ hazard: string }>();
-  const validHazard: Hazard = HAZARDS.some((h) => h.key === paramHazard)
+  const validHazard: Hazard = DISASTER_LIST.some((h) => h.hazard === paramHazard)
     ? (paramHazard as Hazard)
     : 'flood';
-  const { lang, locationId, demoMode } = useApp();
+  const meta = DISASTER_BY_HAZARD[validHazard];
+  const HeroIcon = meta.icon;
+
+  const { lang, locationId, demoMode, setSelectedHazard } = useApp();
   const [guide, setGuide] = useState<GuideContent | null>(null);
   const [helplines, setHelplines] = useState<HelplineEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [savedMsg, setSavedMsg] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<GuideTab>('before');
+
+  useEffect(() => {
+    setSelectedHazard(validHazard);
+    setActiveTab('before');
+  }, [validHazard, setSelectedHazard]);
 
   useEffect(() => {
     let active = true;
@@ -92,12 +149,21 @@ export function GuideDetailPage() {
     setError(null);
     setSavedMsg(null);
     if (demoMode) {
-      setGuide({ ...SYNTHETIC_GUIDE, hazard: validHazard, locationId, lang, title: `${HAZARD_LABELS[lang][validHazard]} Preparedness Guide (Sample Fixture)` });
+      setGuide({
+        ...SYNTHETIC_GUIDE,
+        hazard: validHazard,
+        locationId,
+        lang,
+        title: `${meta.guideTitle[lang]} (Sample Preview)`,
+      });
       setHelplines(SYNTHETIC_HELPLINES);
       setLoading(false);
       return;
     }
-    Promise.all([api.getGuide(validHazard, locationId, lang), api.getHelplines(locationId, lang)])
+    Promise.all([
+      api.getGuide(validHazard, locationId, lang),
+      api.getHelplines(locationId, lang),
+    ])
       .then(([g, h]) => {
         if (!active) return;
         setGuide(g);
@@ -113,100 +179,245 @@ export function GuideDetailPage() {
     return () => {
       active = false;
     };
-  }, [validHazard, locationId, lang, demoMode]);
+  }, [validHazard, locationId, lang, demoMode, meta.guideTitle]);
 
   function handleSaveOffline() {
     if (!guide || guide.withdrawn) return;
     saveOfflineBundle(guide, helplines);
-    setSavedMsg('Saved this reviewed public guide for offline reading.');
+    setSavedMsg('Saved this guide so you can read it even without internet.');
   }
+
+  const groupedSections = useMemo(() => {
+    const sections = guide?.sections ?? [];
+    return {
+      before: sections.filter((s) => s.phase === 'before'),
+      during: sections.filter((s) => s.phase === 'during'),
+      after: sections.filter((s) => s.phase === 'after'),
+      more: sections.filter(
+        (s) => s.phase === 'evacuation' || s.phase === 'first_aid' || !s.phase || s.phase === 'general'
+      ),
+    };
+  }, [guide]);
+
+  const tabMeta: Array<{ id: GuideTab; label: string; subtitle: string }> = [
+    { id: 'before', label: 'Before', subtitle: 'Prepare in advance' },
+    { id: 'during', label: 'During', subtitle: 'Immediate precautions' },
+    { id: 'after', label: 'After', subtitle: 'Recovery precautions' },
+    ...(groupedSections.more.length > 0
+      ? [{ id: 'more' as GuideTab, label: 'Evacuation & first aid', subtitle: 'Additional safety guidance' }]
+      : []),
+  ];
+
+  const currentSections = groupedSections[activeTab];
 
   return (
     <PageTransition>
       <PageHeader
-        eyebrow={`Official guidance · ${LOCATION_LABELS[lang][locationId]}`}
-        title={`${HAZARD_LABELS[lang][validHazard]} guide`}
-        subtitle={guide?.summary ?? 'Reviewed preparedness steps, sources, and emergency directory.'}
+        eyebrow={`Safety guide · ${LOCATION_LABELS[lang][locationId]}`}
+        title={meta.guideTitle[lang]}
+        subtitle={meta.summary[lang]}
         actions={
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-2.5">
             {guide && !guide.withdrawn && (
               <button type="button" onClick={handleSaveOffline} className="btn-outline">
-                <Download size={15} />
-                Save offline
+                <Download size={16} aria-hidden="true" />
+                Save guide offline
               </button>
             )}
             <Link to="/plan/new" className="btn-teal">
-              Build plan for this hazard
-              <ArrowUpRight size={15} />
+              <ClipboardList size={16} aria-hidden="true" />
+              Create a plan for this disaster
             </Link>
           </div>
         }
       />
 
-      <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-10 py-12">
+      <div className="max-w-[1040px] mx-auto px-4 sm:px-6 lg:px-10 py-10 space-y-8">
+        <EmergencyStrip compact />
+
         {savedMsg && (
-          <p className="mb-6 bg-[#082F29] text-[#F1EEE8] px-5 py-3 rounded-lg text-[0.9rem]">
-            {savedMsg}{' '}
-            <Link to="/offline" className="underline">
-              View offline library
-            </Link>
-          </p>
-        )}
-        {loading && <p className="text-[#526762]">Loading reviewed guide…</p>}
-        {error && (
-          <div className="bg-[#FDF2F2] border border-[#C84040]/40 text-[#9B1C1C] px-5 py-4 rounded-lg text-[0.92rem]">
-            <p className="font-medium mb-1">Could not fetch live guide from backend.</p>
-            <p>{error}</p>
-            <p className="mt-2">
-              <Link to="/offline" className="underline font-medium">
-                Check saved offline guides
+          <NoticeBanner
+            tone="success"
+            action={
+              <Link to="/offline" className="text-[14px] font-semibold text-[#0E4F4A] underline">
+                Open saved guides
               </Link>
-            </p>
-          </div>
+            }
+          >
+            {savedMsg}
+          </NoticeBanner>
         )}
+
+        {loading && <LoadingState message="Loading reviewed safety guide…" />}
+
+        {error && (
+          <NoticeBanner
+            tone="danger"
+            title="Could not load this guide right now"
+            action={
+              <Link to="/offline" className="btn-outline text-[14px]">
+                Saved offline guides
+              </Link>
+            }
+          >
+            {error}
+          </NoticeBanner>
+        )}
+
         {guide && !loading && (
-          <article className="space-y-10">
-            <div className="flex flex-wrap gap-4 text-[0.8rem] text-[#526762] pb-6 border-b border-[#C9D0C8]">
-              <span>Revision: {guide.revision}</span>
-              <span>Reviewed: {guide.reviewedOn}</span>
-              <span>Language: {guide.contentLang ?? guide.lang}</span>
+          <div className="space-y-8">
+            {/* Guide status pills */}
+            <div className="flex flex-wrap items-center gap-2.5">
+              <StatusPill tone="success" icon={<ShieldCheck size={14} />}>
+                Reviewed sources ({guide.sources.length})
+              </StatusPill>
+              <StatusPill tone="neutral">Updated {guide.reviewedOn}</StatusPill>
+              {guide.contentLang && guide.contentLang !== lang && (
+                <StatusPill tone="warning">
+                  Showing verified English version (translation pending review)
+                </StatusPill>
+              )}
+              <Link
+                to={`/assistant?q=${encodeURIComponent(`How should my family prepare for ${meta.shortTitle.en.toLowerCase()}?`)}`}
+                className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0E4F4A] hover:underline ml-auto"
+              >
+                <MessageSquare size={15} aria-hidden="true" />
+                Ask Saathi a question
+              </Link>
             </div>
 
-            <div className="divide-y divide-[#C9D0C8]">
-              {guide.sections.map((sec, idx) => (
-                <section key={sec.id} className="py-8 grid grid-cols-1 md:grid-cols-12 gap-6">
-                  <span className="md:col-span-1 font-display font-semibold text-[#526762] tabular-nums">
-                    {String(idx + 1).padStart(2, '0')}
+            {/* Clean Before / During / After Tabs */}
+            <div className="space-y-5">
+              <SegmentedTabs
+                tabs={tabMeta.map((t) => ({ id: t.id, label: t.label }))}
+                activeId={activeTab}
+                onChange={setActiveTab}
+                ariaLabel="Safety guide stages"
+              />
+
+              <div
+                role="tabpanel"
+                className="bg-white border border-[#DCE2DC] rounded-2xl p-6 sm:p-8 shadow-[0_2px_10px_rgba(12,48,42,0.04)] space-y-6"
+              >
+                <div className="flex items-center gap-3 pb-4 border-b border-[#ECEFE9]">
+                  <span
+                    className="w-11 h-11 rounded-xl flex items-center justify-center border shrink-0"
+                    style={{
+                      backgroundColor: meta.tintBg,
+                      color: meta.tintInk,
+                      borderColor: meta.tintBorder,
+                    }}
+                  >
+                    <HeroIcon size={21} aria-hidden="true" />
                   </span>
-                  <h2 className="md:col-span-4 heading-md text-[#0C302A]">{sec.title}</h2>
-                  <p className="md:col-span-7 text-[#526762] leading-relaxed">{sec.body}</p>
-                </section>
-              ))}
+                  <div>
+                    <h2 className="heading-md text-[#0C302A]">
+                      {tabMeta.find((t) => t.id === activeTab)?.label}
+                    </h2>
+                    <p className="text-[14.5px] text-[#526762]">
+                      {tabMeta.find((t) => t.id === activeTab)?.subtitle}
+                    </p>
+                  </div>
+                </div>
+
+                {currentSections.length === 0 ? (
+                  <p className="text-[#526762]">
+                    No additional steps listed under this tab. Check the other tabs or official sources below.
+                  </p>
+                ) : (
+                  <div className="space-y-6">
+                    {currentSections.map((sec) => {
+                      const steps = splitIntoSteps(sec.body);
+                      return (
+                        <div key={sec.id} className="space-y-3">
+                          {currentSections.length > 1 && (
+                            <h3 className="inline-flex items-center gap-2 font-display font-bold text-[18px] text-[#0C302A]">
+                              {sec.phase === 'first_aid' ? (
+                                <HeartPulse size={18} className="text-[#0E4F4A]" aria-hidden="true" />
+                              ) : (
+                                <Compass size={18} className="text-[#0E4F4A]" aria-hidden="true" />
+                              )}
+                              {sec.title}
+                            </h3>
+                          )}
+                          <ol className="space-y-3 list-none p-0 m-0">
+                            {steps.map((step, i) => (
+                              <li
+                                key={`${sec.id}-${i}`}
+                                className="flex items-start gap-3.5 p-4 rounded-xl bg-[#F8F8F6] border border-[#E5EAE5]"
+                              >
+                                <span className="w-7 h-7 rounded-full bg-[#E6F2ED] text-[#0E4F4A] font-display font-bold text-[13.5px] flex items-center justify-center shrink-0 mt-0.5 tabular-nums">
+                                  {i + 1}
+                                </span>
+                                <p className="text-[16px] leading-[1.6] text-[#0C302A]">
+                                  {step}
+                                </p>
+                              </li>
+                            ))}
+                          </ol>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
             </div>
 
+            {/* Verified sources */}
             {guide.sources.length > 0 && (
-              <section className="pt-8 border-t border-[#0C302A]">
-                <h2 className="heading-md text-[#0C302A] mb-4">Verified sources</h2>
-                <ul className="divide-y divide-[#C9D0C8]">
+              <section id="official-sources" className="bg-white border border-[#DCE2DC] rounded-2xl p-6 sm:p-7">
+                <h2 className="heading-md text-[#0C302A] mb-1">Official sources</h2>
+                <p className="text-[14.5px] text-[#526762] mb-4">
+                  Every step in this guide comes from the reviewed publications below.
+                </p>
+                <ul className="divide-y divide-[#ECEFE9]">
                   {guide.sources.map((src) => (
-                    <li key={src.id} className="py-3.5 flex flex-wrap justify-between gap-3 text-[0.92rem]">
-                      <span>
-                        <strong>{src.publisher}</strong> — {src.title} ({src.section}, checked {src.checkedOn})
-                      </span>
+                    <li
+                      key={src.id}
+                      className="py-3.5 flex flex-wrap items-center justify-between gap-3 text-[15px]"
+                    >
+                      <div className="min-w-0">
+                        <p className="font-semibold text-[#0C302A]">{src.publisher}</p>
+                        <p className="text-[14px] text-[#526762]">
+                          {src.title} · Checked {src.checkedOn}
+                        </p>
+                      </div>
                       <a
                         href={src.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#0E4F4A] inline-flex items-center gap-1 underline underline-offset-4"
+                        className="inline-flex items-center gap-1 text-[14px] font-semibold text-[#0E4F4A] hover:underline shrink-0"
                       >
-                        Source <ArrowUpRight size={13} />
+                        View source <ExternalLink size={14} aria-hidden="true" />
                       </a>
                     </li>
                   ))}
                 </ul>
               </section>
             )}
-          </article>
+
+            {/* Switch to another disaster */}
+            <section className="pt-2">
+              <p className="text-[14.5px] font-semibold text-[#526762] mb-3">
+                Explore other safety guides
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {DISASTER_LIST.filter((d) => d.hazard !== validHazard).map((d) => {
+                  const Icon = d.icon;
+                  return (
+                    <Link
+                      key={d.hazard}
+                      to={`/guides/${d.hazard}`}
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#DCE2DC] hover:border-[#0E4F4A] text-[14.5px] font-medium text-[#0C302A] transition-colors"
+                    >
+                      <Icon size={15} className="text-[#0E4F4A]" aria-hidden="true" />
+                      {d.shortTitle[lang]}
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
+          </div>
         )}
       </div>
     </PageTransition>

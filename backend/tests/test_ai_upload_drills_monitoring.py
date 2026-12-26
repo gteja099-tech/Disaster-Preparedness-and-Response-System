@@ -145,7 +145,8 @@ def test_drills_and_claim_checker(client: TestClient) -> None:
     drill = client.post(f"/plans/{pid}/drills", json={"scenario": "network"}, headers=headers)
     assert drill.status_code == 201
     did = drill.json()["id"]
-    assert len(drill.json()["gaps"]) >= 1
+    assert drill.json()["gaps"] >= 1
+    assert len(drill.json()["gapItems"]) >= 1
 
     listed = client.get(f"/plans/{pid}/drills")
     assert listed.status_code == 200

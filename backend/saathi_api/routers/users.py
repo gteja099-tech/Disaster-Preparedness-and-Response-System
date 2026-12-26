@@ -13,4 +13,6 @@ router = APIRouter(prefix="/users", tags=["users"])
 @router.get("/me", response_model=UserResponse)
 async def read_user_profile(user: dict[str, str] = Depends(get_current_user)) -> UserResponse:
     """Return authenticated user profile."""
-    return UserResponse(id=user["id"], email=user["email"])
+    email = user["email"]
+    name = user.get("name") or (email.split("@", 1)[0] if email else "Member")
+    return UserResponse(id=user["id"], email=email, name=name)

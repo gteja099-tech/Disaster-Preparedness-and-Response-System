@@ -27,11 +27,13 @@ from .repositories import (
     SessionRepository,
     UserRepository,
 )
+from .safety_repository import SAFETY_COLLECTION_NAMES, SafetyRepository, ensure_safety_indexes
+from .admin_sim_repository import ADMIN_SIM_COLLECTION_NAMES, AdminSimRepository, ensure_admin_sim_indexes
 from .settings import DatabaseSettings, Settings, coerce_settings
 from .validators import MAX_DRILL_RUNS, MAX_INVENTORY_ITEMS
 
 
-COLLECTION_NAMES: tuple[str, ...] = ("users", "sessions", "plans")
+COLLECTION_NAMES: tuple[str, ...] = ("users", "sessions", "plans") + SAFETY_COLLECTION_NAMES + ADMIN_SIM_COLLECTION_NAMES
 
 
 class SaathiStore:
@@ -51,6 +53,8 @@ class SaathiStore:
         self.checklists = ChecklistRepository(db["plans"])
         self.inventory = InventoryRepository(db["plans"])
         self.drills = DrillRepository(db["plans"])
+        self.safety = SafetyRepository(db)
+        self.admin_sim = AdminSimRepository(db)
         if init_schema:
             from .init_db import init_database
 
@@ -67,14 +71,25 @@ class SaathiStore:
         return init_database(self._conn.database)
 
     # --- Users ---
-    def create_user(self, email: str, password_hash: str) -> dict[str, Any]:
-        return self.users.create_user(email, password_hash)
+    def create_user(
+        self,
+        email: str,
+        password_hash: str,
+        name: str | None = None,
+    ) -> dict[str, Any]:
+        return self.users.create_user(email, password_hash, name=name)
+
+    def delete_user(self, user_id: str) -> bool:
+        return self.users.delete_user(user_id)
 
     def find_user(self, email: str) -> dict[str, Any] | None:
         return self.users.find_user(email)
 
     def get_user(self, user_id: str) -> dict[str, Any] | None:
         return self.users.get_user(user_id)
+
+    def set_user_role(self, user_id: str, role: str) -> bool:
+        return self.users.set_user_role(user_id, role)
 
     # --- Sessions ---
     def put_session(self, token_hash: str, session: dict[str, Any]) -> dict[str, Any]:

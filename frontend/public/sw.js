@@ -6,10 +6,11 @@
  *
  * Network-only (NEVER cached):
  * - /api/v1/plans*, /api/v1/auth*, /api/v1/alerts*, /api/v1/chat*,
- *   /api/v1/claims*, /api/v1/documents*, all non-GET mutations.
+ *   /api/v1/claims*, /api/v1/documents*, /api/v1/admin*, /api/v1/exercises*,
+ *   /api/v1/push*, all non-GET mutations.
  */
 
-const SHELL_VERSION = 'saathi-shell-v4';
+const SHELL_VERSION = 'saathi-shell-v5';
 const CONTENT_CACHE = 'saathi-public-guides-v1';
 
 const SHELL_ALLOWLIST = new Set([
@@ -26,6 +27,10 @@ function isNetworkOnlyPath(pathname, method) {
   if (pathname.startsWith('/api/v1/claims')) return true;
   if (pathname.startsWith('/api/v1/documents')) return true;
   if (pathname.startsWith('/api/v1/upload')) return true;
+  if (pathname.startsWith('/api/v1/admin')) return true;
+  if (pathname.startsWith('/api/v1/exercises')) return true;
+  if (pathname.startsWith('/api/v1/push')) return true;
+  if (pathname.startsWith('/api/v1/families')) return true;
   return false;
 }
 
@@ -161,4 +166,83 @@ self.addEventListener('message', (event) => {
       })
     );
   }
+});
+
+// Unified Web Push handler (Firebase Cloud Messaging / standard Web Push)
+// Reuses the existing PWA service worker so there are no conflicting registrations.
+self.addEventListener('push', (event) => {
+  let payload = {};
+  try {
+    payload = event.data ? event.data.json() : {};
+  } catch {
+    payload = { notification: { title: 'SIMULATION — Saathi Exercise', body: event.data?.text() || '' } };
+  }
+  const notif = payload.notification || {};
+  const data = payload.data || {};
+  const title = notif.title || data.title || 'SIMULATION — Saathi Exercise';
+  const body =
+    notif.body ||
+    data.body ||
+    'Tap to review disaster exercise precautions and confirm your safety. No real emergency.';
+  const url = data.url || (data.exerciseId ? `/exercise/${data.exerciseId}` : '/notifications');
+  const tag = data.exerciseId ? `saathi-sim-${data.exerciseId}` : 'saathi-sim-alert';
+
+  event.waitUntil(
+    (async () => {
+      await self.registration.showNotification(title, {
+        body,
+        icon: notif.icon || '/icon.svg',
+        badge: '/icon.svg',
+        tag,
+        requireInteraction: true,
+        data: {
+          url,
+          notificationId: data.notificationId || '',
+          exerciseId: data.exerciseId || '',
+          simulation: data.simulation === 'true' || title.startsWith('SIMULATION'),
+        },
+      });
+    })()
+  );
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const data = event.notification.data || {};
+  const targetUrl = typeof data.url === 'string' && data.url.startsWith('/') ? data.url : '/notifications';
+  const notificationId = data.notificationId;
+
+  event.waitUntil(
+    (async () => {
+      // Best-effort open tracking when same-origin session cookie is valid
+      if (notificationId) {
+        try {
+          const csrfRes = await fetch('/api/v1/auth/csrf', { credentials: 'include', cache: 'no-store' });
+          if (csrfRes.ok) {
+            const csrf = await csrfRes.json();
+            await fetch(`/api/v1/push/${encodeURIComponent(notificationId)}/opened`, {
+              method: 'POST',
+              credentials: 'include',
+              headers: { [csrf.headerName]: csrf.token },
+            });
+          }
+        } catch {
+          // Ignore network errors when opening notification offline
+        }
+      }
+      const allClients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+      for (const client of allClients) {
+        if ('focus' in client && client.url.startsWith(self.location.origin)) {
+          await client.focus();
+          if ('navigate' in client) {
+            await client.navigate(targetUrl);
+          }
+          return;
+        }
+      }
+      if (self.clients.openWindow) {
+        await self.clients.openWindow(targetUrl);
+      }
+    })()
+  );
 });

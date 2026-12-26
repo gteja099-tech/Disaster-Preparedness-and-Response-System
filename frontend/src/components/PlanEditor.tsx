@@ -19,7 +19,7 @@ interface PlanEditorProps {
   saving: boolean;
   errorMsg: string | null;
   statusMsg: string | null;
-  onSave: (nextInput: PlanInput) => Promise<void>;
+  onSave: (nextInput: PlanInput, confirmReset?: boolean) => Promise<void>;
   onCancel: () => void;
 }
 
@@ -79,7 +79,7 @@ export function PlanEditor({
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (hazardChanged && !hazardWarningAccepted) return;
-    await onSave(draft);
+    await onSave(draft, hazardChanged && hazardWarningAccepted);
   }
 
   return (

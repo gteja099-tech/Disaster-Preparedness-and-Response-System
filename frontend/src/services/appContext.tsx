@@ -36,11 +36,14 @@ interface AppContextValue {
   online: boolean;
   user: AuthUser | null;
   authChecked: boolean;
+  plansLoaded: boolean;
   demoMode: boolean;
   plans: Plan[];
   activePlan: Plan | null;
   setActivePlanId: (id: string) => void;
   alerts: OfficialAlert[];
+  alertsStatus: string | null;
+  alertsNotice: string | null;
   alertsError: string | null;
   backendReachable: boolean | null;
   lastError: string | null;
@@ -50,7 +53,7 @@ interface AppContextValue {
   logout: () => Promise<void>;
   loadDevPreview: (account: 'A' | 'B') => void;
   createPlan: (payload: CreatePlanPayload) => Promise<Plan>;
-  updatePlan: (id: string, version: number, input: PlanInput) => Promise<Plan>;
+  updatePlan: (id: string, version: number, input: PlanInput, confirmReset?: boolean) => Promise<Plan>;
   deletePlan: (id: string) => Promise<void>;
   toggleChecklistItem: (planId: string, itemId: string, version: number, done: boolean) => Promise<Plan>;
   refreshPlan: (planId: string) => Promise<Plan | null>;
@@ -69,10 +72,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
   );
   const [user, setUser] = useState<AuthUser | null>(null);
   const [authChecked, setAuthChecked] = useState(false);
+  const [plansLoaded, setPlansLoaded] = useState(false);
   const [demoMode, setDemoMode] = useState(false);
   const [plans, setPlans] = useState<Plan[]>([]);
   const [activePlanId, setActivePlanId] = useState<string | null>(null);
   const [alerts, setAlerts] = useState<OfficialAlert[]>([]);
+  const [alertsStatus, setAlertsStatus] = useState<string | null>(null);
+  const [alertsNotice, setAlertsNotice] = useState<string | null>(null);
   const [alertsError, setAlertsError] = useState<string | null>(null);
   const [backendReachable, setBackendReachable] = useState<boolean | null>(null);
   const [lastError, setLastError] = useState<string | null>(null);
@@ -97,16 +103,20 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
     api
       .getMe(controller.signal)
-      .then((me) => {
+      .then(async (me) => {
+        try {
+          const res = await api.listPlans(controller.signal);
+          setPlans(res.items);
+          if (res.items[0]) setActivePlanId(res.items[0].id);
+        } catch {
+          setPlans([]);
+        }
         setUser(me);
-        return api.listPlans(controller.signal);
-      })
-      .then((res) => {
-        setPlans(res.items);
-        if (res.items[0]) setActivePlanId(res.items[0].id);
+        setPlansLoaded(true);
       })
       .catch(() => {
         setUser(null);
+        setPlansLoaded(true);
       })
       .finally(() => setAuthChecked(true));
 
@@ -118,15 +128,21 @@ export function AppProvider({ children }: { children: ReactNode }) {
       const target = loc ?? locationId;
       if (demoMode) {
         setAlerts(SYNTHETIC_ALERTS);
+        setAlertsStatus('demo');
+        setAlertsNotice('Showing synthetic preview alerts.');
         setAlertsError(null);
         return;
       }
       try {
         const res = await api.getAlerts(target);
         setAlerts(res.items);
+        setAlertsStatus(res.status ?? null);
+        setAlertsNotice(res.notice ?? null);
         setAlertsError(null);
       } catch (err) {
         setAlerts([]);
+        setAlertsStatus('unavailable');
+        setAlertsNotice(null);
         setAlertsError(describeApiError(err));
       }
     },
@@ -142,6 +158,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const res = await api.listPlans();
     setPlans(res.items);
     setActivePlanId(res.items[0]?.id ?? null);
+    setPlansLoaded(true);
   }, []);
 
   const register = useCallback(async (name: string, email: string, password: string) => {
@@ -152,6 +169,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setBackendReachable(true);
     setPlans([]);
     setActivePlanId(null);
+    setPlansLoaded(true);
   }, []);
 
   const logout = useCallback(async () => {
@@ -175,6 +193,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setSelectedHazard(nextPlan.input.hazard);
     setPlans([nextPlan]);
     setActivePlanId(nextPlan.id);
+    setPlansLoaded(true);
     setAlerts(SYNTHETIC_ALERTS);
     setLastError(null);
   }, []);
@@ -213,7 +232,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   );
 
   const updatePlan = useCallback(
-    async (id: string, version: number, input: PlanInput): Promise<Plan> => {
+    async (id: string, version: number, input: PlanInput, confirmReset = false): Promise<Plan> => {
       if (demoMode) {
         const current = plans.find((p) => p.id === id);
         if (!current) throw new ApiError(404, { code: 'NOT_FOUND' }, 'Plan not found');
@@ -227,7 +246,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         replacePlanInState(updated);
         return updated;
       }
-      const updated = await api.updatePlan(id, version, input);
+      const updated = await api.updatePlan(id, version, input, confirmReset);
       replacePlanInState(updated);
       return updated;
     },
@@ -305,11 +324,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
     online,
     user,
     authChecked,
+    plansLoaded,
     demoMode,
     plans,
     activePlan,
     setActivePlanId,
     alerts,
+    alertsStatus,
+    alertsNotice,
     alertsError,
     backendReachable,
     lastError,

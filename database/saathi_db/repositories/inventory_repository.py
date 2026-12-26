@@ -224,19 +224,28 @@ class InventoryRepository:
         total_owned_inventory_paise = 0
         estimated_gap_paise = 0
         ready_item_count = 0
+        missing_price_count = 0
         by_priority: dict[str, dict[str, int]] = {}
 
         for item in items:
             owned = int(item.get("ownedUnits", 0))
             needed = int(item.get("neededUnits", 0))
-            unit_price = int(item.get("unitPricePaise", 0))
+            raw_price = item.get("unitPricePaise")
+            unit_price = int(raw_price) if raw_price is not None else None
             priority = str(item.get("priority", "medium"))
 
             missing = max(0, needed - owned)
-            required_paise = needed * unit_price
-            owned_capped_paise = min(owned, needed) * unit_price
-            owned_total_paise = owned * unit_price
-            gap_paise = missing * unit_price
+            if unit_price is None:
+                missing_price_count += 1
+                required_paise = 0
+                owned_capped_paise = 0
+                owned_total_paise = 0
+                gap_paise = 0
+            else:
+                required_paise = needed * unit_price
+                owned_capped_paise = min(owned, needed) * unit_price
+                owned_total_paise = owned * unit_price
+                gap_paise = missing * unit_price
 
             total_owned_units += owned
             total_needed_units += needed
@@ -275,5 +284,6 @@ class InventoryRepository:
             "totalOwnedValuePaise": total_owned_value_paise,
             "totalOwnedInventoryPaise": total_owned_inventory_paise,
             "estimatedGapPaise": estimated_gap_paise,
+            "missingPriceCount": missing_price_count,
             "byPriority": by_priority,
         }

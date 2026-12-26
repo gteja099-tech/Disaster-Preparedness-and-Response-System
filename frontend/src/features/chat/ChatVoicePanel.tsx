@@ -67,6 +67,7 @@ export function ChatVoicePanel({
   const [locationId, setLocationId] = useState<LocationId>(defaultLocationId);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [draft, setDraft] = useState('');
+  const [allowCloud, setAllowCloud] = useState(false);
   const [busy, setBusy] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -115,7 +116,7 @@ export function ChatVoicePanel({
         hazard,
         locationId,
         lang,
-        allowCloud: false,
+        allowCloud,
       });
       setMessages((prev) => [
         ...prev,
@@ -278,6 +279,18 @@ export function ChatVoicePanel({
           </select>
         </div>
       </div>
+
+      {/* Cloud AI consent toggle (opt-in) */}
+      <label className="checkbox-row" style={{ marginBottom: '0.65rem' }}>
+        <input
+          type="checkbox"
+          checked={allowCloud}
+          onChange={(e) => setAllowCloud(e.target.checked)}
+        />
+        <span className="small">
+          Allow Groq Cloud AI to rephrase answers from retrieved official sources (personal phone numbers and emails are redacted before sending). Leave unchecked for local-only extractive guidance.
+        </span>
+      </label>
 
       {/* Explicit voice disclosure & opt-in */}
       {recognitionSupported && (

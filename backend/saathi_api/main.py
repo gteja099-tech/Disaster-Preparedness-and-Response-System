@@ -14,12 +14,14 @@ from saathi_api.exceptions import register_exception_handlers
 from saathi_api.metrics import render_metrics, set_dependency_status
 from saathi_api.middleware.security import SaathiContextMiddleware
 from saathi_api.routers import (
+    admin_portal,
     alerts,
     auth,
     chat,
     checklist,
     claims,
     drills,
+    family_safety,
     guides,
     inventory,
     plans,
@@ -32,6 +34,12 @@ from saathi_api.services.alerts import AlertsService
 from saathi_api.services.catalog import CatalogService
 from saathi_api.services.chat import ChatService
 from saathi_api.services.executor import BoundedExecutor
+from saathi_api.services.facilities import EmergencyFacilitiesService
+from saathi_api.services.fcm import FcmPushService
+from saathi_api.services.realtime import FamilyRealtimeHub
+from saathi_api.services.sachet import SachetAlertClient
+from saathi_api.services.safety_engine import SafetyNetworkEngine
+from saathi_api.services.sms import SmsService
 from saathi_api.settings import Settings
 
 logger = logging.getLogger("saathi_api.main")
@@ -61,7 +69,7 @@ def create_app(
     @asynccontextmanager
     async def lifespan(application: FastAPI):
         executor = BoundedExecutor(max_workers=cfg.max_worker_threads)
-        catalog = CatalogService(cfg.catalog_path)
+        catalog = CatalogService(cfg.catalog_path, cfg.source_registry_path)
         alerts_service = AlertsService(
             catalog=catalog,
             provider_url=cfg.alerts_provider_url,
@@ -70,6 +78,35 @@ def create_app(
             stale_after_seconds=cfg.alerts_stale_after_seconds,
         )
         chat_service = ChatService(catalog=catalog, executor=executor)
+        realtime_hub = FamilyRealtimeHub()
+        sachet_client = SachetAlertClient(
+            rss_url=cfg.sachet_rss_url,
+            timeout_seconds=cfg.alerts_timeout_seconds,
+            enabled=cfg.sachet_enabled,
+        )
+        sms_service = SmsService(
+            enabled=cfg.sms_enabled,
+            provider=cfg.sms_provider,
+            api_key=cfg.sms_api_key,
+            sender_id=cfg.sms_sender_id,
+            template_id=cfg.sms_template_id,
+            entity_id=cfg.sms_entity_id,
+        )
+        safety_engine = SafetyNetworkEngine(
+            catalog=catalog,
+            sachet=sachet_client,
+            sms=sms_service,
+            hub=realtime_hub,
+        )
+        facilities_service = EmergencyFacilitiesService(
+            overpass_url=cfg.overpass_url,
+            timeout_seconds=cfg.alerts_timeout_seconds,
+        )
+        fcm_service = FcmPushService(
+            enabled=cfg.fcm_enabled,
+            credentials_path=cfg.firebase_credentials_path,
+            credentials_json=cfg.firebase_service_account_json,
+        )
 
         resolved_store = store
         owns_store = False
@@ -100,12 +137,58 @@ def create_app(
         application.state.catalog = catalog
         application.state.alerts = alerts_service
         application.state.chat_service = chat_service
+        application.state.realtime_hub = realtime_hub
+        application.state.sachet_client = sachet_client
+        application.state.sms_service = sms_service
+        application.state.safety_engine = safety_engine
+        application.state.facilities_service = facilities_service
+        application.state.fcm_service = fcm_service
         application.state.store = resolved_store
         application.state.engine = resolved_engine
+
+        # Non-blocking background sync loop when not in unit test mode
+        import asyncio
+
+        bg_task: asyncio.Task[None] | None = None
+        if cfg.environment != "test" and cfg.sachet_enabled and resolved_store is not None:
+            async def _monitor_loop() -> None:
+                while True:
+                    try:
+                        await safety_engine.sync_sachet_alerts(resolved_store)
+                        safety_repo = getattr(resolved_store, "safety", None)
+                        if safety_repo is not None:
+                            monitored = await executor.run(safety_repo.list_all_monitored_locations, is_demo=False)
+                            for sl in monitored:
+                                coords = (sl.get("location") or {}).get("coordinates") or []
+                                if len(coords) == 2:
+                                    await safety_engine.evaluate_point_against_alerts(
+                                        resolved_store,
+                                        user_id=sl["ownerId"],
+                                        display_name="Monitored location",
+                                        lon=coords[0],
+                                        lat=coords[1],
+                                        target_type="saved",
+                                        target_id=sl["id"],
+                                        label=sl.get("label"),
+                                        district_hint=sl.get("district") or sl.get("areaName"),
+                                    )
+                    except asyncio.CancelledError:
+                        break
+                    except Exception:
+                        logger.debug("Background monitor cycle skipped", exc_info=True)
+                    await asyncio.sleep(max(60, cfg.alert_poll_interval_seconds))
+
+            bg_task = asyncio.create_task(_monitor_loop())
 
         try:
             yield
         finally:
+            if bg_task is not None:
+                bg_task.cancel()
+                try:
+                    await bg_task
+                except asyncio.CancelledError:
+                    pass
             if owns_engine and resolved_engine is not None and hasattr(resolved_engine, "close"):
                 try:
                     await executor.run(resolved_engine.close)
@@ -155,6 +238,8 @@ def create_app(
     application.include_router(inventory.router)
     application.include_router(drills.router)
     application.include_router(claims.router)
+    application.include_router(family_safety.router)
+    application.include_router(admin_portal.router)
 
     @application.get("/health", response_model=HealthResponse, tags=["monitoring"])
     async def health() -> HealthResponse:
@@ -186,6 +271,7 @@ def create_app(
         set_dependency_status("content", content_status)
         set_dependency_status("alerts", alerts_status)
 
+        # Production safety: never report ok if no valid catalog guides are loaded.
         if content_status == "unavailable":
             overall = "unavailable"
         elif db_status != "ok" or ai_status != "ok":

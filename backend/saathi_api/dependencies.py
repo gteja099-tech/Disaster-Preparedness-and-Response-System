@@ -7,7 +7,7 @@ from typing import Any
 from fastapi import Header, Request
 
 from saathi_api.exceptions import ApiError
-from saathi_api.security import constant_time_equals
+from saathi_api.security import constant_time_equals, hash_token
 from saathi_api.services.alerts import AlertsService
 from saathi_api.services.catalog import CatalogService
 from saathi_api.services.chat import ChatService
@@ -57,6 +57,14 @@ def get_current_user(request: Request) -> dict[str, str]:
     return user
 
 
+def require_admin(request: Request) -> dict[str, str]:
+    """Strictly require platform ADMIN role loaded server-side from MongoDB."""
+    user = get_current_user(request)
+    if str(user.get("role") or "USER").upper() != "ADMIN":
+        raise ApiError(403, "ADMIN_REQUIRED", "Platform administrator permission is required.")
+    return user
+
+
 def require_csrf(
     request: Request,
     x_csrf_token: str | None = Header(default=None, alias="X-CSRF-Token"),
@@ -65,6 +73,10 @@ def require_csrf(
     cookie_token = request.cookies.get(settings.csrf_cookie_name)
     if not cookie_token or not x_csrf_token or not constant_time_equals(cookie_token, x_csrf_token):
         raise ApiError(403, "INVALID_CSRF", "Missing or invalid CSRF token.")
+    session_csrf_hash = getattr(request.state, "session_csrf_hash", None)
+    if session_csrf_hash:
+        if not constant_time_equals(hash_token(x_csrf_token), str(session_csrf_hash)):
+            raise ApiError(403, "INVALID_CSRF", "CSRF token does not match the active session.")
 
 
 def require_metrics_auth(
@@ -72,7 +84,7 @@ def require_metrics_auth(
     authorization: str | None = Header(default=None, alias="Authorization"),
 ) -> None:
     settings: Settings = request.app.state.settings
-    if authorization and authorization.startswith("Bearer "):
+    if settings.metrics_token and authorization and authorization.startswith("Bearer "):
         token = authorization[len("Bearer "):].strip()
         if constant_time_equals(token, settings.metrics_token):
             return

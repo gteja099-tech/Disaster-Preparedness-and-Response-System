@@ -208,6 +208,11 @@ class AlertsService:
             if expires_raw and self._is_expired(str(expires_raw), now):
                 continue
 
+            headline = str(item.get("headline") or item.get("title") or "Official Advisory")
+            description = str(item.get("description") or item.get("summary") or "")
+            issuer = str(item.get("issuer") or item.get("sourceName") or "Official Disaster Authority")
+            official_url = str(item.get("officialUrl") or item.get("sourceUrl") or "")
+            issued_at = str(item.get("issuedAt") or utc_iso(now))
             seen_ids.add(alert_id)
             valid.append(
                 {
@@ -215,12 +220,16 @@ class AlertsService:
                     "hazard": item_hazard or hazard or "severe_storm",
                     "locationId": item_loc or location_id,
                     "severity": str(item.get("severity", "advisory")),
-                    "headline": str(item.get("headline") or item.get("title") or "Official Advisory"),
-                    "description": str(item.get("description") or ""),
-                    "issuer": str(item.get("issuer") or "Official Disaster Authority"),
-                    "issuedAt": str(item.get("issuedAt") or utc_iso(now)),
+                    "headline": headline,
+                    "title": headline,
+                    "description": description,
+                    "summary": description,
+                    "issuer": issuer,
+                    "sourceName": issuer,
+                    "issuedAt": issued_at,
                     "expiresAt": str(expires_raw) if expires_raw else None,
-                    "officialUrl": str(item.get("officialUrl") or ""),
+                    "officialUrl": official_url,
+                    "sourceUrl": official_url,
                 }
             )
         return valid

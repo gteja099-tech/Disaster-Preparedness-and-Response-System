@@ -190,7 +190,12 @@ export const api = {
       { signal }
     ),
   getAlerts: (locationId: LocationId, signal?: AbortSignal) =>
-    request<{ items: OfficialAlert[] }>(
+    request<{
+      items: OfficialAlert[];
+      status?: string;
+      notice?: string;
+      officialUrl?: string;
+    }>(
       `/alerts?locationId=${encodeURIComponent(locationId)}`,
       { signal }
     ),
@@ -201,10 +206,10 @@ export const api = {
   listPlans: (signal?: AbortSignal) => request<{ items: Plan[] }>('/plans', { signal }),
   getPlan: (id: string, signal?: AbortSignal) =>
     request<Plan>(`/plans/${encodeURIComponent(id)}`, { signal }),
-  updatePlan: (id: string, version: number, input: PlanInput, signal?: AbortSignal) =>
+  updatePlan: (id: string, version: number, input: PlanInput, confirmReset = false, signal?: AbortSignal) =>
     request<Plan>(`/plans/${encodeURIComponent(id)}`, {
       method: 'PUT',
-      body: { version, input },
+      body: { version, input, confirmReset },
       signal,
     }),
   deletePlan: (id: string, signal?: AbortSignal) =>
@@ -281,10 +286,11 @@ export const api = {
       signal,
     }),
   // Uses POST /upload per FastAPI contract
-  simplifyDocument: (file: File, lang: Lang, signal?: AbortSignal) => {
+  simplifyDocument: (file: File, lang: Lang, consent = true, signal?: AbortSignal) => {
     const fd = new FormData();
     fd.append('file', file, file.name);
     fd.append('lang', lang);
+    fd.append('consent', consent ? 'true' : 'false');
     return request<DocSimplifyResponse>('/upload', {
       method: 'POST',
       formData: fd,

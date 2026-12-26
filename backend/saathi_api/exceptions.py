@@ -123,8 +123,49 @@ def register_exception_handlers(app: FastAPI) -> None:
             field_errors=field_errors,
         )
 
+    def _handle_store_error_response(request: Request, exc: Exception) -> JSONResponse | None:
+        code_attr = getattr(exc, "code", None)
+        if type(exc).__name__ == "StoreError" and isinstance(code_attr, str):
+            store_status_map = {
+                "NOT_FOUND": 404,
+                "CONFLICT": 409,
+                "DUPLICATE": 409,
+                "INVALID": 400,
+                "UNAVAILABLE": 503,
+            }
+            status_code = store_status_map.get(code_attr, 500)
+            message = str(exc) if status_code < 500 else "Database service is temporarily unavailable."
+            return build_error_response(
+                request=request,
+                status_code=status_code,
+                code=code_attr,
+                message=message,
+            )
+        return None
+
+    try:
+        from saathi_db.exceptions import StoreError as _DbStoreError  # type: ignore[import-not-found]
+
+        @app.exception_handler(_DbStoreError)
+        async def handle_store_error(request: Request, exc: Exception) -> JSONResponse:
+            resp = _handle_store_error_response(request, exc)
+            if resp is not None:
+                return resp
+            return build_error_response(
+                request=request,
+                status_code=500,
+                code="INTERNAL_ERROR",
+                message="An unexpected internal error occurred.",
+            )
+    except ImportError:
+        pass
+
     @app.exception_handler(Exception)
     async def handle_unexpected_error(request: Request, exc: Exception) -> JSONResponse:
+        # Map saathi_db StoreError cleanly without coupling hard at import time.
+        resp = _handle_store_error_response(request, exc)
+        if resp is not None:
+            return resp
         logger.exception("Unhandled server error requestId=%s", _request_id(request))
         return build_error_response(
             request=request,

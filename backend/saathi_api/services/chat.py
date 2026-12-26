@@ -20,6 +20,24 @@ _URGENT_PATTERNS = re.compile(
 )
 
 
+_URGENT_HAZARD_HINTS: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"\b(fire|smoke|flames|burning)\b", re.IGNORECASE), "fire"),
+    (re.compile(r"\b(flood|drowning|rising water|submerged|waterlogged)\b", re.IGNORECASE), "flood"),
+    (re.compile(r"\b(earthquake|tremor|shaking|building collapsed|collapsed)\b", re.IGNORECASE), "earthquake"),
+    (re.compile(r"\b(landslide|mudslide|debris flow)\b", re.IGNORECASE), "landslide"),
+    (re.compile(r"\b(lightning|thunderstorm|storm)\b", re.IGNORECASE), "severe_storm"),
+    (re.compile(r"\b(cyclone|hurricane|storm surge)\b", re.IGNORECASE), "cyclone"),
+)
+
+
+def _detect_urgent_hazard(question: str, fallback_hazard: str) -> str | None:
+    """Infer hazard from urgent message text so unrelated dropdown advice is never appended."""
+    for pattern, detected in _URGENT_HAZARD_HINTS:
+        if pattern.search(question):
+            return detected
+    return fallback_hazard if fallback_hazard else None
+
+
 class ChatService:
     """Handles chat queries safely with deterministic safety gates."""
 
@@ -38,14 +56,19 @@ class ChatService:
     ) -> dict[str, Any]:
         # 1. Immediate danger detection BEFORE AI inference
         if _URGENT_PATTERNS.search(question):
-            helplines = self.catalog.get_helplines(location_id, hazard)
+            urgent_hazard = _detect_urgent_hazard(question, hazard)
+            helplines = self.catalog.get_helplines(location_id, urgent_hazard or hazard)
             numbers = ", ".join(
                 f"{h['name']}: {h['number']}" for h in helplines.get("items", [])[:3]
             )
-            guide = self.catalog.get_guide(hazard, location_id, lang)
-            during_steps = " ".join(step["text"] for step in guide.get("during", [])[:2])
+            guide = self.catalog.get_guide(urgent_hazard or hazard, location_id, lang)
+            # Only append hazard-specific steps when the hazard was explicitly matched in the urgent text
+            # (or matches the selected hazard safely); never append unrelated "stay indoors" cyclone text to a fire!
+            during_steps = ""
+            if urgent_hazard:
+                during_steps = " ".join(step["text"] for step in guide.get("during", [])[:2])
             source_ids = [s["id"] for s in guide.get("sources", [])]
-            CHAT_TOTAL.labels(mode="urgent", hazard=hazard).inc()
+            CHAT_TOTAL.labels(mode="urgent", hazard=urgent_hazard or hazard).inc()
             return {
                 "mode": "urgent",
                 "contentLang": guide["contentLang"],

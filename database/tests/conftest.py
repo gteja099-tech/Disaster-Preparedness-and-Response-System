@@ -134,15 +134,24 @@ def make_sample_drill(
 @pytest.fixture()
 def mongo_env():
     """Provide an isolated disposable MongoDB database, skipped if unreachable."""
+    try:
+        from dotenv import load_dotenv
+        from pathlib import Path
+
+        root_env = Path(__file__).resolve().parents[2] / ".env"
+        if root_env.is_file():
+            load_dotenv(dotenv_path=root_env, override=False)
+    except Exception:
+        pass
     uri = os.getenv("TEST_MONGODB_URI") or os.getenv("MONGODB_URI") or "mongodb://127.0.0.1:27017"
     db_name = f"saathi_test_{uuid.uuid4().hex[:12]}"
     require_mongo = os.getenv("SAATHI_REQUIRE_MONGO", "").strip() == "1"
 
     probe = MongoClient(
         uri,
-        serverSelectionTimeoutMS=1500,
-        connectTimeoutMS=1500,
-        socketTimeoutMS=5000,
+        serverSelectionTimeoutMS=8000,
+        connectTimeoutMS=8000,
+        socketTimeoutMS=15000,
         tz_aware=True,
     )
     try:
@@ -158,9 +167,9 @@ def mongo_env():
         mongodb_uri=uri,
         mongodb_db=db_name,
         app_env="test",
-        server_selection_timeout_ms=3000,
-        connect_timeout_ms=3000,
-        socket_timeout_ms=5000,
+        server_selection_timeout_ms=8000,
+        connect_timeout_ms=8000,
+        socket_timeout_ms=15000,
     )
     store = open_store(settings)
     init_database(probe[db_name])
@@ -401,6 +410,8 @@ class InMemoryDatabase:
         }
 
     def __getitem__(self, name: str) -> InMemoryCollection:
+        if name not in self._cols:
+            self._cols[name] = InMemoryCollection(name)
         return self._cols[name]
 
     def command(self, name: str) -> dict[str, Any]:
