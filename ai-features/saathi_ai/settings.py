@@ -34,13 +34,13 @@ def _resolve_path(raw: str | Path | None, default: Path) -> Path:
     path = Path(raw)
     if path.is_absolute():
         return path.resolve()
+    cwd_candidate = (Path.cwd() / path).resolve()
     repo_candidate = (REPO_ROOT / path).resolve()
     pkg_candidate = (PACKAGE_ROOT / path).resolve()
-    if repo_candidate.exists():
-        return repo_candidate
-    if pkg_candidate.exists():
-        return pkg_candidate
-    return repo_candidate if str(raw).replace("\\", "/").lstrip("./").startswith("ai-features/") else pkg_candidate
+    for candidate in (cwd_candidate, repo_candidate, pkg_candidate):
+        if candidate.exists():
+            return candidate
+    return cwd_candidate if str(raw).replace("\\", "/").lstrip("./").startswith("ai-features/") else pkg_candidate
 
 
 class Settings(BaseModel):

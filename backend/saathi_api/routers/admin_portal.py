@@ -1279,8 +1279,19 @@ async def withdraw_exercise(
 
 
 # ------------------------------------------------------------------ #
-# Authenticated Admin WebSocket
+# Authenticated Admin WebSocket (Short-lived Ticket OR Same-Origin Cookie)
 # ------------------------------------------------------------------ #
+@router.post("/ws/tickets/admin", dependencies=[Depends(require_csrf)])
+async def issue_admin_ws_ticket(
+    request: Request,
+    admin: dict[str, str] = Depends(require_admin),
+) -> dict[str, Any]:
+    """Issue a 30-second single-use ticket for direct WSS admin dashboard sync."""
+    tickets = request.app.state.ws_tickets
+    ticket, ttl = tickets.issue(user_id=admin["id"], role="ADMIN", scope="admin_dashboard")
+    return {"ticket": ticket, "expiresIn": ttl}
+
+
 @router.websocket("/ws/admin/dashboard")
 async def admin_dashboard_ws(websocket: WebSocket) -> None:
     app = websocket.app
@@ -1288,23 +1299,37 @@ async def admin_dashboard_ws(websocket: WebSocket) -> None:
     store = getattr(app.state, "store", None)
     executor: BoundedExecutor = app.state.executor
     hub: FamilyRealtimeHub = app.state.realtime_hub
+    tickets = getattr(app.state, "ws_tickets", None)
 
     origin = websocket.headers.get("origin")
     if origin and origin not in settings.cors_origins:
         await websocket.close(code=4403, reason="Origin not allowed")
         return
 
-    token = websocket.cookies.get(settings.session_cookie_name)
-    if not token or store is None:
-        await websocket.close(code=4401, reason="Authentication required")
+    if store is None:
+        await websocket.close(code=4503, reason="Store unavailable")
         return
 
-    session = await executor.run(store.get_session, hash_token(token))
-    if not session or not session.get("userId"):
-        await websocket.close(code=4401, reason="Invalid session")
-        return
+    user_id: str | None = None
+    raw_ticket = websocket.query_params.get("ticket")
+    if raw_ticket and tickets is not None:
+        consumed = tickets.consume(raw_ticket, expected_scope="admin_dashboard")
+        if consumed is None:
+            await websocket.close(code=4401, reason="Invalid or expired ticket")
+            return
+        user_id = consumed[0]
+    else:
+        token = websocket.cookies.get(settings.session_cookie_name)
+        if not token:
+            await websocket.close(code=4401, reason="Authentication required")
+            return
+        session = await executor.run(store.get_session, hash_token(token))
+        if not session or not session.get("userId"):
+            await websocket.close(code=4401, reason="Invalid session")
+            return
+        user_id = str(session["userId"])
 
-    user = await executor.run(store.get_user, str(session["userId"]))
+    user = await executor.run(store.get_user, user_id)
     if not user or str(user.get("role") or "USER").upper() != "ADMIN":
         await websocket.close(code=4403, reason="Admin role required")
         return

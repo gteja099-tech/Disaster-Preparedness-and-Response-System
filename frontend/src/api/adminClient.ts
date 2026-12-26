@@ -1,9 +1,8 @@
 import { clearCsrfCache, fetchCsrfToken } from './client';
+import { API_BASE_URL, buildWsUrl } from '../config/apiConfig';
 import type { Hazard, Lang } from '../types/api';
 
-const API_BASE = (
-  (import.meta.env.VITE_API_BASE_URL as string | undefined) || '/api/v1'
-).replace(/\/$/, '');
+const API_BASE = API_BASE_URL;
 
 async function adminFetch<T>(
   path: string,
@@ -414,18 +413,37 @@ export function openAdminDashboardWebSocket(
   onEvent: (msg: { type: string; data: any }) => void,
   onStatusChange?: (connected: boolean) => void
 ): () => void {
-  const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-  const url = `${proto}//${window.location.host}/api/v1/ws/admin/dashboard`;
   let ws: WebSocket | null = null;
   let closed = false;
   let retryTimer: number | undefined;
   let pingTimer: number | undefined;
+  let attempt = 0;
 
-  function connect() {
+  function scheduleReconnect() {
+    if (closed) return;
+    const delayMs = Math.min(30_000, 2000 * Math.pow(2, attempt));
+    attempt = Math.min(attempt + 1, 5);
+    retryTimer = window.setTimeout(() => {
+      void connect();
+    }, delayMs);
+  }
+
+  async function connect() {
+    if (closed) return;
+    let ticket: string | null = null;
+    try {
+      const t = await adminFetch<{ ticket: string; expiresIn: number }>('/ws/tickets/admin', {
+        method: 'POST',
+      });
+      ticket = t.ticket;
+    } catch {
+      // Fall back to same-origin cookie auth in local dev if ticket fails transiently
+    }
     if (closed) return;
     try {
-      ws = new WebSocket(url);
+      ws = new WebSocket(buildWsUrl('/ws/admin/dashboard', ticket));
       ws.onopen = () => {
+        attempt = 0;
         onStatusChange?.(true);
         pingTimer = window.setInterval(() => {
           if (ws?.readyState === WebSocket.OPEN) ws.send('ping');
@@ -444,22 +462,18 @@ export function openAdminDashboardWebSocket(
       ws.onclose = () => {
         onStatusChange?.(false);
         if (pingTimer) window.clearInterval(pingTimer);
-        if (!closed) {
-          retryTimer = window.setTimeout(connect, 4000);
-        }
+        scheduleReconnect();
       };
       ws.onerror = () => {
         onStatusChange?.(false);
       };
     } catch {
       onStatusChange?.(false);
-      if (!closed) {
-        retryTimer = window.setTimeout(connect, 5000);
-      }
+      scheduleReconnect();
     }
   }
 
-  connect();
+  void connect();
   return () => {
     closed = true;
     onStatusChange?.(false);

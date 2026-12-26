@@ -36,7 +36,7 @@ from saathi_api.services.chat import ChatService
 from saathi_api.services.executor import BoundedExecutor
 from saathi_api.services.facilities import EmergencyFacilitiesService
 from saathi_api.services.fcm import FcmPushService
-from saathi_api.services.realtime import FamilyRealtimeHub
+from saathi_api.services.realtime import FamilyRealtimeHub, WsTicketManager
 from saathi_api.services.sachet import SachetAlertClient
 from saathi_api.services.safety_engine import SafetyNetworkEngine
 from saathi_api.services.sms import SmsService
@@ -79,6 +79,7 @@ def create_app(
         )
         chat_service = ChatService(catalog=catalog, executor=executor)
         realtime_hub = FamilyRealtimeHub()
+        ws_tickets = WsTicketManager(ttl_seconds=30.0)
         sachet_client = SachetAlertClient(
             rss_url=cfg.sachet_rss_url,
             timeout_seconds=cfg.alerts_timeout_seconds,
@@ -138,6 +139,7 @@ def create_app(
         application.state.alerts = alerts_service
         application.state.chat_service = chat_service
         application.state.realtime_hub = realtime_hub
+        application.state.ws_tickets = ws_tickets
         application.state.sachet_client = sachet_client
         application.state.sms_service = sms_service
         application.state.safety_engine = safety_engine
@@ -265,6 +267,10 @@ def create_app(
 
         content_status = catalog.health()
         alerts_status = alerts_svc.health()
+        if alerts_status == "unavailable" and cfg.sachet_enabled:
+            sachet_sync = str(getattr(application.state.safety_engine, "last_alert_sync_status", "") or "").lower()
+            if sachet_sync in {"ok", "not_modified"}:
+                alerts_status = "ok"
 
         set_dependency_status("database", db_status)
         set_dependency_status("ai", ai_status)

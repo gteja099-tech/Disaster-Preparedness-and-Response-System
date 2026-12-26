@@ -26,7 +26,9 @@ import type {
   ScenarioKey,
 } from '../types/api';
 
-const API_BASE = '/api/v1';
+import { API_BASE_URL } from '../config/apiConfig';
+
+const API_BASE = API_BASE_URL;
 
 export class ApiError extends Error {
   readonly status: number;

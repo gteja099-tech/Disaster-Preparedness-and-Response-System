@@ -12,13 +12,23 @@ _REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
 def _default_catalog_path() -> str:
-    """Resolve the official catalog path relative to repo root if available."""
-    return str(_REPO_ROOT / "ai-features" / "content" / "release" / "catalog.v1.json")
+    """Resolve the official catalog path relative to repo root or cwd."""
+    rel = Path("ai-features") / "content" / "release" / "catalog.v1.json"
+    for base in (_REPO_ROOT, Path.cwd()):
+        cand = base / rel
+        if cand.is_file():
+            return str(cand.resolve())
+    return str(_REPO_ROOT / rel)
 
 
 def _default_source_registry_path() -> str:
-    """Resolve the official source registry path relative to repo root."""
-    return str(_REPO_ROOT / "ai-features" / "content" / "sources" / "registry.json")
+    """Resolve the official source registry path relative to repo root or cwd."""
+    rel = Path("ai-features") / "content" / "sources" / "registry.json"
+    for base in (_REPO_ROOT, Path.cwd()):
+        cand = base / rel
+        if cand.is_file():
+            return str(cand.resolve())
+    return str(_REPO_ROOT / rel)
 
 
 class Settings(BaseSettings):
@@ -56,6 +66,14 @@ class Settings(BaseSettings):
     csrf_header_name: str = "X-CSRF-Token"
     session_ttl_seconds: int = 60 * 60 * 24 * 7  # 7 days
     cookie_secure: bool | None = None
+    cookie_samesite: Literal["lax", "strict", "none"] = Field(
+        default="lax",
+        validation_alias=AliasChoices("SAATHI_COOKIE_SAMESITE", "COOKIE_SAMESITE"),
+    )
+    trust_proxy_headers: bool = Field(
+        default=False,
+        validation_alias=AliasChoices("SAATHI_TRUST_PROXY_HEADERS", "TRUST_PROXY_HEADERS"),
+    )
 
     # Metrics authentication (Bearer token or authenticated session).
     # In production, SAATHI_METRICS_TOKEN must be set explicitly; no insecure default.

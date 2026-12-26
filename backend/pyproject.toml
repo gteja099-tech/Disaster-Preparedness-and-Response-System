@@ -21,6 +21,11 @@ dependencies = [
     "pypdf>=5.0.0",
     "pillow>=11.0.0",
     "anyio>=4.6.0",
+    "shapely>=2.0.0",
+    "defusedxml>=0.7.1",
+    "firebase-admin>=6.6.0",
+    "python-dotenv>=1.0.0",
+    "websockets>=13.0",
 ]
 
 [project.optional-dependencies]

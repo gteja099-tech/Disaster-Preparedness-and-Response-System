@@ -10,7 +10,7 @@
  *   /api/v1/push*, all non-GET mutations.
  */
 
-const SHELL_VERSION = 'saathi-shell-v5';
+const SHELL_VERSION = 'saathi-shell-v6';
 const CONTENT_CACHE = 'saathi-public-guides-v1';
 
 const SHELL_ALLOWLIST = new Set([
@@ -31,6 +31,12 @@ function isNetworkOnlyPath(pathname, method) {
   if (pathname.startsWith('/api/v1/exercises')) return true;
   if (pathname.startsWith('/api/v1/push')) return true;
   if (pathname.startsWith('/api/v1/families')) return true;
+  if (pathname.startsWith('/api/v1/locations')) return true;
+  if (pathname.startsWith('/api/v1/saved-locations')) return true;
+  if (pathname.startsWith('/api/v1/sos')) return true;
+  if (pathname.startsWith('/api/v1/checkins')) return true;
+  if (pathname.startsWith('/api/v1/notifications')) return true;
+  if (pathname.startsWith('/api/v1/ws')) return true;
   return false;
 }
 

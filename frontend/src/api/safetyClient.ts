@@ -1,28 +1,32 @@
-const API_BASE = (
-  (import.meta.env.VITE_API_BASE_URL as string | undefined) || '/api/v1'
-).replace(/\/$/, '');
+import { clearCsrfCache, fetchCsrfToken } from './client';
+import { API_BASE_URL, buildWsUrl } from '../config/apiConfig';
 
-function getCsrfToken(): string | null {
-  if (typeof document === 'undefined') return null;
-  const match = document.cookie.match(/(?:^|;\s*)saathi_csrf=([^;]+)/);
-  return match ? decodeURIComponent(match[1]) : null;
-}
+const API_BASE = API_BASE_URL;
 
-async function safetyFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
+async function safetyFetch<T>(path: string, init: RequestInit = {}, retryCsrf = true): Promise<T> {
   const method = (init.method || 'GET').toUpperCase();
+  const isMutation = !['GET', 'HEAD', 'OPTIONS'].includes(method);
   const headers = new Headers(init.headers);
   if (init.body && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json');
   }
-  if (!['GET', 'HEAD', 'OPTIONS'].includes(method)) {
-    const csrf = getCsrfToken();
-    if (csrf) headers.set('X-CSRF-Token', csrf);
+  if (isMutation) {
+    const csrf = await fetchCsrfToken();
+    headers.set(csrf.headerName, csrf.token);
   }
   const res = await fetch(`${API_BASE}${path}`, {
     ...init,
     headers,
     credentials: 'include',
+    cache: 'no-store',
   });
+  if (res.status === 403 && isMutation && retryCsrf) {
+    const preview = await res.clone().json().catch(() => ({}));
+    if (preview?.code === 'INVALID_CSRF') {
+      clearCsrfCache();
+      return safetyFetch<T>(path, init, false);
+    }
+  }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     const msg =
@@ -343,18 +347,38 @@ export function openFamilyWebSocket(
   familyId: string,
   onEvent: (msg: { type: string; familyId: string; data: any }) => void
 ): () => void {
-  const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-  const url = `${proto}//${window.location.host}/api/v1/ws/families/${familyId}`;
   let ws: WebSocket | null = null;
   let closed = false;
   let timer: number | undefined;
   let pingTimer: number | undefined;
+  let attempt = 0;
 
-  function connect() {
+  function scheduleReconnect() {
+    if (closed) return;
+    const delayMs = Math.min(30_000, 2000 * Math.pow(2, attempt));
+    attempt = Math.min(attempt + 1, 5);
+    timer = window.setTimeout(() => {
+      void connect();
+    }, delayMs);
+  }
+
+  async function connect() {
+    if (closed) return;
+    let ticket: string | null = null;
+    try {
+      const t = await safetyFetch<{ ticket: string; expiresIn: number }>(
+        `/ws/tickets/family/${encodeURIComponent(familyId)}`,
+        { method: 'POST' }
+      );
+      ticket = t.ticket;
+    } catch {
+      // Fallback to same-origin cookie auth in local dev
+    }
     if (closed) return;
     try {
-      ws = new WebSocket(url);
+      ws = new WebSocket(buildWsUrl(`/ws/families/${encodeURIComponent(familyId)}`, ticket));
       ws.onopen = () => {
+        attempt = 0;
         pingTimer = window.setInterval(() => {
           if (ws?.readyState === WebSocket.OPEN) ws.send('ping');
         }, 25000);
@@ -369,18 +393,14 @@ export function openFamilyWebSocket(
       };
       ws.onclose = () => {
         if (pingTimer) window.clearInterval(pingTimer);
-        if (!closed) {
-          timer = window.setTimeout(connect, 4000);
-        }
+        scheduleReconnect();
       };
     } catch {
-      if (!closed) {
-        timer = window.setTimeout(connect, 5000);
-      }
+      scheduleReconnect();
     }
   }
 
-  connect();
+  void connect();
   return () => {
     closed = true;
     if (timer) window.clearTimeout(timer);

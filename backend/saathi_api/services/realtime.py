@@ -5,11 +5,71 @@ from __future__ import annotations
 import asyncio
 from dataclasses import dataclass
 import logging
+import secrets
+import time
 from typing import Any
 
 from fastapi import WebSocket
 
 logger = logging.getLogger("saathi_api.realtime")
+
+
+@dataclass
+class _WsTicket:
+    user_id: str
+    role: str
+    scope: str
+    expires_at: float
+
+
+class WsTicketManager:
+    """Short-lived, single-use, scope-bound WebSocket connection tickets.
+
+    Allows cross-origin WSS clients (e.g. Vercel -> Render) to authenticate
+    without exposing permanent session tokens in URLs or relying on third-party
+    cookies during the WebSocket upgrade handshake.
+    """
+
+    def __init__(self, ttl_seconds: float = 30.0, max_pending: int = 2000) -> None:
+        self._ttl = ttl_seconds
+        self._max_pending = max_pending
+        self._tickets: dict[str, _WsTicket] = {}
+
+    def _prune(self, now: float) -> None:
+        expired = [k for k, v in self._tickets.items() if v.expires_at <= now]
+        for k in expired:
+            self._tickets.pop(k, None)
+
+    def issue(self, *, user_id: str, role: str, scope: str) -> tuple[str, int]:
+        now = time.monotonic()
+        self._prune(now)
+        if len(self._tickets) >= self._max_pending:
+            oldest_key = min(self._tickets, key=lambda k: self._tickets[k].expires_at)
+            self._tickets.pop(oldest_key, None)
+        raw = secrets.token_urlsafe(32)
+        self._tickets[raw] = _WsTicket(
+            user_id=user_id,
+            role=role,
+            scope=scope,
+            expires_at=now + self._ttl,
+        )
+        return raw, int(self._ttl)
+
+    def consume(self, raw_ticket: str | None, *, expected_scope: str) -> tuple[str, str] | None:
+        """Atomically consume a valid ticket bound to ``expected_scope``.
+
+        Returns ``(user_id, role)`` or ``None`` if invalid, expired, reused, or wrong scope.
+        """
+        if not raw_ticket:
+            return None
+        now = time.monotonic()
+        self._prune(now)
+        entry = self._tickets.pop(raw_ticket, None)
+        if entry is None or entry.expires_at <= now:
+            return None
+        if entry.scope != expected_scope:
+            return None
+        return entry.user_id, entry.role
 
 
 @dataclass

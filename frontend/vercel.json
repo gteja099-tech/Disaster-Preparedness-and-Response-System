@@ -1,8 +1,27 @@
 {
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/api/v1/:path*",
+      "destination": "https://YOUR-RENDER-SERVICE.onrender.com/:path*"
+    },
+    {
+      "source": "/((?!api/v1/).*)",
       "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/v1/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store" }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache" },
+        { "key": "Service-Worker-Allowed", "value": "/" }
+      ]
     }
   ]
 }

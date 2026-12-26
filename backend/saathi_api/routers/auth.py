@@ -45,25 +45,29 @@ def _display_name(user: dict[str, Any], email: str) -> str:
 
 
 def _set_session_cookie(response: Response, token: str, settings: Settings) -> None:
+    same_site = settings.cookie_samesite
+    secure = True if same_site == "none" else settings.use_secure_cookies
     response.set_cookie(
         key=settings.session_cookie_name,
         value=token,
         max_age=settings.session_ttl_seconds,
         httponly=True,
-        secure=settings.use_secure_cookies,
-        samesite="lax",
+        secure=secure,
+        samesite=same_site,
         path="/",
     )
 
 
 def _set_csrf_cookie(response: Response, token: str, settings: Settings) -> None:
+    same_site = settings.cookie_samesite
+    secure = True if same_site == "none" else settings.use_secure_cookies
     response.set_cookie(
         key=settings.csrf_cookie_name,
         value=token,
         max_age=settings.session_ttl_seconds,
         httponly=False,
-        secure=settings.use_secure_cookies,
-        samesite="lax",
+        secure=secure,
+        samesite=same_site,
         path="/",
     )
 
@@ -204,19 +208,21 @@ async def logout(
     token_hash = getattr(request.state, "session_token_hash", None)
     if token_hash:
         await executor.run(store.delete_session, token_hash)
+    same_site = settings.cookie_samesite
+    secure = True if same_site == "none" else settings.use_secure_cookies
     response.delete_cookie(
         key=settings.session_cookie_name,
         path="/",
         httponly=True,
-        secure=settings.use_secure_cookies,
-        samesite="lax",
+        secure=secure,
+        samesite=same_site,
     )
     response.delete_cookie(
         key=settings.csrf_cookie_name,
         path="/",
         httponly=False,
-        secure=settings.use_secure_cookies,
-        samesite="lax",
+        secure=secure,
+        samesite=same_site,
     )
     return LogoutResponse()
 

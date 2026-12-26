@@ -1365,8 +1365,24 @@ async def demo_reset(
 
 
 # ------------------------------------------------------------------ #
-# Authenticated WebSocket Endpoint
+# Authenticated WebSocket Endpoint (Short-lived Ticket OR Same-Origin Cookie)
 # ------------------------------------------------------------------ #
+@router.post("/ws/tickets/family/{family_id}", dependencies=[Depends(require_csrf)])
+async def issue_family_ws_ticket(
+    request: Request,
+    family_id: str,
+    user: dict[str, str] = Depends(get_current_user),
+    store: Any = Depends(get_store),
+    executor: BoundedExecutor = Depends(get_executor),
+) -> dict[str, Any]:
+    """Issue a 30-second single-use ticket for direct WSS family updates."""
+    repo = _safety(store)
+    await executor.run(_require_active_member, repo, family_id, user["id"])
+    tickets = request.app.state.ws_tickets
+    ticket, ttl = tickets.issue(user_id=user["id"], role=user.get("role", "USER"), scope=f"family:{family_id}")
+    return {"ticket": ticket, "expiresIn": ttl}
+
+
 @router.websocket("/ws/families/{family_id}")
 async def family_ws(websocket: WebSocket, family_id: str) -> None:
     app = websocket.app
@@ -1374,6 +1390,7 @@ async def family_ws(websocket: WebSocket, family_id: str) -> None:
     store = getattr(app.state, "store", None)
     executor: BoundedExecutor = app.state.executor
     hub: FamilyRealtimeHub = app.state.realtime_hub
+    tickets = getattr(app.state, "ws_tickets", None)
 
     # Origin validation
     origin = websocket.headers.get("origin")
@@ -1381,17 +1398,29 @@ async def family_ws(websocket: WebSocket, family_id: str) -> None:
         await websocket.close(code=4403, reason="Origin not allowed")
         return
 
-    token = websocket.cookies.get(settings.session_cookie_name)
-    if not token or store is None:
-        await websocket.close(code=4401, reason="Authentication required")
+    if store is None:
+        await websocket.close(code=4503, reason="Store unavailable")
         return
 
-    session = await executor.run(store.get_session, hash_token(token))
-    if not session or not session.get("userId"):
-        await websocket.close(code=4401, reason="Invalid session")
-        return
+    user_id: str | None = None
+    raw_ticket = websocket.query_params.get("ticket")
+    if raw_ticket and tickets is not None:
+        consumed = tickets.consume(raw_ticket, expected_scope=f"family:{family_id}")
+        if consumed is None:
+            await websocket.close(code=4401, reason="Invalid or expired ticket")
+            return
+        user_id = consumed[0]
+    else:
+        token = websocket.cookies.get(settings.session_cookie_name)
+        if not token:
+            await websocket.close(code=4401, reason="Authentication required")
+            return
+        session = await executor.run(store.get_session, hash_token(token))
+        if not session or not session.get("userId"):
+            await websocket.close(code=4401, reason="Invalid session")
+            return
+        user_id = str(session["userId"])
 
-    user_id = str(session["userId"])
     repo = getattr(store, "safety", None)
     if repo is None:
         await websocket.close(code=4503, reason="Safety store unavailable")

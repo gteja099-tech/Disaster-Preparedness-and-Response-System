@@ -22,9 +22,11 @@ if (-not (Test-Path "$RepoRoot\.venv\Scripts\python.exe")) {
 }
 
 $VenvPy = "$RepoRoot\.venv\Scripts\python.exe"
-Write-Host "Installing editable Python packages (database, backend, ai-features) ..."
+Write-Host "Installing editable Python packages (database, backend, ai-features — lightweight core) ..."
 & $VenvPy -m pip install --upgrade pip
 & $VenvPy -m pip install -e "$RepoRoot\database[dev]" -e "$RepoRoot\backend[dev]" -e "$RepoRoot\ai-features[dev]"
+Write-Host "Tip: To enable local dense FAISS embeddings (PyTorch, ~1.3 GB disk), run:" -ForegroundColor DarkGray
+Write-Host "  .venv\Scripts\python.exe -m pip install -e ai-features[embeddings]" -ForegroundColor DarkGray
 
 if (-not (Test-Path "$RepoRoot\.env")) {
     Copy-Item "$RepoRoot\.env.example" "$RepoRoot\.env"

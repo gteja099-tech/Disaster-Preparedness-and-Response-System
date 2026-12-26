@@ -17,10 +17,15 @@ from saathi_api.settings import Settings
 from saathi_api.utils.common import utc_now
 
 
-def _client_ip(request: Request) -> str:
-    forwarded = request.headers.get("X-Forwarded-For")
-    if forwarded:
-        return forwarded.split(",")[0].strip()
+def _client_ip(request: Request, trust_proxy_headers: bool = False) -> str:
+    if trust_proxy_headers:
+        forwarded = request.headers.get("X-Forwarded-For")
+        if forwarded:
+            # Take the rightmost untrusted hop added by the platform reverse proxy
+            # rather than blindly trusting a spoofable client-supplied leftmost entry.
+            parts = [p.strip() for p in forwarded.split(",") if p.strip()]
+            if parts:
+                return parts[-1]
     if request.client and request.client.host:
         return request.client.host
     return "unknown"
@@ -52,7 +57,7 @@ class SaathiContextMiddleware(BaseHTTPMiddleware):
 
         # Rate limiting
         if self.settings.rate_limit_enabled and request.url.path not in {"/health", "/metrics"}:
-            ip = _client_ip(request)
+            ip = _client_ip(request, trust_proxy_headers=self.settings.trust_proxy_headers)
             path = request.url.path
             if path.startswith("/auth/login") or path.startswith("/auth/register"):
                 bucket, limit = "auth", self.settings.rate_limit_auth_requests
@@ -120,6 +125,10 @@ class SaathiContextMiddleware(BaseHTTPMiddleware):
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["X-Frame-Options"] = "DENY"
         response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+        if path_label.startswith(
+            ("/auth", "/plans", "/admin", "/exercises", "/families", "/locations", "/saved-locations", "/sos", "/checkins", "/notifications", "/push", "/ws", "/chat", "/upload", "/claims")
+        ):
+            response.headers["Cache-Control"] = "no-store"
         if self.settings.is_production:
             response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
         return response
