@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Saathi icon">
+  <rect width="64" height="64" rx="14" fill="#0f5c5c"/>
+  <path d="M32 10L14 18v15c0 11.4 7.7 21.8 18 25 10.3-3.2 18-13.6 18-25V18L32 10z" fill="none" stroke="#e6f4f1" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M23 32l6 6 12-12" fill="none" stroke="#5eead4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

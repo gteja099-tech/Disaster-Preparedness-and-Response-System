@@ -10,8 +10,11 @@ from urllib.parse import urlsplit, urlunsplit
 
 from dotenv import load_dotenv
 from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pathlib import Path
 
 from .exceptions import INVALID, StoreError
+
+_REPO_ROOT = Path(__file__).resolve().parents[2]
 
 DEFAULT_MONGODB_URI = "mongodb://127.0.0.1:27017"
 DEFAULT_MONGODB_DB = "saathi"
@@ -111,7 +114,12 @@ class DatabaseSettings(BaseModel):
         override: bool = False,
     ) -> DatabaseSettings:
         """Load database settings from process environment (and optional .env file)."""
-        load_dotenv(dotenv_path=env_file, override=override)
+        resolved_env = env_file
+        if resolved_env is None:
+            candidate = _REPO_ROOT / ".env"
+            if candidate.is_file():
+                resolved_env = candidate
+        load_dotenv(dotenv_path=resolved_env, override=override)
         raw: dict[str, Any] = {
             "MONGODB_URI": os.getenv("MONGODB_URI", DEFAULT_MONGODB_URI),
             "MONGODB_DB": os.getenv("MONGODB_DB", DEFAULT_MONGODB_DB),

@@ -387,12 +387,17 @@ def validate_inventory_item(
 
     owned = require_strict_int(payload.get("ownedUnits", 0), "inventory.ownedUnits", min_value=0, max_value=1_000_000)
     needed = require_strict_int(payload.get("neededUnits", 0), "inventory.neededUnits", min_value=0, max_value=1_000_000)
-    unit_price = require_strict_int(
-        payload.get("unitPricePaise", 0),
-        "inventory.unitPricePaise",
-        min_value=0,
-        max_value=1_000_000_000,
-    )
+    raw_unit_price = payload.get("unitPricePaise", None)
+    unit_price: int | None
+    if raw_unit_price is None:
+        unit_price = None
+    else:
+        unit_price = require_strict_int(
+            raw_unit_price,
+            "inventory.unitPricePaise",
+            min_value=0,
+            max_value=1_000_000_000,
+        )
     priority_raw = require_non_empty_str(
         payload.get("priority", "medium"),
         "inventory.priority",
@@ -572,6 +577,8 @@ USER_JSON_SCHEMA: Final[dict[str, Any]] = {
         "additionalProperties": False,
         "properties": {
             "_id": {"bsonType": "string", "minLength": 1},
+            "name": {"bsonType": "string", "maxLength": 160},
+            "role": {"bsonType": "string", "enum": ["USER", "ADMIN"]},
             "email": {"bsonType": "string", "minLength": 3, "maxLength": MAX_EMAIL_LEN},
             "emailNormalized": {"bsonType": "string", "minLength": 3, "maxLength": MAX_EMAIL_LEN},
             "passwordHash": {"bsonType": "string", "minLength": 1, "maxLength": 1024},
@@ -723,7 +730,7 @@ PLAN_JSON_SCHEMA: Final[dict[str, Any]] = {
                         "version": {"bsonType": ["int", "long"], "minimum": 1},
                         "ownedUnits": {"bsonType": ["int", "long"], "minimum": 0},
                         "neededUnits": {"bsonType": ["int", "long"], "minimum": 0},
-                        "unitPricePaise": {"bsonType": ["int", "long"], "minimum": 0},
+                        "unitPricePaise": {"bsonType": ["int", "long", "null"], "minimum": 0},
                         "priority": {"enum": sorted(ALLOWED_PRIORITIES)},
                         "expiryDate": {"bsonType": ["string", "null"]},
                     },

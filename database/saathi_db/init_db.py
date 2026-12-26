@@ -57,6 +57,13 @@ def init_database(db: Database[dict[str, Any]]) -> dict[str, Any]:
         raise map_mongo_error(exc, context="collection schema initialization") from exc
 
     indexes = ensure_indexes(db)
+    from .safety_repository import ensure_safety_indexes
+
+    safety_indexes = ensure_safety_indexes(db)
+    indexes.update(safety_indexes)
+    from .admin_sim_repository import ensure_admin_sim_indexes
+
+    indexes.update(ensure_admin_sim_indexes(db))
     return {
         "database": db.name,
         "collectionsCreated": created_collections,

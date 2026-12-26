@@ -1,0 +1,75 @@
+# =============================================================================
+# Saathi — Render Free Web Service Blueprint (Monorepo Root)
+# Uses lightweight lexical RAG + Groq Cloud (NO PyTorch / sentence-transformers)
+# so runtime stays well inside Render Free Tier (512 MB RAM, 0.1 CPU).
+# =============================================================================
+services:
+  - type: web
+    name: saathi-api
+    runtime: python
+    plan: free
+    region: singapore
+    rootDir: .
+    buildCommand: pip install --upgrade pip && pip install -e ./database -e ./backend -e ./ai-features
+    startCommand: uvicorn saathi_api.main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /health
+    autoDeploy: false
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.5
+      - key: SAATHI_ENVIRONMENT
+        value: production
+      - key: SAATHI_TRUST_PROXY_HEADERS
+        value: "true"
+      - key: SAATHI_COOKIE_SAMESITE
+        value: lax
+      - key: SAATHI_ENABLE_EMBEDDINGS
+        value: "false"
+      - key: SAATHI_AUTO_BUILD_INDEX
+        value: "false"
+      - key: SAATHI_CATALOG_PATH
+        value: ./ai-features/content/release/catalog.v1.json
+      - key: SAATHI_SOURCE_REGISTRY_PATH
+        value: ./ai-features/content/sources/registry.json
+      - key: SAATHI_INDEX_DIR
+        value: ./ai-features/index_store
+      - key: SAATHI_ENABLE_OCR
+        value: "false"
+      - key: SAATHI_ENABLE_VISION
+        value: "false"
+      - key: ENABLE_GROQ
+        value: "true"
+      - key: GROQ_MODEL
+        value: qwen/qwen3.8-27b
+      - key: SAATHI_SACHET_ENABLED
+        value: "true"
+      - key: SAATHI_SACHET_RSS_URL
+        value: https://sachet.ndma.gov.in/cap_public_website/rss/rss_india.xml
+      - key: SAATHI_ALERT_POLL_INTERVAL_SECONDS
+        value: "600"
+      - key: SAATHI_OVERPASS_URL
+        value: https://overpass-api.de/api/interpreter
+      - key: SMS_ENABLED
+        value: "false"
+      - key: SMS_PROVIDER
+        value: demo
+      - key: FCM_ENABLED
+        value: "false"
+      - key: LANGFUSE_ENABLED
+        value: "false"
+      - key: SAATHI_DEMO_MODE_ENABLED
+        value: "false"
+      # --- Set privately in Render Dashboard (never commit secrets) ---
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB
+        value: saathi
+      - key: GROQ_API_KEY
+        sync: false
+      - key: SAATHI_METRICS_TOKEN
+        sync: false
+      - key: SAATHI_CORS_ORIGINS
+        sync: false
+      # Optional future Firebase (leave unset while FCM_ENABLED=false):
+      - key: FIREBASE_SERVICE_ACCOUNT_JSON
+        sync: false

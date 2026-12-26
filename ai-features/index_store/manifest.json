@@ -1,0 +1,11 @@
+{
+  "backend": "faiss",
+  "embeddingModelId": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "embeddingRevision": "main",
+  "vectorDimensions": 384,
+  "catalogRevision": "2026.12.24-v1",
+  "chunkCount": 170,
+  "preprocessingVersion": "1.0.0",
+  "metadataChecksum": "06b96486726a83ab32bc9e7402c99de779d504b73ed623e3d505adda6660babd",
+  "builtAtUtc": "2026-12-24T06:30:36.783305+00:00"
+}

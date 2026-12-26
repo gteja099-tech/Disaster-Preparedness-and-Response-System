@@ -1,0 +1,20 @@
+{
+  "reviewState": "draft_unreviewed",
+  "notice": "Pending items awaiting official source verification and human review before promotion into content/release/catalog.v1.json.",
+  "items": [
+    {
+      "id": "DRAFT-VSKP-SHELTER-001",
+      "hazard": "cyclone",
+      "locationId": "IN-AP-VSKP",
+      "reviewState": "draft_unreviewed",
+      "reason": "District-specific cyclone shelter addresses change seasonally and require real-time official APSDMA/District Collector confirmation; static list intentionally excluded from release catalog."
+    },
+    {
+      "id": "DRAFT-HYD-FLOOD-001",
+      "hazard": "flood",
+      "locationId": "IN-TS-HYD",
+      "reviewState": "draft_unreviewed",
+      "reason": "Current monsoon waterlogging hotspots require live GHMC advisory updates rather than static release entries."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Saathi — Disaster Preparedness",
+  "short_name": "Saathi",
+  "description": "Household preparedness plans, family practice, and offline reviewed guides.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f7f6",
+  "theme_color": "#0f5c5c",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
